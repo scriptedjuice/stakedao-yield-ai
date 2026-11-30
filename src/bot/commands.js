@@ -6,11 +6,19 @@ import { proposalsRepo, TransitionError } from '../db/proposals.js';
 import { quotesRepo } from '../db/quotes.js';
 import { SettingsError } from '../db/settings.js';
 import { parseUserAddress, short } from '../lib/addresses.js';
-import { formatProposals, formatPositions, formatSettings, formatProposalDetails } from './format.js';
+import {
+  formatProposals,
+  formatPositions,
+  formatSettings,
+  formatProposalDetails,
+  proposalsKeyboard,
+  formatRefresh,
+} from './format.js';
 
 /**
  * @param {import('grammy').Bot} bot
- * @param {{ db:any, settingsRepo:any, now:()=>number, reply:(ctx:any, text:string)=>Promise<any>, log?:any }} d
+ * @param {{ db:any, settingsRepo:any, now:()=>number, reply:(ctx:any, text:string)=>Promise<any>, log?:any,
+ *           refreshProposal?:(id:number)=>Promise<any> }} d
  */
 export function registerUs2(bot, d) {
   const wallets = walletsRepo(d.db);
@@ -62,9 +70,46 @@ export function registerUs2(bot, d) {
     return d.reply(ctx, formatPositions(list));
   });
 
-  bot.command('proposals', async (ctx) => {
+  /** Список предложений с кнопками пересчёта и обновления (актуальная информация по запросу). */
+  const sendProposals = async (ctx) => {
     const mine = myWallets(ctx.chat.id);
-    return d.reply(ctx, formatProposals(mine.length ? proposals.recent(10, mine) : []));
+    const list = mine.length ? proposals.recent(10, mine) : [];
+    return ctx.reply(formatProposals(list), {
+      parse_mode: 'HTML',
+      link_preview_options: { is_disabled: true },
+      reply_markup: proposalsKeyboard(list),
+    });
+  };
+  bot.command('proposals', sendProposals);
+
+  bot.callbackQuery('proposals:list', async (ctx) => {
+    await ctx.answerCallbackQuery({ text: 'Обновляю…' });
+    return sendProposals(ctx);
+  });
+
+  // свежая котировка Enso, газ и баланс позиции; правило пересчитывается (src/pipeline/refresh.js)
+  const refreshing = new Set();
+  bot.callbackQuery(/^refresh:(\d+)$/, async (ctx) => {
+    const id = Number(ctx.match[1]);
+    if (!d.refreshProposal) return ctx.answerCallbackQuery({ text: 'Пересчёт недоступен' });
+    if (refreshing.has(id)) return ctx.answerCallbackQuery({ text: 'Уже пересчитываю…' });
+    const p = proposals.get(id);
+    if (!p || !myWallets(ctx.chat.id).length)
+      return ctx.answerCallbackQuery({ text: 'Предложение не найдено' });
+    refreshing.add(id);
+    await ctx.answerCallbackQuery({ text: 'Запрашиваю свежую котировку…' });
+    try {
+      const r = await d.refreshProposal(id);
+      return d.reply(ctx, formatRefresh(r, d.now()));
+    } catch (e) {
+      d.log?.error({ err: e }, 'пересчёт предложения не удался');
+      return d.reply(
+        ctx,
+        `🔄 Пересчёт #${id}: источник недоступен (${String(e?.message ?? e).slice(0, 120)}). Попробуйте позже.`,
+      );
+    } finally {
+      refreshing.delete(id);
+    }
   });
 
   bot.command('settings', async (ctx) => d.reply(ctx, formatSettings(d.settingsRepo.all())));

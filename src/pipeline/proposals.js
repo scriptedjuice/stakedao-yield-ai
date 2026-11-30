@@ -27,6 +27,77 @@ export function yieldProfile(row, deposit, now) {
 }
 
 /**
+ * Котировка Enso для пары (позиция → волт) и проверка правила; котировка сохраняется (SwapQuote).
+ * Общая для часового цикла и ручного обновления предложения. Ошибки Enso (сеть/лимиты/ключ) пробрасываются.
+ * @returns {Promise<{ quoteId:number, routeKind:string, ev:ReturnType<typeof evaluateSwitch>|null, valueOutUsd?:number, gasUsd?:number }>}
+ */
+export async function quoteAndEvaluate({
+  db,
+  pos,
+  positionId,
+  fromRow,
+  fromProfile,
+  toRow,
+  toProfile,
+  settings,
+  deps,
+  gasPrice,
+  ethUsd,
+  now,
+}) {
+  const qRepo = quotesRepo(db);
+  const q = await deps.quote({
+    wallet: pos.wallet,
+    tokenIn: pos.tokenIn,
+    vaultIn: pos.vault,
+    lpIn: fromRow.vault.lpToken,
+    vaultOut: toRow.vault.address,
+    lpOut: toRow.vault.lpToken,
+    shares: pos.shares,
+    slippageBps: settings.slippage_bps,
+  });
+  const fetchedAt = q.fetchedAt ?? now();
+  if (q.routeKind === 'manual' || !q.amountOut) {
+    const quoteId = qRepo.save({
+      positionId,
+      toVault: toRow.vault.address,
+      routeKind: 'manual',
+      amountIn: pos.shares,
+      fetchedAt,
+      expiresAt: fetchedAt + QUOTE_TTL_SEC,
+    });
+    return { quoteId, routeKind: 'manual', ev: null };
+  }
+  const lpOut = deps.sharesToAssets
+    ? await deps.sharesToAssets(toRow.vault.address, q.amountOut)
+    : BigInt(q.amountOut);
+  const valueOutUsd = (Number(lpOut / 10n ** 12n) / 1e6) * (toRow.vault.lpPrice ?? 1);
+  const gasUsd = (Number(BigInt(q.gas ?? 0n) * gasPrice) / 1e18) * ethUsd;
+  const ev = evaluateSwitch({
+    from: fromProfile,
+    to: toProfile,
+    quote: { valueInUsd: pos.valueUsd, valueOutUsd, gasUsd, priceImpact: q.priceImpact },
+    settings,
+  });
+  const quoteId = qRepo.save({
+    positionId,
+    toVault: toRow.vault.address,
+    routeKind: q.routeKind,
+    amountIn: pos.shares,
+    amountOut: q.amountOut,
+    minAmountOut: q.minAmountOut,
+    valueInUsd: pos.valueUsd,
+    valueOutUsd,
+    gasUsd,
+    priceImpact: q.priceImpact,
+    tx: q.tx,
+    fetchedAt,
+    expiresAt: fetchedAt + QUOTE_TTL_SEC,
+  });
+  return { quoteId, routeKind: q.routeKind, ev, valueOutUsd, gasUsd };
+}
+
+/**
  * @param {{ db: any, cfg: any, settings: any, cycle: { runId:number, rows:any[], ranking:{top:any[]}, prices?:{eth:number} },
  *           deps: { scanPositions: (wallets:string[], vaults:any[]) => Promise<any[]>,
  *                   quote?: (p:any) => Promise<any>, sharesToAssets?: (vault:string, shares:string) => Promise<bigint>,
@@ -94,58 +165,29 @@ export async function runProposals({ db, cfg, settings, cycle, deps }) {
 
     let best = null;
     for (const c of candidates) {
-      let q;
+      let r;
       try {
-        q = await deps.quote({
-          wallet: pos.wallet,
-          tokenIn: pos.tokenIn,
-          vaultIn: pos.vault,
-          lpIn: fromRow.vault.lpToken,
-          vaultOut: c.row.vault.address,
-          lpOut: c.row.vault.lpToken,
-          shares: pos.shares,
-          slippageBps: settings.slippage_bps,
+        r = await quoteAndEvaluate({
+          db,
+          pos,
+          positionId,
+          fromRow,
+          fromProfile,
+          toRow: c.row,
+          toProfile: c.profile,
+          settings,
+          deps,
+          gasPrice,
+          ethUsd,
+          now,
         });
       } catch (e) {
         result.errors.push({ position: positionId, to: c.row.vault.address, error: String(e?.message ?? e) });
         deps.log?.warn({ err: e }, 'котировка Enso не получена');
         continue;
       }
-      const fetchedAt = q.fetchedAt ?? now();
-      if (q.routeKind === 'manual' || !q.amountOut) {
-        qRepo.save({
-          positionId,
-          toVault: c.row.vault.address,
-          routeKind: 'manual',
-          amountIn: pos.shares,
-          fetchedAt,
-          expiresAt: fetchedAt + QUOTE_TTL_SEC,
-        });
-        continue;
-      }
-      const lpOut = deps.sharesToAssets
-        ? await deps.sharesToAssets(c.row.vault.address, q.amountOut)
-        : BigInt(q.amountOut);
-      const valueOutUsd = (Number(lpOut / 10n ** 12n) / 1e6) * (c.row.vault.lpPrice ?? 1);
-      const gasUsd = (Number(BigInt(q.gas ?? 0n) * gasPrice) / 1e18) * ethUsd;
-      const quote = { valueInUsd: pos.valueUsd, valueOutUsd, gasUsd, priceImpact: q.priceImpact };
-      const ev = evaluateSwitch({ from: fromProfile, to: c.profile, quote, settings });
-      const quoteId = qRepo.save({
-        positionId,
-        toVault: c.row.vault.address,
-        routeKind: q.routeKind,
-        amountIn: pos.shares,
-        amountOut: q.amountOut,
-        minAmountOut: q.minAmountOut,
-        valueInUsd: pos.valueUsd,
-        valueOutUsd,
-        gasUsd,
-        priceImpact: q.priceImpact,
-        tx: q.tx,
-        fetchedAt,
-        expiresAt: fetchedAt + QUOTE_TTL_SEC,
-      });
-      if (ev.pass && (!best || ev.gain30dUsd > best.ev.gain30dUsd)) best = { c, ev, quoteId };
+      if (r.ev?.pass && (!best || r.ev.gain30dUsd > best.ev.gain30dUsd))
+        best = { c, ev: r.ev, quoteId: r.quoteId };
     }
     if (!best) continue;
 

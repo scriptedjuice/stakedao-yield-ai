@@ -12,6 +12,7 @@ import { createHttp } from './lib/http.js';
 import { createLogger } from './lib/log.js';
 import { runCycle } from './pipeline/run.js';
 import { runProposals } from './pipeline/proposals.js';
+import { refreshProposal } from './pipeline/refresh.js';
 import { createScheduler } from './scheduler/index.js';
 import { buildServer } from './web/server.js';
 import { createBot } from './bot/index.js';
@@ -39,9 +40,20 @@ async function main() {
   if (!env.ETH_RPC_URL) log.warn('ETH_RPC_URL не задан: используется публичный RPC');
 
   let notifier;
+  let lastCycle = null; // последний полный цикл в памяти — для пересчёта предложений по кнопке
+  const chainDeps = () => ({
+    log,
+    scanPositions: (wallets, vaults) => scanPositions(chain, wallets, vaults),
+    sharesToAssets: (vault, shares) => sharesToAssets(chain, vault, shares),
+    gasPriceWei: () => currentGasPrice(chain),
+    quote: env.ENSO_API_KEY
+      ? (q) => quoteSwitch(http, /** @type {string} */ (env.ENSO_API_KEY), q)
+      : undefined,
+  });
   const cycleAndProposals = async (kind) => {
     const s = settings.all();
     const cycle = await runCycle({ db, http, cfg, settings: s, kind: /** @type {any} */ (kind), log });
+    if (cycle.status === 'complete') lastCycle = { ...cycle, at: Date.now() };
     if (cycle.status !== 'complete') {
       await notifier?.degraded(cycle).catch((e) => log.error({ err: e }, 'не отправлено предупреждение'));
       return cycle;
@@ -53,15 +65,9 @@ async function main() {
       settings: s,
       cycle,
       deps: {
-        log,
-        scanPositions: (wallets, vaults) => scanPositions(chain, wallets, vaults),
+        ...chainDeps(),
         // на паузе и без ключа Enso — только позиции и срочные предупреждения
-        quote:
-          env.ENSO_API_KEY && !paused
-            ? (q) => quoteSwitch(http, /** @type {string} */ (env.ENSO_API_KEY), q)
-            : undefined,
-        sharesToAssets: (vault, shares) => sharesToAssets(chain, vault, shares),
-        gasPriceWei: () => currentGasPrice(chain),
+        quote: paused ? undefined : chainDeps().quote,
         notify: (pr, ctx) => notifier.notify(pr, ctx),
         alert: (a) => notifier.alert(a),
       },
@@ -90,6 +96,20 @@ async function main() {
     runNow: () => scheduler.trigger('manual'),
     settings: () => settings.all(),
     positionUsd: cfg.universe.position_usd,
+    // кнопка «🔄»: свежие баланс, котировка Enso и газ; данные пулов — из цикла не старше 2 ч, иначе новый сбор
+    refreshProposal: async (id) => {
+      if (!lastCycle || Date.now() - lastCycle.at > 2 * 3600_000) {
+        const c = await runCycle({ db, http, cfg, settings: settings.all(), kind: 'manual', log });
+        lastCycle = c.status === 'complete' ? { ...c, at: Date.now() } : null;
+      }
+      return refreshProposal({
+        db,
+        settings: settings.all(),
+        cycle: lastCycle,
+        proposalId: id,
+        deps: chainDeps(),
+      });
+    },
   });
   notifier = createNotifier({
     api: bot.api,

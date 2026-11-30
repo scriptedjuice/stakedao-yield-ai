@@ -30,6 +30,7 @@ function harness(db) {
   const runs = runsRepo(db);
   const settings = settingsRepo(db, defaultSettings(cfg));
   const sent = [];
+  const refreshed = [];
   const bot = createBot({
     token: '123:TEST',
     allowedChatIds: [42],
@@ -41,6 +42,44 @@ function harness(db) {
     settingsRepo: settings,
     settings: () => settings.all(),
     positionUsd: 10_000,
+    // пересчёт: заглушка с результатом «выгоден»
+    refreshProposal: async (id) => {
+      refreshed.push(id);
+      return {
+        ok: true,
+        proposal: {
+          id,
+          status: 'sent',
+          apy_from: 0.04,
+          apy_to: 0.08,
+          gain_30d_usd: 30,
+          payback_days: 0.5,
+          swap_pnl_usd: -3,
+        },
+        ev: {
+          pass: true,
+          rule: 'a_yield',
+          reasons: [],
+          warnings: [],
+          apyFrom: 0.04,
+          apyTo: 0.08,
+          gain30dUsd: 30,
+          paybackDays: 0.5,
+          swapPnlUsd: -3,
+          costUsd: 3,
+        },
+        quote: {
+          gas_usd: 1,
+          value_in_usd: 1000,
+          value_out_usd: 998,
+          route_kind: 'route',
+          price_impact: 0.0001,
+          fetched_at: 1_796_100_000,
+        },
+        fromName: 'A',
+        toName: 'B',
+      };
+    },
     now: () => 1_796_100_000,
   });
   bot.api.config.use(async (_p, method, payload) => {
@@ -77,7 +116,7 @@ function harness(db) {
       },
     });
   const last = () => sent.filter((s) => s.method === 'sendMessage').at(-1)?.payload.text ?? '';
-  return { bot, sent, say, click, last, settings };
+  return { bot, sent, say, click, last, settings, refreshed };
 }
 
 test('/wallet add|list|rm with checksum validation (read-only addresses)', async () => {
@@ -175,6 +214,36 @@ test('proposal message follows the contract: numbers from the proposal, research
   const buttons = keyboard.inline_keyboard.flat().map((b) => b.text);
   assert.ok(buttons.some((b) => /Отклонить/.test(b)));
   assert.ok(buttons.some((b) => /Детали/.test(b)));
+  db.close();
+});
+
+test('/proposals has refresh buttons; refresh:<id> re-checks the proposal; list refresh re-sends the list', async () => {
+  const db = openDb(':memory:');
+  const n = await withProposal(db);
+  const h = harness(db);
+  await h.say('/proposals');
+  const msg = h.sent.filter((s) => s.method === 'sendMessage').at(-1).payload;
+  const buttons = msg.reply_markup.inline_keyboard.flat();
+  assert.ok(buttons.some((b) => b.callback_data === 'proposals:list' && /Обновить/.test(b.text)));
+  assert.ok(buttons.some((b) => b.callback_data === `refresh:${n.p.id}`));
+
+  await h.click(`refresh:${n.p.id}`);
+  assert.deepEqual(h.refreshed, [n.p.id]);
+  assert.match(h.last(), /Пересчёт #\d+/);
+  assert.match(h.last(), /выгоден|не выгоден/);
+
+  const before = h.sent.length;
+  await h.click('proposals:list');
+  assert.ok(h.sent.length > before);
+  assert.match(h.last(), /Последние предложения/);
+  db.close();
+});
+
+test('proposal message has a refresh button', async () => {
+  const db = openDb(':memory:');
+  const n = await withProposal(db);
+  const { keyboard } = formatProposal(n.p, n.ctx);
+  assert.ok(keyboard.inline_keyboard.flat().some((b) => b.callback_data === `refresh:${n.p.id}`));
   db.close();
 });
 

@@ -146,7 +146,50 @@ export function formatProposal(p, ctx) {
     { text: '✖ Отклонить', callback_data: `reject:${p.id}` },
     { text: 'ℹ️ Детали', callback_data: `details:${p.id}` },
   );
-  return { text: lines.join('\n'), keyboard: { inline_keyboard: [row] } };
+  return {
+    text: lines.join('\n'),
+    keyboard: { inline_keyboard: [row, [{ text: '🔄 Обновить', callback_data: `refresh:${p.id}` }]] },
+  };
+}
+
+const ACTIVE_STATUSES = new Set(['sent', 'signing', 'stale']);
+
+/** Кнопки под /proposals: пересчёт каждого активного предложения (до 5) и обновление списка. */
+export function proposalsKeyboard(list) {
+  const active = list.filter((p) => ACTIVE_STATUSES.has(p.status)).slice(0, 5);
+  const rows = active.map((p) => [
+    { text: `🔄 #${p.id} ${p.from_name} → ${p.to_name}`.slice(0, 60), callback_data: `refresh:${p.id}` },
+  ]);
+  rows.push([{ text: '🔄 Обновить список', callback_data: 'proposals:list' }]);
+  return { inline_keyboard: rows };
+}
+
+/**
+ * Результат ручного пересчёта (src/pipeline/refresh.js): свежая котировка, правило, причины.
+ * @param {any} r
+ */
+export function formatRefresh(r, now = Math.floor(Date.now() / 1000)) {
+  if (!r.ok) return `🔄 Пересчёт${r.proposal ? ` #${r.proposal.id}` : ''}: ${esc(r.reason)}`;
+  const p = r.proposal;
+  const head = `🔄 <b>Пересчёт #${p.id}</b>: ${esc(r.fromName)} → ${esc(r.toName)} (${isoUtc(now)})`;
+  if (r.routeKind === 'manual' || !r.ev) return `${head}\nEnso сейчас не строит маршрут — только вручную.`;
+  const ev = r.ev;
+  const q = r.quote ?? {};
+  const loss = Math.max(0, (q.value_in_usd ?? 0) - (q.value_out_usd ?? 0));
+  const lines = [
+    head,
+    ev.pass
+      ? `✅ Переход выгоден сейчас (правило: ${RULE_RU[ev.rule] ?? ev.rule}). Числа предложения обновлены.`
+      : '❌ Сейчас переход не выгоден — числа предложения не менялись.',
+    `APY (эфф., 30 дн.): ${pct(ev.apyFrom)} → ${pct(ev.apyTo)}`,
+    `Издержки: газ $${(q.gas_usd ?? 0).toFixed(2)} + потери свопа $${loss.toFixed(2)} | окупаемость ${ev.paybackDays === null ? '—' : `${ev.paybackDays.toFixed(1)} дн.`}`,
+    `Выгода: ${signed(ev.gain30dUsd)} за 30 дн. | своп: ${signed(ev.swapPnlUsd)}`,
+    `Маршрут Enso: ${esc(q.route_kind ?? r.routeKind)}${q.price_impact !== null && q.price_impact !== undefined ? `, price impact ${pct(q.price_impact)}` : ''}`,
+  ];
+  if (!ev.pass && ev.reasons?.length) lines.push(`Причины: ${esc(ev.reasons.join('; '))}`);
+  if (ev.warnings?.length) lines.push(`⚠️ ${esc(ev.warnings.join('; '))}`);
+  lines.push(DISCLAIMER);
+  return lines.join('\n');
 }
 
 /** Детали предложения по кнопке. */
