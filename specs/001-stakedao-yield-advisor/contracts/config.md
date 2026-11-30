@@ -29,7 +29,7 @@ universe:
   min_tvl_usd: 500000
   stable_only: true
 risk:
-  min_pharos_grade: "B-"
+  min_pharos_grade: "C+"
   block_flags: [depeg, killed_gauge, paused, hack_recent]
 rule:                               # начальные значения Settings
   max_payback_days: 2

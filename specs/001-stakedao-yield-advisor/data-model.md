@@ -127,6 +127,6 @@ submitted → executed | failed   (receipt)
 | proposal_id FK | tx_hash TEXT | approve_hashes JSON | received_shares TEXT | received_value_usd REAL | slippage_vs_quote REAL | status TEXT | confirmed_at INTEGER |
 
 ## Settings (ключ-значение, меняются командами бота)
-`max_payback_days` (2), `apy_tolerance` (0.005), `min_swap_profit_usd` (5), `min_pharos_grade` (B-),
+`max_payback_days` (2), `apy_tolerance` (0.005), `min_swap_profit_usd` (5), `min_pharos_grade` (C+),
 `max_price_impact` (0.003), `slippage_bps` (30), `top_n_candidates` (5), `allow_worse_risk` (false),
 `notifications_paused_until`, `dedupe_hours` (24).
