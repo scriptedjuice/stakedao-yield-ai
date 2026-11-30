@@ -16,6 +16,7 @@ import { createScheduler } from './scheduler/index.js';
 import { buildServer } from './web/server.js';
 import { createBot } from './bot/index.js';
 import { createNotifier } from './bot/alerts.js';
+import { createOwners } from './bot/owners.js';
 import { createChainClient } from './chain/client.js';
 import { scanPositions, sharesToAssets } from './chain/positions.js';
 import { currentGasPrice } from './chain/gas.js';
@@ -24,12 +25,13 @@ import { quoteSwitch } from './sources/enso.js';
 async function main() {
   loadDotEnv();
   const { cfg, env } = loadConfig();
-  requireEnv(env, ['TELEGRAM_BOT_TOKEN', 'TELEGRAM_ALLOWED_CHAT_IDS']);
+  requireEnv(env, ['TELEGRAM_BOT_TOKEN']);
   const log = createLogger();
   const db = openDb(join(env.DATA_DIR, 'app.db'));
   const runs = runsRepo(db);
   runs.failStale();
   const settings = settingsRepo(db, defaultSettings(cfg));
+  const owners = createOwners({ settingsRepo: settings, envIds: env.TELEGRAM_ALLOWED_CHAT_IDS });
   const http = createHttp();
   const chain = createChainClient(env);
   if (!env.ENSO_API_KEY)
@@ -79,7 +81,7 @@ async function main() {
 
   const bot = createBot({
     token: /** @type {string} */ (env.TELEGRAM_BOT_TOKEN),
-    allowedChatIds: env.TELEGRAM_ALLOWED_CHAT_IDS,
+    owners,
     log,
     db,
     settingsRepo: settings,
@@ -92,7 +94,7 @@ async function main() {
   notifier = createNotifier({
     api: bot.api,
     settingsRepo: settings,
-    allowedChatIds: env.TELEGRAM_ALLOWED_CHAT_IDS,
+    allowedChatIds: () => owners.ids(),
     log,
     // кнопка «Выполнить» появится с US4 (страница подписи)
     executeUrl: () => null,
@@ -107,8 +109,24 @@ async function main() {
     { command: 'resume', description: 'Снять паузу' },
     { command: 'status', description: 'Состояние источников' },
     { command: 'run', description: 'Внеочередной цикл' },
+    { command: 'invite', description: 'Ссылка для ещё одного чата' },
   ]);
-  bot.start({ onStart: (me) => log.info({ bot: me.username }, 'бот запущен') });
+  bot.start({
+    onStart: (me) => {
+      log.info({ bot: me.username }, 'бот запущен');
+      const link = owners.link(me.username);
+      if (link) {
+        // ссылка привязки — в консоль крупно: откройте её в Telegram и нажмите Start
+        console.log(`
+================================================================
+  Привяжите бота к своему Telegram: откройте ссылку и нажмите Start
+  ${link}
+  (одноразовая; действует до перезапуска приложения)
+================================================================
+`);
+      }
+    },
+  });
 
   scheduler.start();
   log.info({ next: scheduler.nextRuns() }, 'планировщик запущен');

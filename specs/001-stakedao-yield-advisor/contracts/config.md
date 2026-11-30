@@ -4,7 +4,7 @@
 | Переменная | Обязательна | Назначение |
 |---|---|---|
 | `TELEGRAM_BOT_TOKEN` | да | бот от @BotFather |
-| `TELEGRAM_ALLOWED_CHAT_IDS` | да | список chat id через запятую |
+| `TELEGRAM_ALLOWED_CHAT_IDS` | нет | заранее разрешённые chat id через запятую; без них бот привязывается одноразовой ссылкой из консоли |
 | `ENSO_API_KEY` | да | developers.enso.build |
 | `OPENROUTER_API_KEY` | да | ресерч новостей |
 | `OPENROUTER_MODEL` | нет | модель с веб-поиском, по умолчанию задаётся в config.yaml |

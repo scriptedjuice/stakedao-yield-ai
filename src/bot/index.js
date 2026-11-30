@@ -1,7 +1,8 @@
 // @ts-check
-// Telegram-бот (grammY). Отвечает только chat id из TELEGRAM_ALLOWED_CHAT_IDS; остальным — молчание и запись в лог
+// Telegram-бот (grammY). Отвечает только чатам-владельцам (src/bot/owners.js): привязка одноразовой ссылкой
+// t.me/<bot>?start=<код> или заранее через TELEGRAM_ALLOWED_CHAT_IDS. Остальным — молчание и запись в лог
 // (contracts/telegram-bot.md). Команды: /start, /top [n], /status, /run (US1); /wallet, /positions, /proposals,
-// /settings, /set, /pause, /resume и кнопки предложений (US2).
+// /settings, /set, /pause, /resume, /invite и кнопки предложений (US2).
 import { Bot } from 'grammy';
 import { formatTop, formatStatus, HELP } from './format.js';
 import { registerUs2 } from './commands.js';
@@ -9,22 +10,38 @@ import { registerUs2 } from './commands.js';
 const RUN_COOLDOWN_SEC = 600;
 
 /**
- * Middleware белого списка (вынесен для тестов).
- * @param {number[]} allowed @param {any} [log]
+ * Middleware белого списка (вынесен для тестов). Пропускает владельцев и попытку привязки «/start <код>».
+ * @param {{ isAllowed:(id:number)=>boolean, redeem:(code:string, id:number)=>boolean }} owners @param {any} [log]
  */
-export function whitelist(allowed, log) {
-  const set = new Set(allowed);
+export function whitelist(owners, log) {
   return async (ctx, next) => {
     const id = ctx.chat?.id;
-    if (id !== undefined && set.has(id)) return next();
+    if (id !== undefined && owners.isAllowed(id)) return next();
+    const m = /^\/start(?:@\w+)?\s+(\S+)$/.exec(ctx.message?.text ?? '');
+    if (m && id !== undefined && ctx.chat?.type === 'private' && owners.redeem(m[1], id)) {
+      log?.info({ chatId: id }, 'чат привязан к боту');
+      await ctx.reply(`✅ Чат привязан к боту. Теперь только вы получаете отчёты и предложения.\n\n${HELP}`, {
+        parse_mode: 'HTML',
+      });
+      return;
+    }
     log?.warn({ chatId: id }, 'сообщение от неразрешённого чата проигнорировано');
   };
 }
 
+/** Совместимость: фиксированный список chat id как владельцы. */
+const staticOwners = (ids) => ({
+  isAllowed: (id) => ids.includes(id),
+  redeem: () => false,
+  invite: () => null,
+  link: () => null,
+});
+
 /**
- * @param {{ token: string, allowedChatIds: number[], log?: any,
+ * @param {{ token: string, owners?: any, allowedChatIds?: number[], log?: any,
  *           getRanking: () => any, getStatus: () => {run:any, lastComplete:any}, runNow: () => Promise<any>,
- *           settings: () => Record<string, any>, positionUsd: number, now?: () => number, botInfo?: any }} deps
+ *           settings: () => Record<string, any>, positionUsd: number, now?: () => number, botInfo?: any,
+ *           db?: any, settingsRepo?: any }} deps
  */
 export function createBot(deps) {
   const bot = new Bot(deps.token, deps.botInfo ? { botInfo: deps.botInfo } : undefined);
@@ -32,8 +49,19 @@ export function createBot(deps) {
   let lastManualRun = 0;
   const reply = (ctx, text) =>
     ctx.reply(text, { parse_mode: 'HTML', link_preview_options: { is_disabled: true } });
+  const owners = deps.owners ?? staticOwners(deps.allowedChatIds ?? []);
 
-  bot.use(whitelist(deps.allowedChatIds, deps.log));
+  bot.use(whitelist(owners, deps.log));
+
+  bot.command('invite', async (ctx) => {
+    const code = owners.invite();
+    if (!code) return reply(ctx, 'Приглашения недоступны: список чатов задан в TELEGRAM_ALLOWED_CHAT_IDS.');
+    const link = owners.link(bot.botInfo.username, code);
+    await reply(
+      ctx,
+      `Одноразовая ссылка для ещё одного чата (действует до перезапуска приложения):\n${link}`,
+    );
+  });
 
   bot.command('start', async (ctx) => {
     const { run } = deps.getStatus();
