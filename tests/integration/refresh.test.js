@@ -102,3 +102,13 @@ test('refresh of a closed proposal or a vanished position explains why', async (
   db.close();
   s2.db.close();
 });
+
+test('refresh button asks Enso for a light quote (≈220 credits; full quote cost 599 on 2026-12-01)', async () => {
+  const { db, cycle, deps, proposal } = await setup();
+  const seen = [];
+  const base = deps.quote;
+  deps.quote = async (p) => (seen.push(p.effort), base(p));
+  await refreshProposal({ db, settings, cycle, proposalId: proposal.id, deps });
+  assert.deepEqual(seen, ['light']);
+  db.close();
+});

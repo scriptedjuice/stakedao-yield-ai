@@ -70,6 +70,8 @@ export async function refreshProposal({ db, settings, cycle, proposalId, deps })
     gasPrice,
     ethUsd: cycle.prices?.eth ?? 0,
     now,
+    // light: ~220 кредитов против 599 у точной котировки (2026-12-01), маршрут тот же; точная — на странице подписи (US4)
+    effort: 'light',
   });
   const quote = quotesRepo(db).get(r.quoteId);
   if (r.ev?.pass) {
