@@ -6,8 +6,8 @@ import { toJson, fromJson } from './index.js';
 export function quotesRepo(db) {
   const ins =
     db.prepare(`INSERT INTO swap_quotes (position_id, to_vault, route_kind, amount_in, amount_out, min_amount_out,
-      value_in_usd, value_out_usd, gas_usd, price_impact, tx, fetched_at, expires_at)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id`);
+      value_in_usd, value_out_usd, gas_usd, price_impact, tx, fetched_at, expires_at, gas_units, gas_price_wei)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id`);
   return {
     save(q) {
       return Number(
@@ -25,6 +25,8 @@ export function quotesRepo(db) {
           q.tx ? toJson(q.tx) : null,
           q.fetchedAt,
           q.expiresAt,
+          q.gasUnits === undefined || q.gasUnits === null ? null : String(q.gasUnits),
+          q.gasPriceWei === undefined || q.gasPriceWei === null ? null : String(q.gasPriceWei),
         ).id,
       );
     },

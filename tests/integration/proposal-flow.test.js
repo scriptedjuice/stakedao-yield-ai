@@ -203,3 +203,12 @@ test('position in an excluded vault (killed gauge/depeg) raises an urgent alert'
   assert.match(alerts[0].text, /депег/);
   db.close();
 });
+
+test('quote stores gas units and gas price for later calibration against the real transaction', async () => {
+  const { db, cycle, deps } = await setup();
+  await runProposals({ db, cfg, settings, cycle, deps });
+  const q = db.prepare('SELECT gas_units, gas_price_wei FROM swap_quotes ORDER BY id DESC LIMIT 1').get();
+  assert.equal(q.gas_units, '600000');
+  assert.equal(q.gas_price_wei, String(3n * 10n ** 9n));
+  db.close();
+});

@@ -28,8 +28,8 @@ export function yieldProfile(row, deposit, now) {
 }
 
 // ── Экономия кредитов Enso (2026-12-01): котировка стоит ~220 (light) – 309 кредитов, лимит 100 тыс. навсегда ──
-/** Газ перехода волт→волт по живым котировкам Enso (1,84 млн, 2026-12-01) с запасом. */
-export const EST_GAS_UNITS = 1_900_000n;
+/** Газ перехода до котировки: маршруты Enso волт→волт 1,8–3,7 млн (2026-12-01), берём типичный сложный ~3 млн. */
+export const EST_GAS_UNITS = 3_000_000n;
 /** Оценка потерь свопа до котировки: живые 2–5 bps для стейбл-пулов. */
 export const EST_SLIPPAGE = 0.0005;
 /** Ту же пару не котируем повторно в течение 6 ч, если сумма позиции изменилась меньше чем на 10 %. */
@@ -151,6 +151,8 @@ export async function quoteAndEvaluate({
     tx: q.tx,
     fetchedAt,
     expiresAt: fetchedAt + QUOTE_TTL_SEC,
+    gasUnits: q.gas ?? null,
+    gasPriceWei: gasPrice,
   });
   return { quoteId, routeKind: q.routeKind, ev, valueOutUsd, gasUsd };
 }
