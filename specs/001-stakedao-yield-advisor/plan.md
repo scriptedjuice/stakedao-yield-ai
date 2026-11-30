@@ -16,7 +16,7 @@ OpenRouter и шлёт предложение в Telegram. Кнопка откр
 
 ## Technical Context
 
-**Language/Version**: Node.js 24 LTS (ARM64 и x64), ESM, JavaScript + JSDoc `// @ts-check`
+**Language/Version**: Node.js 26 LTS (ARM64 и x64), ESM, JavaScript + JSDoc `// @ts-check`
 
 **Primary Dependencies**: fastify, grammy, viem, @ensofinance/sdk, zod, croner, pino;
 фронтенд страницы подписи: vite, @reown/appkit + @reown/appkit-adapter-wagmi (или viem-адаптер), @telegram-apps/sdk
@@ -135,7 +135,7 @@ deploy/
 
 - Enso волт→волт (R5): первая задача — живой тест маршрута; от результата зависит выбор route или bundle.
 - Paladin нестабилен (521): необязательный источник.
-- `node:sqlite` в Node 24 помечен как release candidate; при проблемах — замена на better-sqlite3
+- `node:sqlite` проверен на Node 26.13.1 (Windows); на Pi проверить так же; при проблемах — замена на better-sqlite3
   за интерфейсом `db/`.
 - Конфигурация туннеля (Cloudflare или Tailscale) — на стороне пользователя; quickstart описывает оба варианта.
 

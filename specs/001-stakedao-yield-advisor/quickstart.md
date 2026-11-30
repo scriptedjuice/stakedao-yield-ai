@@ -1,7 +1,7 @@
 # Quickstart: проверка StakeDao Yield Advisor
 
 ## Предварительно
-- Node.js 24 LTS (`node -v`), git.
+- Node.js 26 LTS (`node -v`), git.
 - Ключи в `.env` по [contracts/config.md](contracts/config.md): Telegram, Enso, OpenRouter, RPC,
   WalletConnect, `PUBLIC_BASE_URL`, `LINK_SECRET`.
 - Для Mini App: HTTPS-туннель на Pi — Cloudflare Tunnel (`deploy/cloudflared.example.yml`) или

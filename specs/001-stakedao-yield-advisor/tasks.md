@@ -23,9 +23,9 @@ description: "Task list for StakeDao Yield Advisor"
 
 ## Phase 1: Setup (Shared Infrastructure)
 
-**Purpose**: инициализация проекта Node.js 24 LTS
+**Purpose**: инициализация проекта Node.js 26 LTS
 
-- [ ] T001 Создать `package.json` (type: module, engines node >=24, scripts: `start`, `cycle`, `test`, `test:live`, `lint`, `build:webapp`, `fixtures:record`) и структуру каталогов `src/{config,db,lib,sources,domain,chain,research,pipeline,bot,web,scheduler}`, `tests/{fixtures,unit,contract,integration,live}`, `webapp/`, `deploy/` по plan.md
+- [ ] T001 Создать `package.json` (type: module, engines node >=26, scripts: `start`, `cycle`, `test`, `test:live`, `lint`, `build:webapp`, `fixtures:record`) и структуру каталогов `src/{config,db,lib,sources,domain,chain,research,pipeline,bot,web,scheduler}`, `tests/{fixtures,unit,contract,integration,live}`, `webapp/`, `deploy/` по plan.md
 - [ ] T002 Установить зависимости: fastify, @fastify/static, grammy, viem, @ensofinance/sdk, zod, croner, pino, yaml; dev: eslint, @eslint/js, prettier, c8 — в `package.json`
 - [ ] T003 [P] Настроить ESLint (flat config) и Prettier в `eslint.config.js`, `.prettierrc`; `// @ts-check` + `jsconfig.json` для проверки JSDoc
 - [ ] T004 [P] Создать `.gitignore` (`.env`, `data/`, `node_modules/`, `web/public/`), `.env.example` со всеми переменными из contracts/config.md без значений

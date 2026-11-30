@@ -90,7 +90,7 @@ payback   = cost / dailyGain   (дни)
 - **Alternatives**: обычная ссылка без Mini App — оставлена как резерв (тот же URL).
 
 ## R9. Стек на Raspberry Pi
-- **Decision**: Node.js 24 LTS (ARM64), ESM, JavaScript + JSDoc-типизация (`// @ts-check`) без сборки бэкенда.
+- **Decision**: Node.js 26 LTS (ARM64), ESM, JavaScript + JSDoc-типизация (`// @ts-check`) без сборки бэкенда.
   - HTTP: Fastify; Telegram: grammY; блокчейн: viem; Enso: `@ensofinance/sdk`;
   - БД: встроенный `node:sqlite` (без нативной сборки); миграции — SQL-файлы;
   - планировщик: croner; валидация конфигов и ответов API: zod; логи: pino;
