@@ -99,8 +99,9 @@ test('/top shows a separate near-miss block, not offered for switching', async (
   const [main, watch] = text.split('На грани');
   assert.ok(watch, 'near-miss block present');
   assert.match(watch, /не для переходов/);
-  assert.match(watch, /Pharos (C-|D)/);
-  assert.ok(!/Pharos (C-|D)\b/.test(main), 'main list has only grades ≥ C');
+  assert.match(watch, / (C-|D)\*?( ·|<|$)/);
+  const mainLines = main.split('\n').filter((l) => /^\d+\. /.test(l));
+  assert.ok(!mainLines.some((l) => / · (C-|D)\*? · /.test(l)), 'main list has only grades ≥ C');
   db.close();
 });
 
@@ -147,4 +148,19 @@ test('scheduler does not overlap cycles', async () => {
   release();
   await a;
   assert.equal(n, 1);
+});
+
+test('/run reply says what is best now', async () => {
+  const db = openDb(':memory:');
+  await runCycle({ db, http: fixtureHttp(ALL_ROUTES), cfg, kind: 'manual' });
+  const { sent, say } = harness(db, [42], async () => ({
+    runId: 7,
+    status: 'complete',
+    proposals: { sent: [] },
+  }));
+  await say(42, '/run');
+  const text = sent.at(-1).payload.text;
+  assert.match(text, /Цикл #7: complete/);
+  assert.match(text, /🏆 Лучшее сейчас:|✅ Ваша позиция|💡 Лучше вашей/);
+  db.close();
 });

@@ -4,7 +4,9 @@
 // (contracts/telegram-bot.md). Команды: /start, /top [n], /status, /run (US1); /wallet, /positions, /proposals,
 // /settings, /set, /pause, /resume, /invite и кнопки предложений (US2).
 import { Bot } from 'grammy';
-import { formatTop, formatStatus, HELP } from './format.js';
+import { formatTop, formatStatus, HELP, bestNow } from './format.js';
+import { walletsRepo } from '../db/wallets.js';
+import { positionsRepo } from '../db/positions.js';
 import { registerUs2 } from './commands.js';
 
 const RUN_COOLDOWN_SEC = 600;
@@ -68,15 +70,29 @@ export function createBot(deps) {
     await reply(ctx, `${HELP}\n\nПоследний цикл: ${run ? `#${run.id} ${run.status}` : 'ещё не было'}.`);
   });
 
+  /** Позиции этого чата (последнее сканирование). */
+  const myPositions = (chatId) => {
+    if (!deps.db) return [];
+    const wallets = walletsRepo(deps.db)
+      .active()
+      .filter((w) => w.chat_id === chatId)
+      .map((w) => w.address);
+    return positionsRepo(deps.db).latestFor(wallets);
+  };
+  const best = (chatId, view) => bestNow({ view, positions: myPositions(chatId), settings: deps.settings() });
+
   bot.command('top', async (ctx) => {
     const n = parseInt(String(ctx.match ?? '').trim(), 10);
+    const view = deps.getRanking();
     await reply(
       ctx,
-      formatTop(deps.getRanking(), {
+      formatTop(view, {
         n: Number.isFinite(n) ? n : 10,
         minGrade: deps.settings().min_pharos_grade,
         positionUsd: deps.positionUsd,
         now: now(),
+        held: new Set(myPositions(ctx.chat.id).map((p) => p.vault_name)),
+        best: best(ctx.chat.id, view),
       }),
     );
   });
@@ -97,7 +113,16 @@ export function createBot(deps) {
       const r = await deps.runNow();
       await reply(
         ctx,
-        r ? `Цикл #${r.runId}: ${r.status}. /top — рейтинг, /status — источники.` : 'Цикл уже идёт.',
+        r
+          ? [
+              `Цикл #${r.runId}: ${r.status}.`,
+              r.status === 'complete' ? best(ctx.chat.id, deps.getRanking()) : '',
+              r.proposals ? `Новых предложений: ${r.proposals.sent.length}.` : '',
+              '/top — рейтинг, /positions — позиции, /status — источники.',
+            ]
+              .filter(Boolean)
+              .join('\n')
+          : 'Цикл уже идёт.',
       );
     } catch (e) {
       deps.log?.error({ err: e }, 'ручной цикл упал');

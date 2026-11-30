@@ -106,7 +106,7 @@ async function main() {
       { positions: p.positions.length, sent: p.sent.length, errors: p.errors.length },
       'этап предложений',
     );
-    return cycle;
+    return { ...cycle, proposals: p };
   };
 
   const scheduler = createScheduler({ cfg, log, runCycle: cycleAndProposals });

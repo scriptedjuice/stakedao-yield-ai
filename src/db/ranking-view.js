@@ -9,7 +9,7 @@ export function latestRanking(db) {
   const rows = db
     .prepare(
       `SELECT v.address, v.name, v.gauge, s.apy_entry, s.apy_total_stakedao, s.apy_total_llamabox, s.temporary_share, s.tvl_usd,
-              s.pool_tvl_usd, s.rewards_runway_weeks, s.apy_next_epoch, s.sources, r.worst_grade, r.flags, r.excluded_reason,
+              s.pool_tvl_usd, s.apy_effective, s.rewards_end, s.rewards_runway_weeks, s.apy_next_epoch, s.sources, r.worst_grade, r.flags, r.excluded_reason,
               r.near_miss
          FROM yield_snapshots s
          JOIN vaults v ON v.address = s.vault
@@ -23,7 +23,9 @@ export function latestRanking(db) {
       flags: fromJson(x.flags, []),
       sources: fromJson(x.sources, {}),
     }));
-  const byApy = (a, b) => b.apy_entry - a.apy_entry || (b.pool_tvl_usd ?? 0) - (a.pool_tvl_usd ?? 0);
+  // сортировка по эффективному APY (временные награды — на оплаченный срок), при равенстве — TVL пула
+  const eff = (x) => x.apy_effective ?? x.apy_entry;
+  const byApy = (a, b) => eff(b) - eff(a) || (b.pool_tvl_usd ?? 0) - (a.pool_tvl_usd ?? 0);
   const top = rows.filter((x) => !x.excluded_reason && x.apy_entry > 0).sort(byApy);
   const watch = rows.filter((x) => x.excluded_reason && x.near_miss && x.apy_entry > 0).sort(byApy);
   const excluded = rows.filter((x) => x.excluded_reason || !(x.apy_entry > 0));

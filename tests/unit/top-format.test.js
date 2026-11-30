@@ -1,0 +1,84 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { formatTop, bestNow } from '../../src/bot/format.js';
+
+const NOW = Date.parse('2026-12-01T00:00:00Z') / 1000;
+const row = (name, nominal, eff, grade, o = {}) => ({
+  address: '0x' + name.length.toString(16).padStart(40, '0'),
+  name,
+  apy_entry: nominal,
+  apy_effective: eff,
+  temporary_share: 0,
+  pool_tvl_usd: 5e6,
+  worst_grade: grade,
+  flags: [],
+  rewards_end: null,
+  ...o,
+});
+// Живые данные 2026-12-01 (скриншот пользователя): BOLD/USDC 21 % номинально, эфф. 3,7 % — награды до 03.12
+const view = {
+  run: { id: 9, finished_at: NOW - 120 },
+  top: [
+    row('PYUSD/crvUSD', 0.2936, 0.2936, 'C+', {
+      temporary_share: 0.96,
+      rewards_end: Date.parse('2027-07-24T00:00:00Z') / 1000,
+      pool_tvl_usd: 32.8e6,
+      flags: ['rewards_spike'],
+    }),
+    row('BOLD/USDC', 0.2114, 0.037, 'A', {
+      temporary_share: 0.89,
+      rewards_end: Date.parse('2026-12-03T00:00:00Z') / 1000,
+      flags: ['rewards_spike'],
+    }),
+    row('USDC/USG', 0.1294, 0.1294, 'B-', { pool_tvl_usd: 583e3, flags: ['tvl_drop'] }),
+    row('USDT/crvUSD', 0.0427, 0.0427, 'C+'),
+  ],
+  watch: [row('frxUSD/USD3', 0.2201, 0.2201, 'C-*')],
+  excluded: new Array(327),
+};
+
+test('/top: one compact line per vault, sorted by effective APY, nominal shown when rewards end soon', () => {
+  const t = formatTop(view, { n: 10, minGrade: 'C', positionUsd: 10_000, now: NOW });
+  const lines = t.split('\n').filter((l) => /^\d+\. /.test(l));
+  assert.equal(lines.length, 4);
+  assert.match(lines[0], /PYUSD\/crvUSD.*29\.36%.*C\+.*\$32\.8M.*🎁96% до 24\.07/);
+  assert.match(lines[1], /USDC\/USG/); // эфф. 12,9 % выше, чем эфф. 3,7 % у BOLD/USDC
+  const bold = lines.find((l) => /BOLD\/USDC/.test(l));
+  assert.match(bold, /3\.70% эфф\..*\(21\.14% до 03\.12\)/);
+  assert.match(t, /📉/); // флаг падения TVL
+  assert.ok(t.split('\n').length < 22, 'compact');
+  assert.match(t, /не инвестиционный совет/);
+});
+
+test('/top marks the user position', () => {
+  const t = formatTop(view, { n: 10, now: NOW, held: new Set(['PYUSD/crvUSD']) });
+  assert.match(
+    t.split('\n').find((l) => /PYUSD/.test(l)),
+    /★/,
+  );
+});
+
+test('best now: user holds the best eligible vault', () => {
+  const s = bestNow({
+    view,
+    positions: [{ vault_name: 'PYUSD/crvUSD', apy_current: 0.2889, value_usd: 7862 }],
+    settings: { risk_premium_per_step: 0.015 },
+  });
+  assert.match(s, /✅ Ваша позиция PYUSD\/crvUSD — лучшая/);
+});
+
+test('best now: a better vault exists for the position (premium for risk respected)', () => {
+  const s = bestNow({
+    view,
+    positions: [{ vault_name: 'USDT/crvUSD', apy_current: 0.0427, value_usd: 1000 }],
+    settings: { risk_premium_per_step: 0.015 },
+  });
+  assert.match(s, /💡 Лучше вашей USDT\/crvUSD \(4\.27%\): PYUSD\/crvUSD — 29\.36%/);
+});
+
+test('best now without positions: overall best', () => {
+  assert.match(
+    bestNow({ view, positions: [], settings: {} }),
+    /🏆 Лучшее сейчас: PYUSD\/crvUSD — 29\.36% эфф\./,
+  );
+});

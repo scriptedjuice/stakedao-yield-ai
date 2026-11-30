@@ -10,6 +10,8 @@ import { assessRisk } from '../domain/risk.js';
 import { rank } from '../domain/ranking.js';
 import { tvlGrowth14d } from '../sources/llamabox.js';
 import { scrub } from '../lib/log.js';
+import { effectiveApy } from '../domain/switch-rule.js';
+import { yieldProfile } from './proposals.js';
 
 /**
  * Строки волтов из собранных данных (чистая функция поверх data).
@@ -99,7 +101,7 @@ export async function runCycle({ db, http, cfg, settings = {}, kind = 'hourly', 
     const rows = buildRows(data, sources, cfg, settings);
     const nextRows =
       kind === 'epoch_forecast' ? buildRows(data, sources, cfg, settings, { epoch: 'next' }) : null;
-    persist(db, runId, rows, nextRows, now());
+    persist(db, runId, rows, nextRows, now(), cfg.universe.position_usd);
     const ranking = rank(rows);
     runs.finish(runId, 'complete', sources, now());
     return { runId, status: 'complete', sources, ranking, rows, prices: data.prices, missingRequired: [] };
@@ -113,7 +115,7 @@ export async function runCycle({ db, http, cfg, settings = {}, kind = 'hourly', 
   }
 }
 
-function persist(db, runId, rows, nextRows, now) {
+function persist(db, runId, rows, nextRows, now, depositUsd) {
   const vaults = vaultsRepo(db);
   const risk = riskRepo(db);
   const next = new Map((nextRows || []).map((r) => [r.vault.address, r.yield.total]));
@@ -153,6 +155,9 @@ function persist(db, runId, rows, nextRows, now) {
         temporary_share: r.yield.temporaryShare,
         rewards_runway_weeks: r.runwayWeeks,
         tvl_growth_14d: r.tvlGrowth14d,
+        // эфф. APY на 30 дн.: временные награды — только на оплаченный срок (для честного /top)
+        apy_effective: effectiveApy(yieldProfile(r, depositUsd, now)),
+        rewards_end: v.rewardsEnd ?? null,
         sources: r.sources,
       });
       risk.save(runId, v.address, r.risk);

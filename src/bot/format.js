@@ -31,37 +31,100 @@ const DISCLAIMER = 'Аналитика, не инвестиционный сов
  * @param {ReturnType<typeof import('../db/ranking-view.js').latestRanking>} view
  * @param {{ n?: number, minGrade?: string, positionUsd?: number, now?: number }} [opts]
  */
+// Компактные пометки для /top (полные названия — в легенде).
+const FLAG_ICON = {
+  depeg: '🔻',
+  killed_gauge: '⛔',
+  new_pool: '🆕',
+  tvl_drop: '📉',
+  low_exit_liquidity: '💧',
+  source_mismatch: '❓',
+  partial_rating: '◐',
+  rewards_ending: '⌛',
+};
+const ddmm = (t) => (t ? new Date(t * 1000).toISOString().slice(5, 10).split('-').reverse().join('.') : '');
+const effOf = (x) => x.apy_effective ?? x.apy_entry;
+
+/** Одна строка волта: эффективный APY (если временные награды кончаются раньше 30 дн. — ещё и номинальный). */
+function topLine(x, i, held) {
+  const eff = effOf(x);
+  const nominalDiffers = x.apy_entry - eff > 0.005;
+  const apy = nominalDiffers
+    ? `<b>${pct(eff)} эфф.</b> (${pct(x.apy_entry)} до ${ddmm(x.rewards_end)})`
+    : `<b>${pct(eff)}</b>`;
+  const gift =
+    x.temporary_share > 0.3 && !nominalDiffers
+      ? ` · 🎁${pct(x.temporary_share, 0).replace('%', '')}%${x.rewards_end ? ` до ${ddmm(x.rewards_end)}` : ''}`
+      : '';
+  const icons = (x.flags ?? [])
+    .map((f) => FLAG_ICON[f])
+    .filter(Boolean)
+    .join('');
+  return `${i + 1}. ${held?.has(x.name) ? '★ ' : ''}<a href="https://app.stakedao.org/strategies/curve/1/${x.address}">${esc(x.name)}</a> ${apy} · ${esc(x.worst_grade)} · ${usd(x.pool_tvl_usd ?? x.tvl_usd)}${gift}${icons ? ` ${icons}` : ''}`;
+}
+
+/**
+ * Компактный /top: одна строка на волт, сортировка по эффективному APY на 30 дн. (временные награды — только на
+ * оплаченный срок), ★ — ваши позиции. Колонки: APY · Pharos · TVL пула · 🎁 доля наград и до какого числа.
+ * @param {ReturnType<typeof import('../db/ranking-view.js').latestRanking>} view
+ * @param {{ n?: number, minGrade?: string, positionUsd?: number, now?: number, held?: Set<string>, best?: string }} [opts]
+ */
 export function formatTop(view, opts = {}) {
   if (!view) return 'Ещё нет полного цикла сбора данных. Попробуйте /status.';
   const n = Math.min(Math.max(opts.n ?? 10, 1), 30);
+  const top = [...view.top].sort((a, b) => effOf(b) - effOf(a)).slice(0, n);
   const lines = [
-    `<b>Топ стейбл-волтов StakeDao</b> (APY на вход $${(opts.positionUsd ?? 10_000).toLocaleString('en-US')}, Pharos ≥ ${esc(opts.minGrade ?? 'C+')})`,
-    '',
+    `<b>Топ стейбл-волтов StakeDao</b> · эфф. APY 30 дн. на $${(opts.positionUsd ?? 10_000).toLocaleString('en-US')} · Pharos ≥ ${esc(opts.minGrade ?? 'C')}`,
   ];
-  view.top.slice(0, n).forEach((x, i) => {
-    const runway = x.rewards_runway_weeks ? `, инсентивы голосования ${x.rewards_runway_weeks} нед.` : '';
+  if (opts.best) lines.push(opts.best);
+  lines.push('');
+  top.forEach((x, i) => lines.push(topLine(x, i, opts.held)));
+  if (!top.length) lines.push('Нет волтов, прошедших фильтры риска.');
+  const watch = (view.watch ?? []).slice(0, 5);
+  if (watch.length)
     lines.push(
-      `${i + 1}. <a href="https://app.stakedao.org/strategies/curve/1/${x.address}">${esc(x.name)}</a> — <b>${pct(x.apy_entry)}</b>`,
-      `   временная часть ${pct(x.temporary_share, 0)}${runway} · TVL пула ${usd(x.pool_tvl_usd ?? x.tvl_usd)} · Pharos ${esc(x.worst_grade)}`,
-      `   флаги: ${esc(flagsRu(x.flags))}`,
+      '',
+      `<i>На грани (Pharos на 1–2 ступени ниже, не для переходов):</i> ${watch.map((x) => `${esc(x.name)} ${pct(effOf(x))} ${esc(x.worst_grade)}`).join(' · ')}`,
     );
-  });
-  if (!view.top.length) lines.push('Нет волтов, прошедших фильтры риска.');
-  const watch = (view.watch ?? []).slice(0, Math.min(n, 10));
-  if (watch.length) {
-    lines.push('', `<b>На грани</b> — оценка Pharos на 1–2 ступени ниже порога, не для переходов:`);
-    for (const x of watch) {
-      lines.push(
-        `• ${esc(x.name)} — ${pct(x.apy_entry)} · Pharos ${esc(x.worst_grade)} · TVL пула ${usd(x.pool_tvl_usd ?? x.tvl_usd)}${x.flags?.length ? ` · ${esc(flagsRu(x.flags))}` : ''}`,
-      );
-    }
-  }
   lines.push(
     '',
-    `Отсеяно: ${view.excluded.length}. Данные: ${isoUtc(view.run.finished_at)} (${ageMinutes(view.run.finished_at, opts.now)} мин назад).`,
-    DISCLAIMER,
+    `<i>🎁 доля временных наград · 📉 TVL падает · 🆕 новый · ◐ неполная оценка · ★ ваша позиция</i>`,
+    `Отсеяно: ${view.excluded.length}. Данные: ${isoUtc(view.run.finished_at)} (${ageMinutes(view.run.finished_at, opts.now)} мин назад). ${DISCLAIMER}`,
   );
   return lines.join('\n');
+}
+
+/**
+ * «Лучшее сейчас»: для ваших позиций — держите ли вы лучший допустимый волт (с учётом премии за риск),
+ * без позиций — лучший волт по эффективному APY.
+ * @param {{ view:any, positions:{vault_name:string, apy_current:number|null, value_usd:number}[], settings:any }} p
+ */
+export function bestNow({ view, positions, settings }) {
+  if (!view?.top?.length) return '';
+  const sorted = [...view.top].sort((a, b) => effOf(b) - effOf(a));
+  if (!positions?.length)
+    return `🏆 Лучшее сейчас: ${esc(sorted[0].name)} — ${pct(effOf(sorted[0]))} эфф., Pharos ${esc(sorted[0].worst_grade)}`;
+  const gradeOf = new Map(view.top.map((x) => [x.name, x.worst_grade]));
+  const ranks = ['A+', 'A', 'A-', 'B+', 'B', 'B-', 'C+', 'C', 'C-', 'D', 'F', 'NR'];
+  const rank = (g) => ranks.indexOf(String(g ?? 'NR').replace('*', ''));
+  const out = [];
+  for (const p of positions) {
+    const mine = view.top.find((x) => x.name === p.vault_name);
+    const myEff = mine ? effOf(mine) : (p.apy_current ?? 0);
+    const myGrade = gradeOf.get(p.vault_name) ?? 'NR';
+    const better = sorted.find((x) => {
+      if (x.name === p.vault_name) return false;
+      const steps = Math.max(0, rank(x.worst_grade) - rank(myGrade));
+      const premium = steps * (settings?.risk_premium_per_step ?? Infinity);
+      return effOf(x) - myEff > Math.max(settings?.apy_tolerance ?? 0.005, steps ? premium : 0);
+    });
+    out.push(
+      better
+        ? `💡 Лучше вашей ${esc(p.vault_name)} (${pct(myEff)}): ${esc(better.name)} — ${pct(effOf(better))} эфф., Pharos ${esc(better.worst_grade)}`
+        : `✅ Ваша позиция ${esc(p.vault_name)} — лучшая из допустимых (${pct(myEff)} эфф.)`,
+    );
+  }
+  return out.join('\n');
 }
 
 const STATUS_RU = { ok: '✅', degraded: '⚠️', down: '❌' };
