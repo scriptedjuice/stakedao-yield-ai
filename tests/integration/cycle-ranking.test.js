@@ -41,6 +41,18 @@ test('full cycle on fixtures: complete run, stable ranking with sources, persist
   db.close();
 });
 
+test('LP price for valuation comes from one source (Curve gauge lpTokenPrice) for every vault', async () => {
+  // 2026-12-01: StakeDao lpPriceInUsd PYUSD/crvUSD 1,00648 против Curve 1,00634 — при оценке свопа BOLD/USDC → PYUSD/crvUSD
+  // стороны считались разными источниками, и своп выглядел прибыльным (+$0,79) при −$0,92 у кошелька (Rabby).
+  const db = openDb(':memory:');
+  const r = await runCycle({ db, http: fixtureHttp(ALL_ROUTES), cfg, kind: 'manual' });
+  const withGauge = r.rows.filter((x) => x.gauge?.lpPrice > 0);
+  assert.ok(withGauge.length > 5);
+  for (const x of withGauge) assert.equal(x.vault.lpPrice, x.gauge.lpPrice, x.vault.name);
+  assert.ok(r.rows.every((x) => x.vault.lpPriceStakedao !== undefined), 'StakeDao price kept for reference');
+  db.close();
+});
+
 test('required source down → run incomplete, no ranking, failing source named', async () => {
   const db = openDb(':memory:');
   const http = fixtureHttp({ ...ALL_ROUTES, 'safety-grades': new Error('pharos: HTTP 503') });

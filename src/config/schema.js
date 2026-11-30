@@ -41,6 +41,8 @@ export const configSchema = z.object({
     lookback_days: z.number().int().positive(),
     cache_hours: z.number().positive(),
     model: z.string(),
+    fallback_models: z.array(z.string()).default([]),
+    max_requests_per_day: z.number().int().positive().default(40),
   }),
   sources: z.object({ required: z.array(z.string()), optional: z.array(z.string()) }),
 });

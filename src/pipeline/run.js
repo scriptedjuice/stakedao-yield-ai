@@ -26,8 +26,12 @@ export function buildRows(data, sources, cfg, settings = {}, opts = {}) {
     depeg: data.llamabox_depeg ?? null,
   };
   const ts = (name) => sources[name]?.fetched_at ?? null;
-  return data.stakedao.map((v) => {
-    const gauge = v.gauge ? (data.curve_gauges.get(v.gauge) ?? null) : null;
+  return data.stakedao.map((sd) => {
+    const gauge = sd.gauge ? (data.curve_gauges.get(sd.gauge) ?? null) : null;
+    // Цена LP для оценки позиций и свопов — из одного источника (Curve getAllGauges lpTokenPrice) для всех волтов:
+    // StakeDao lpPriceInUsd считается по своим ценам монет, и при оценке свопа A→B разные источники давали ошибку
+    // в ~$1–2 на $8K (PYUSD/crvUSD 1,00648 у StakeDao против 1,00634 у Curve, 2026-12-01).
+    const v = { ...sd, lpPriceStakedao: sd.lpPrice, lpPrice: gauge?.lpPrice > 0 ? gauge.lpPrice : sd.lpPrice };
     const pool = (v.gauge && pools.byGauge.get(v.gauge)) || pools.byLp.get(v.lpToken) || null;
     const lb = v.gauge ? (data.llamabox_stakedao?.get(v.gauge) ?? null) : null;
     const history = pool ? (data.llamabox_tvl_history?.get(pool.address) ?? null) : null;

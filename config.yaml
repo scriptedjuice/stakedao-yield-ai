@@ -29,7 +29,10 @@ rule:
 research:
   lookback_days: 14
   cache_hours: 12
-  model: "openai/gpt-5-mini:online"
+  # бесплатный ключ OpenRouter (2026-12-01): $0 бюджета, 50 запросов/сутки к :free, веб-плагин недоступен (403)
+  model: "nvidia/nemotron-3.5-super-vl:free"
+  fallback_models: ["baidu/ernie-5.5-flash-preview:free", "nvidia/nemotron-3-ultra-550b-a55b:free"]
+  max_requests_per_day: 40       # запас от лимита 50
 sources:
   required: [stakedao, pharos, curve_gauges, llamabox_or_curve_pools, ratings_map, prices]
   optional: [llamabox_stakedao, votemarket, paladin, llamabox_extras, defillama_hacks]
