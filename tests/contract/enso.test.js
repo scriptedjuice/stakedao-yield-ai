@@ -7,17 +7,19 @@ const W = '0x' + '1'.repeat(40);
 const A = '0x0f67c05a034fec0183ad74d3be42c8ba27f6c4c4';
 const B = '0x8d7f1b3a2f0b9d4e1c5a6b7c8d9e0f1a2b3c4d5e';
 
+// Фикстура — живой ответ Enso 2026-12-01: 1000 долей PYUSD/crvUSD → волт USDT/crvUSD (T048).
 test('parses route: amounts as bigint strings, priceImpact bps → fraction, gas, tx', () => {
   const r = parseRoute(fixture('enso-route.json'));
-  assert.equal(r.amountOut, '10012345678901234567890');
-  assert.equal(r.minAmountOut, '9982308641864530864000');
-  assert.equal(r.priceImpact, 0.0008);
-  assert.equal(r.gas, 612345n);
-  assert.equal(r.tx.to, '0xf75584ef6673ad213a685a1b58cc0330b8ea22cf');
+  assert.equal(r.amountOut, '980230373215930351852');
+  assert.equal(r.minAmountOut, '977289682096282560796');
+  assert.equal(r.priceImpact, 0.0001); // 1 bps
+  assert.equal(r.gas, 1835777n);
+  assert.equal(r.tx.to, '0xf75584ef6673ad213a685a1b58cc0330b8ea22cf'); // роутер Enso
   assert.deepEqual(
     r.route.map((h) => h.action),
-    ['redeem', 'swap', 'deposit'],
+    ['redeem', 'redeem', 'deposit', 'deposit'],
   );
+  assert.equal(r.route[0].protocol, 'stakedao-curve-vault-v2');
 });
 
 test('null priceImpact stays null; missing amountOut is rejected', () => {

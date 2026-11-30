@@ -6,7 +6,8 @@ import { positionsRepo } from '../db/positions.js';
 import { quotesRepo } from '../db/quotes.js';
 import { proposalsRepo } from '../db/proposals.js';
 import { entryApy } from '../domain/yield.js';
-import { evaluateSwitch } from '../domain/switch-rule.js';
+import { evaluateSwitch, effectiveApy } from '../domain/switch-rule.js';
+import { gradeRank } from '../domain/grades.js';
 import { dedupeDecision } from '../domain/dedupe.js';
 import { flagsRu } from '../bot/format.js';
 
@@ -71,11 +72,21 @@ export async function runProposals({ db, cfg, settings, cycle, deps }) {
     if (!deps.quote) continue;
 
     // кандидаты: допущенные волты, APY на вход с суммой позиции, не ниже текущего минус допуск
+    // Сравнение — по эффективному APY на 30 дней (временные награды только на оплаченный срок, FR-012), иначе
+    // истекающие награды текущего волта прячут кандидатов с лучшей органикой (BOLD/USDC 01.12.2026: 21 % ном., 3,8 % эфф.).
+    // Кандидаты с худшей оценкой Pharos отсекаются до котировки (правило всё равно их отклонит) — экономия кредитов Enso.
+    const fromEff = effectiveApy(fromProfile);
     const candidates = cycle.ranking.top
       .filter((r) => r.vault.address !== pos.vault)
-      .map((r) => ({ row: r, profile: yieldProfile(r, pos.valueUsd, now()) }))
-      .filter((c) => c.profile.apy >= fromProfile.apy - settings.apy_tolerance)
-      .sort((a, b) => b.profile.apy - a.profile.apy)
+      .filter(
+        (r) => settings.allow_worse_risk || gradeRank(r.risk.worstGrade) <= gradeRank(fromProfile.grade),
+      )
+      .map((r) => {
+        const profile = yieldProfile(r, pos.valueUsd, now());
+        return { row: r, profile, eff: effectiveApy(profile) };
+      })
+      .filter((c) => c.eff >= fromEff - settings.apy_tolerance)
+      .sort((a, b) => b.eff - a.eff)
       .slice(0, settings.top_n_candidates);
 
     let best = null;

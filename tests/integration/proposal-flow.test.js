@@ -102,6 +102,20 @@ test('no proposal when quotes lose too much (payback > 2 days and no swap profit
   db.close();
 });
 
+test('candidates are pre-filtered by effective APY: expiring rewards do not hide better organic yield', async () => {
+  // Живой случай 2026-12-01: BOLD/USDC 21 % номинально, из них 18,8 % — награда гейджа до 03.12 (2 дня) → ~3,8 % эфф.
+  const { db, cycle, deps, quotes, from } = await setup();
+  const now = deps.now();
+  from.vault = {
+    ...from.vault,
+    apr: { ...from.vault.apr, extras: 0.5, total: from.vault.apr.total + 0.5 },
+    rewardsEnd: now + 2 * 86_400,
+  };
+  await runProposals({ db, cfg, settings, cycle, deps });
+  assert.ok(quotes.length > 0, 'candidates with higher effective APY are quoted');
+  db.close();
+});
+
 test('no wallets → nothing scanned', async () => {
   const db = openDb(':memory:');
   const cycle = await runCycle({ db, http: fixtureHttp(ALL_ROUTES), cfg, settings, kind: 'manual' });
