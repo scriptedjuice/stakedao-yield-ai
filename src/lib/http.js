@@ -25,12 +25,13 @@ export function createHttp(deps = {}) {
 
   /**
    * @param {string} url
-   * @param {{ source: string, timeoutMs?: number, method?: string, body?: unknown, headers?: Record<string,string> }} opts
+   * @param {{ source: string, timeoutMs?: number, method?: string, body?: unknown, headers?: Record<string,string>, retries?: number }} opts
+   * @param {'json'|'text'} [as]
    */
-  async function json(url, opts) {
-    const { source, timeoutMs = 60_000, method = 'GET', body, headers = {} } = opts;
+  async function request(url, opts, as = 'json') {
+    const { source, timeoutMs = 60_000, method = 'GET', body, headers = {}, retries = RETRIES } = opts;
     let lastErr;
-    for (let attempt = 0; attempt <= RETRIES; attempt++) {
+    for (let attempt = 0; attempt <= retries; attempt++) {
       if (attempt > 0) await sleep(pause(attempt));
       let res;
       try {
@@ -38,7 +39,7 @@ export function createHttp(deps = {}) {
           method,
           body: body === undefined ? undefined : JSON.stringify(body),
           headers: {
-            accept: 'application/json',
+            accept: as === 'json' ? 'application/json' : '*/*',
             'user-agent': userAgent,
             ...(body ? { 'content-type': 'application/json' } : {}),
             ...headers,
@@ -56,7 +57,12 @@ export function createHttp(deps = {}) {
       if (!res.ok) throw new SourceError(source, `HTTP ${res.status}`, { status: res.status });
       const text = await res.text();
       try {
-        const out = { data: JSON.parse(text), source, fetched_at: now(), status: /** @type {'ok'} */ ('ok') };
+        const out = {
+          data: as === 'json' ? JSON.parse(text) : text,
+          source,
+          fetched_at: now(),
+          status: /** @type {'ok'} */ ('ok'),
+        };
         // заголовки (кредиты Enso и т.п.) — не перечисляемое поле, чтобы не попадали в снимки/логи
         Object.defineProperty(out, 'headers', { value: res.headers, enumerable: false });
         return out;
@@ -67,7 +73,12 @@ export function createHttp(deps = {}) {
     throw lastErr;
   }
 
-  return { json, now };
+  /** @param {string} url @param {Parameters<typeof request>[1]} opts */
+  const json = (url, opts) => request(url, opts, 'json');
+  /** Текстовый ответ (RSS/XML). @param {string} url @param {Parameters<typeof request>[1]} opts */
+  const text = (url, opts) => request(url, opts, 'text');
+
+  return { json, text, now };
 }
 
 /** @typedef {ReturnType<typeof createHttp>} Http */

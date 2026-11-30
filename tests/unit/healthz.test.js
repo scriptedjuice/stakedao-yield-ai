@@ -31,11 +31,11 @@ test('run status transitions are enforced', () => {
   db.close();
 });
 
-test('gas cost is the wallet maximum: maxFee = 2 × baseFee + tip, gas limit +25 %', () => {
+test('gas cost is the wallet maximum: maxFee = 2 × baseFee + tip, gas = 2 × Enso estimate', () => {
   // 2026-12-01: бот показал газ $1,01, Rabby — $1,74 (лимит газа с запасом × maxFeePerGas). Для решения берём
   // консервативную оценку «как в кошельке», а не среднюю цену.
   const p = gasPriceFromHistory({ baseFeePerGas: [10n ** 9n, 2n * 10n ** 9n], reward: [[1n], [3n], [2n]] });
   assert.equal(p, 2n * 2n * 10n ** 9n + 2n);
-  // 500 000 газа × 1,25 × 10 gwei × $2000 = $12,5
-  assert.ok(Math.abs(gasUsd(500_000, 10n ** 9n * 10n, 2000) - 12.5) < 1e-9);
+  // 500 000 газа × 2 × 10 gwei × $2000 = $20: своп 2026-11-30 (0xddab3f…) потратил 3,69 млн газа при оценке Enso 1,84 млн
+  assert.ok(Math.abs(gasUsd(500_000, 10n ** 9n * 10n, 2000) - 20) < 1e-9);
 });

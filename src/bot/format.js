@@ -133,11 +133,20 @@ export function formatProposal(p, ctx) {
     `Риск: Pharos ${esc(p.risk_from)} → ${esc(p.risk_to)}${ctx.evaluation?.riskStepsDown ? ` (на ${ctx.evaluation.riskStepsDown} ступ. хуже; премия ${pct(p.apy_to - p.apy_from)} ≥ нужных ${pct(ctx.evaluation.riskPremiumRequired)})` : ''}  Флаги: ${esc(flagsRu(flags))}`,
     `Маршрут Enso: ${esc(ctx.quote?.route_kind ?? '—')}${ctx.quote?.price_impact !== null && ctx.quote?.price_impact !== undefined ? `, price impact ${pct(ctx.quote.price_impact)}` : ''}`,
   ];
-  if (ctx.research && ctx.research.verdict !== 'unavailable') {
-    lines.push('', `<b>Ресерч (${esc(ctx.research.verdict)}):</b> ${esc(ctx.research.summary)}`);
+  const RESEARCH_RU = {
+    neutral: '✅ Ресерч: значимых рисков не найдено',
+    downgrade: '⚠️ Ресерч: есть риски, оцените сами',
+  };
+  if (ctx.research && RESEARCH_RU[ctx.research.verdict]) {
+    lines.push('', `<b>${RESEARCH_RU[ctx.research.verdict]}</b>`, esc(ctx.research.summary));
     for (const it of (ctx.research.items ?? []).slice(0, 5))
       lines.push(`• <a href="${esc(it.url)}">${esc(it.title)}</a> (${esc(it.date)})`);
-  } else lines.push('', '⚠️ Ресерч не выполнен — предложение не проверено по новостям.');
+    if (ctx.research.model) lines.push(`<i>модель: ${esc(ctx.research.model)}</i>`);
+  } else
+    lines.push(
+      '',
+      `⚠️ Ресерч не выполнен — предложение не проверено по новостям${ctx.research?.summary ? ` (${esc(ctx.research.summary)})` : ''}.`,
+    );
   lines.push('', `Данные: ${isoUtc(ctx.cycleFinishedAt)}. ${DISCLAIMER}`);
 
   const row = [];

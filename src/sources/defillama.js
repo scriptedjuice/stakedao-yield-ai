@@ -50,6 +50,7 @@ export function parseHacks(raw, { sinceSec = 0 } = {}) {
       amount: h.amount ?? null,
       chains: h.chain ?? [],
       technique: h.technique ?? null,
+      source: typeof h.source === 'string' && /^https?:\/\//.test(h.source) ? h.source : null,
     }));
 }
 

@@ -54,5 +54,9 @@ test('research models: OPENROUTER_MODEL comma list (priority order) overrides co
     ),
     ['nvidia/nemotron-3-ultra-550b-a55b:free', 'nvidia/nemotron-3.5-super-vl:free'],
   );
-  assert.deepEqual(researchModels({ OPENROUTER_MODEL: 'x:free,,x:free' }, research), ['x:free'], 'dedupe, no empties');
+  assert.deepEqual(
+    researchModels({ OPENROUTER_MODEL: 'x:free,,x:free' }, research),
+    ['x:free'],
+    'dedupe, no empties',
+  );
 });

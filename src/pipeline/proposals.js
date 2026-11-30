@@ -292,9 +292,18 @@ export async function runProposals({ db, cfg, settings, cycle, deps }) {
       expiresAt: now() + PROPOSAL_TTL_SEC,
     });
 
-    // US3: ресерч перед отправкой; вердикт block → blocked, без отправки
+    // US3: ресерч перед отправкой; вердикт block → blocked, без отправки. Сбой ресерча не роняет цикл:
+    // предложение уходит с пометкой «ресерч не выполнен».
+    let research = null;
     if (deps.research) {
-      const r = await deps.research({ proposalId: id, toRow: c.row, fromRow });
+      let r;
+      try {
+        r = await deps.research({ proposalId: id, toRow: c.row, fromRow });
+      } catch (e) {
+        deps.log?.warn({ err: String(e?.message ?? e) }, 'ресерч упал');
+        r = null;
+      }
+      research = r;
       if (r?.researchId)
         db.prepare('UPDATE proposals SET research_id = ? WHERE id = ?').run(r.researchId, id);
       if (r?.verdict === 'block') {
@@ -324,6 +333,7 @@ export async function runProposals({ db, cfg, settings, cycle, deps }) {
       evaluation: ev,
       quote: qRepo.get(quoteId),
       cycleFinishedAt: now(),
+      research,
     });
     result.sent.push(sent);
   }

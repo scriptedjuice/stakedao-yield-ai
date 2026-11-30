@@ -153,16 +153,16 @@ app.stakedao.org/yield и llama.box (APY ±0,5 п.п., TVL ±2 %) — quickstart
 
 ### Tests for User Story 3 ⚠️
 
-- [ ] T064 [P] [US3] Юнит-тест zod-валидации ответа LLM (обязательный url, ≤ 8 строк, отбрасывание пунктов без ссылки, мусорный/инъекционный текст не меняет вердикт-схему) в `tests/unit/research-schema.test.js`
-- [ ] T065 [P] [US3] Контрактный тест клиента OpenRouter на фикстуре в `tests/contract/openrouter.test.js`
-- [ ] T066 [P] [US3] Интеграционный тест: block → предложение `blocked` и предупреждение; unavailable → отправка с пометкой; кэш 12 ч — `tests/integration/research-flow.test.js`
+- [X] T064 [P] [US3] Юнит-тест zod-валидации ответа LLM (обязательный url, ≤ 8 строк, отбрасывание пунктов без ссылки, мусорный/инъекционный текст не меняет вердикт-схему) в `tests/unit/research-schema.test.js`
+- [X] T065 [P] [US3] Контрактный тест клиента OpenRouter на фикстуре в `tests/contract/openrouter.test.js`
+- [X] T066 [P] [US3] Интеграционный тест: block → предложение `blocked` и предупреждение; unavailable → отправка с пометкой; кэш 12 ч — `tests/integration/research-flow.test.js`
 
 ### Implementation for User Story 3
 
-- [ ] T067 [P] [US3] Реализовать клиент OpenRouter (веб-поиск, модель из конфига, таймауты) в `src/research/openrouter.js`
-- [ ] T068 [US3] Реализовать промпт (недоверенный веб-контент в разделителях), сбор токенов/протоколов пула, учёт DefiLlama hacks и вердикт в `src/research/researcher.js`, `src/research/prompt.js`
-- [ ] T069 [US3] Реализовать репозиторий ResearchSummary с кэшем (data-model.md ResearchSummary.verdict, ResearchSummary.items, ResearchSummary.summary, ResearchSummary.cache_until) в `src/db/research.js`
-- [ ] T070 [US3] Встроить ресерч перед отправкой (draft → blocked | sent) в `src/pipeline/proposals.js` и блок «Ресерч» в `src/bot/notify.js`
+- [X] T067 [P] [US3] Реализовать клиент OpenRouter (веб-поиск, модель из конфига, таймауты) в `src/research/openrouter.js`
+- [X] T068 [US3] Реализовать промпт (недоверенный веб-контент в разделителях), сбор токенов/протоколов пула, учёт DefiLlama hacks и вердикт в `src/research/researcher.js`, `src/research/prompt.js`
+- [X] T069 [US3] Реализовать репозиторий ResearchSummary с кэшем (data-model.md ResearchSummary.verdict, ResearchSummary.items, ResearchSummary.summary, ResearchSummary.cache_until) в `src/db/research.js`
+- [X] T070 [US3] Встроить ресерч перед отправкой (draft → blocked | sent) в `src/pipeline/proposals.js` и блок «Ресерч» в `src/bot/notify.js`
 
 **Checkpoint**: предложения проходят ресерч
 

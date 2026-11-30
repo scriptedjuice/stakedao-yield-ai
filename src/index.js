@@ -3,7 +3,7 @@
 // Часовой цикл: рейтинг (US1) → при полном цикле — позиции, котировки Enso и предложения (US2);
 // при неполном — предупреждение о деградации (не чаще раза в 6 ч).
 import { join } from 'node:path';
-import { loadConfig, loadDotEnv, requireEnv } from './config/index.js';
+import { loadConfig, loadDotEnv, requireEnv, researchModels } from './config/index.js';
 import { openDb } from './db/index.js';
 import { runsRepo } from './db/runs.js';
 import { settingsRepo, defaultSettings } from './db/settings.js';
@@ -23,6 +23,8 @@ import { scanPositions, sharesToAssets } from './chain/positions.js';
 import { currentGasPrice } from './chain/gas.js';
 import { quoteSwitch } from './sources/enso.js';
 import { createEnsoBudget } from './sources/enso-budget.js';
+import { createOpenRouter } from './research/openrouter.js';
+import { createResearcher } from './research/researcher.js';
 
 async function main() {
   loadDotEnv();
@@ -42,6 +44,21 @@ async function main() {
 
   let notifier;
   const budget = createEnsoBudget({ settingsRepo: settings, floor: cfg.rule.enso_min_credits });
+  // ресерч (US3): бесплатные модели OpenRouter по приоритету из OPENROUTER_MODEL / config.yaml
+  const models = researchModels(env, cfg.research);
+  const llm = env.OPENROUTER_API_KEY
+    ? createOpenRouter({
+        http,
+        key: env.OPENROUTER_API_KEY,
+        models,
+        settingsRepo: settings,
+        maxPerDay: cfg.research.max_requests_per_day,
+        log,
+      })
+    : null;
+  if (!llm) log.warn('OPENROUTER_API_KEY не задан: предложения будут без ресерча новостей');
+  else log.info({ models }, 'модели ресерча');
+  const researcher = createResearcher({ db, http, llm, cfg, log });
   let lastCycle = null; // последний полный цикл в памяти — для пересчёта предложений по кнопке
   const chainDeps = () => ({
     log,
@@ -78,6 +95,7 @@ async function main() {
         // на паузе, без ключа Enso или ниже порога кредитов — только позиции и срочные предупреждения
         quote: paused || !budget.allowAuto() ? undefined : chainDeps().quote,
         notify: (pr, ctx) => notifier.notify(pr, ctx),
+        research: (args) => researcher.research(args),
         alert: (a) => notifier.alert(a),
       },
     });

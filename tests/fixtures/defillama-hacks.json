@@ -1,0 +1,580 @@
+[
+ {
+  "date": 1793059200,
+  "name": "Fence Finance",
+  "classification": "Token & Share Accounting",
+  "technique": "Incorrect Share Accounting",
+  "amount": 1010000,
+  "chain": [
+   "Avalanche"
+  ],
+  "bridgeHack": false,
+  "targetType": "DeFi Protocol",
+  "source": "",
+  "returnedFunds": null,
+  "defillamaId": "6201",
+  "language": "Solidity",
+  "description": "An attacker exploited a tranche vault associated with Fence Finance and Valinor Digital by using a flash loan to obtain an inflated allocation of vault shares. The attacker subsequently redeemed those shares to withdraw approximately $1.01 million in USDC from the vault"
+ },
+ {
+  "date": 1793664000,
+  "name": "DeFiChain",
+  "classification": "Token & Share Accounting",
+  "technique": "Arithmetic Error",
+  "amount": null,
+  "chain": [
+   "DefiChain"
+  ],
+  "bridgeHack": false,
+  "targetType": "Chain",
+  "source": "",
+  "returnedFunds": null,
+  "defillamaId": "chain#defichain",
+  "language": "C++",
+  "description": "An attacker exploited an arithmetic overflow in DeFiChain's native account-to-account transfer mechanism, causing the blockchain to deduct only one satoshi of DFI from the sender while crediting recipients with the full transfer amounts. The vulnerability was exploited at least twice, creating approximately 184.47 billion unauthorized DFI across two addresses, more than 140 times the intended maximum supply. The development contributors contacted declined to implement a fix or rollback, leaving the vulnerability and inflated supply unaddressed"
+ },
+ {
+  "date": 1792972800,
+  "name": "Bloom Trading Bot",
+  "classification": "Frontend & Infrastructure",
+  "technique": "Supply Chain Attack",
+  "amount": 953000,
+  "chain": [
+   "Solana"
+  ],
+  "bridgeHack": false,
+  "targetType": "Wallet",
+  "source": "",
+  "returnedFunds": null,
+  "defillamaId": "5806",
+  "language": null,
+  "description": "An attacker exploited a reported remote code execution vulnerability in a third-party software module used by Bloom’s trading infrastructure, enabling unauthorized transfers from user wallets. Approximately 9,408 SOL was drained from 48 wallets belonging to nine traders within 94 seconds. Bloom attributed the incident to the third-party module and denied that private keys were exposed, while Bitquery confirmed that the transactions were signed using the affected wallets’ keys"
+ },
+ {
+  "date": 1792368000,
+  "name": "Vara Bridge",
+  "classification": "Bridge & Cross-Chain",
+  "technique": "Proof Verifier Bug",
+  "amount": 12776,
+  "chain": [
+   "Ethereum"
+  ],
+  "bridgeHack": true,
+  "targetType": "DeFi Protocol",
+  "source": "",
+  "returnedFunds": null,
+  "defillamaId": "7911",
+  "language": null,
+  "description": "An attacker reportedly exploited Vara Bridge's cross-chain proof verification process to submit fraudulent Merkle roots representing outbound messages from Vara. These roots allegedly enabled unauthorized messages to be processed on Ethereum, resulting in approximately $12,776 in losses"
+ },
+ {
+  "date": 1795219200,
+  "name": "CyberConnect",
+  "classification": "Key Compromise",
+  "technique": "Private Key Compromised",
+  "amount": 968000,
+  "chain": [
+   "Solana"
+  ],
+  "bridgeHack": true,
+  "targetType": "DeFi Protocol",
+  "source": "",
+  "returnedFunds": null,
+  "defillamaId": "3702",
+  "language": null,
+  "description": "An attacker used compromised LayerZero route-verifier signing authority to authorize fraudulent cross-chain messages, minting 5.213M unbacked CYBER on Solana. The tokens were subsequently burned and redeemed for CYBER held in the Ethereum bridge lockbox, with most proceeds sold for approximately 575 ETH. Cyber stopped the exploit and announced that its treasury would cover all unauthorized CYBER minting, while keeping the bridge paused for a security review"
+ },
+ {
+  "date": 1794009600,
+  "name": "LiquidCore",
+  "classification": "Key Compromise",
+  "technique": "Deployer Key Compromised",
+  "amount": 136664,
+  "chain": [
+   "Hyperliquid L1"
+  ],
+  "bridgeHack": false,
+  "targetType": "DeFi Protocol",
+  "source": "",
+  "returnedFunds": null,
+  "defillamaId": "7104",
+  "parentProtocolId": "parent#liquidlabs",
+  "language": "Solidity",
+  "description": "On November 7, 2026, an attacker reportedly compromised a LiquidCore deployer wallet and used its upgrade privileges to modify two liquidity pool contracts on HyperEVM. The attacker subsequently drained approximately $136,664 in USD₮0, WHYPE and UETH from the affected pools. The stolen assets were transferred to an attacker-controlled address and subsequently routed through cross-chain services, including Mayan and LI.FI. The extent of the deployer-key compromise, recovery status and plans to reimburse affected liquidity providers remain unconfirmed"
+ },
+ {
+  "date": 1794096000,
+  "name": "LNbits",
+  "classification": "Protocol Logic",
+  "technique": "Unknown",
+  "amount": null,
+  "chain": [
+   "Bitcoin",
+   "Lightning Network"
+  ],
+  "bridgeHack": false,
+  "targetType": "Wallet",
+  "source": "",
+  "returnedFunds": null,
+  "defillamaId": null,
+  "language": "Python",
+  "description": "On November 8, 2026, attackers exploited vulnerabilities in LNbits, an open-source Bitcoin Lightning wallet management platform, to create unauthorized accounts and withdraw funds from affected installations. One confirmed operator reported losing 2,285,545 satoshis, while the aggregate loss across other instances remained undisclosed. LNbits instructed operators to shut down their servers and subsequently released version 1.7.0 on November 10 to address the vulnerabilities. The project also advised operators to rotate wallet keys and funding-source credentials, with the exact attack mechanism pending a full technical report"
+ },
+ {
+  "date": 1793836800,
+  "name": "TENDRIL",
+  "classification": "Protocol Logic",
+  "technique": "Swap Logic Flaw",
+  "amount": 550000,
+  "chain": [
+   "BSC"
+  ],
+  "bridgeHack": false,
+  "targetType": "DeFi Protocol",
+  "source": "",
+  "returnedFunds": null,
+  "defillamaId": null,
+  "language": "Solidity",
+  "description": "On November 5, 2026, an attacker exploited TENDRIL's token sell logic to drain approximately 550,000 USDT from its PancakeSwap V2 liquidity pool on BSC. Each sell triggered PoolControl.sellToken(), which called TENDRIL.controlburn() to burn tokens directly from the liquidity pair and synchronize its reserves before the seller's remaining tokens arrived. The attacker used flash-loan-funded transactions to exploit the resulting reserve imbalance and withdraw nearly all the pool's USDT liquidity. ExVul estimated the attacker's campaign profit at no more than 181,910 USDT after observed purchases and gas costs, excluding an unresolved LP-position basis"
+ },
+ {
+  "date": 1794268800,
+  "name": "Curve Finance (CowSwapBurner)",
+  "classification": "Input Validation",
+  "technique": "Signature Verification Flaw",
+  "amount": 38206,
+  "chain": [
+   "Ethereum"
+  ],
+  "bridgeHack": false,
+  "targetType": "DeFi Protocol",
+  "source": "",
+  "returnedFunds": null,
+  "defillamaId": null,
+  "language": "Vyper",
+  "description": "On November 10, 2026, an attacker exploited a signature verification flaw in Curve Finance's CowSwapBurner contract on Ethereum, stealing approximately $38,206 in accumulated DAO fee revenue. The contract's isValidSignature() function validated an order description without verifying that it matched the order hash being executed, allowing the attacker to submit 138 fraudulent CoW Protocol orders and redirect proceeds from 135 fee tokens to their own address. Curve's Emergency DAO disabled the affected burner later that day and proposed replacing it with a contract that correctly validates order hashes. No user funds were affected, and the stolen revenue has not been recovered"
+ },
+ {
+  "date": 1793232000,
+  "name": "Polymarket International",
+  "classification": "Frontend & Infrastructure",
+  "technique": "Supply Chain Attack",
+  "amount": 2700000,
+  "chain": [
+   "Polygon"
+  ],
+  "bridgeHack": false,
+  "targetType": "Prediction Market",
+  "source": "",
+  "returnedFunds": null,
+  "defillamaId": "711",
+  "parentProtocolId": "parent#polymarket",
+  "language": "JavaScript",
+  "description": "Attackers reportedly compromised a third-party website monitoring service used by Polymarket, allowing malicious JavaScript to execute on its international trading platform. The script hijacked authenticated trading sessions to sell prediction-market positions and transfer assets to attacker-controlled wallets. Polymarket temporarily suspended trading, removed the affected integration, and committed to reimbursing impacted users"
+ },
+ {
+  "date": 1794960000,
+  "name": "Gonka AI",
+  "classification": "Bridge & Cross-Chain",
+  "technique": "Bridge Logic Flaw",
+  "amount": 1050000,
+  "chain": [
+   "Ethereum"
+  ],
+  "bridgeHack": false,
+  "targetType": "DeFi Protocol",
+  "source": "",
+  "returnedFunds": null,
+  "defillamaId": null,
+  "language": "Solidity",
+  "description": "An attacker reportedly replaced the epoch BLS group key used by Gonka AI's Ethereum bridge to authorize cross-chain withdrawals and WGNK minting. Using the substituted signing authority, the attacker executed unauthorized withdrawals that depleted the bridge's remaining USDT and USDC reserves and minted WGNK without corresponding GNK escrow on Gonka. The incident resulted in approximately $1.05M–$1.06M in reported losses, while the mechanism that allowed the unauthorized group-key replacement remains under investigation"
+ },
+ {
+  "date": 1795305600,
+  "name": "Endurance Bridge",
+  "classification": "Bridge & Cross-Chain",
+  "technique": "Unbacked Cross-Chain Mint",
+  "amount": 1040000,
+  "chain": [
+   "BSC"
+  ],
+  "bridgeHack": true,
+  "targetType": "DeFi Protocol",
+  "source": "",
+  "returnedFunds": null,
+  "defillamaId": "4585",
+  "language": "Solidity",
+  "description": "An attacker exploited privileged minting authority associated with Fusionist's Endurance Bridge to create unbacked ACE tokens on BSC. The attacker sold the unauthorized tokens through decentralized exchanges, extracting approximately $1.04M in stablecoins across dozens of transactions. The origin of the unauthorized minting authority remains unknown, and Fusionist advised users to suspend ACE transfers, trading and bridging on BSC while investigating"
+ },
+ {
+  "date": 1794355200,
+  "name": "Rujira AMM Strategies",
+  "classification": "Protocol Logic",
+  "technique": "Swap Logic Flaw",
+  "amount": 200000,
+  "chain": [
+   "THORChain"
+  ],
+  "bridgeHack": false,
+  "targetType": "DeFi Protocol",
+  "source": "",
+  "returnedFunds": null,
+  "defillamaId": "8396",
+  "parentProtocolId": "parent#rujira",
+  "language": null,
+  "description": "On November 10, 2026, an attacker exploited a flaw in the skew calculations of Rujira's Custom Concentrated Liquidity (CCL) strategy on THORChain, manipulating trading activity in the BTC/USDC orderbook and imbalancing existing liquidity positions. The exploit caused approximately $200,000 in losses, including $175,000 from Liquidy Finance's positions and $25,000 from other users. Rujira halted the CosmWasm application layer and announced plans to remove the vulnerable skew parameter and fully reimburse affected users before resuming operations"
+ },
+ {
+  "date": 1794096000,
+  "name": "ACryptoS",
+  "classification": "Input Validation",
+  "technique": "Missing Input Validation",
+  "amount": 665429,
+  "chain": [
+   "Arbitrum",
+   "BSC",
+   "Polygon",
+   "Base",
+   "Optimism"
+  ],
+  "bridgeHack": false,
+  "targetType": "DeFi Protocol",
+  "source": "",
+  "returnedFunds": null,
+  "defillamaId": "208",
+  "language": "Solidity",
+  "description": "On November 8, 2026, attackers exploited a missing input validation check in ACryptoS's concentrated-liquidity vaults across Arbitrum, BSC, Polygon, Base, and Optimism, stealing approximately $665,429 from 77 vaults. The vulnerable depositMulti() function accepted an incomplete token-amount array, causing the vault to undervalue its existing assets and mint disproportionately large amounts of shares for minimal deposits"
+ },
+ {
+  "date": 1795046400,
+  "name": "Fluidkey",
+  "classification": "Frontend & Infrastructure",
+  "technique": "Database Breach",
+  "amount": 1600000,
+  "chain": [
+   "Ethereum",
+   "Base",
+   "Binance",
+   "Polygon",
+   "Optimism",
+   "Arbitrum"
+  ],
+  "bridgeHack": false,
+  "targetType": "Wallet",
+  "source": "",
+  "returnedFunds": null,
+  "defillamaId": null,
+  "language": null,
+  "description": "An attacker exploited two vulnerabilities in Fluidkey's self-hosted SigNoz logging infrastructure to access internal logs containing user session tokens. Using those tokens, the attacker created and approved fraudulent transfer requests and increased two-factor spending limits. When affected users unlocked their applications, the apps signed the prepared transfers, allowing approximately $1.6M to be stolen from 52 accounts across six chains. Users' private spending keys were not compromised"
+ },
+ {
+  "date": 1794960000,
+  "name": "RNT Lend",
+  "classification": "Key Compromise",
+  "technique": "Private Key Compromised",
+  "amount": 954703,
+  "chain": [
+   "Polygon"
+  ],
+  "bridgeHack": false,
+  "targetType": "DeFi Protocol",
+  "source": "",
+  "returnedFunds": null,
+  "defillamaId": "9188",
+  "language": "Solidity",
+  "description": "An attacker used a privileged Reental administrator account to upgrade RNT Lend's USDT0 and USDC aToken proxies to malicious implementations permitting unrestricted withdrawals. Two MEV bots exploited the upgraded contracts to drain approximately $454.8K in stablecoin reserves, while the administrator account extracted another $499.9K from Reental-associated wallets and Safes. Approximately $49.34M in property tokens was also transferred but subsequently reclaimed by Reental using its token manager"
+ },
+ {
+  "date": 1792281600,
+  "name": "Coffer",
+  "classification": "Token & Share Accounting",
+  "technique": "Rounding Error",
+  "amount": 0.7,
+  "chain": [
+   "Solana"
+  ],
+  "bridgeHack": false,
+  "targetType": "DeFi Protocol",
+  "source": "",
+  "returnedFunds": null,
+  "defillamaId": "7798",
+  "language": null,
+  "description": "Coffer’s BTC pool incorrectly rounded tiny deposits to zero while still minting LP tokens, allowing an attacker to repeatedly obtain shares without providing equivalent assets. The attacker submitted thousands of minimal deposits, diluting existing liquidity providers and minting approximately $18 in illegitimate LP tokens. Coffer paused its pools on October 18, preventing further withdrawals, and deployed a fix on October 19"
+ },
+ {
+  "date": 1792627200,
+  "name": "WAX Multi-Chain Bridge",
+  "classification": "Input Validation",
+  "technique": "Missing Input Validation",
+  "amount": 90500,
+  "chain": [
+   "Solana",
+   "Ethereum",
+   "WAX"
+  ],
+  "bridgeHack": true,
+  "targetType": "DeFi Protocol",
+  "source": "",
+  "returnedFunds": null,
+  "defillamaId": null,
+  "language": null,
+  "description": "WAX’s eth.token::withdraw function failed to validate that max_fee was nonnegative. By setting max_fee = -quantity, the attacker reduced the total account debit to zero while retaining the full withdrawal amount. Because the configured withdrawal fee was zero, the fee check did not reject the transaction. The resulting withdrawal logs triggered real payouts from the bridge on Solana and Ethereum"
+ },
+ {
+  "date": 1795651200,
+  "name": "SVT",
+  "classification": "Protocol Logic",
+  "technique": "Swap Logic Flaw",
+  "amount": 56800,
+  "chain": [
+   "BSC"
+  ],
+  "bridgeHack": false,
+  "targetType": "DeFi Protocol",
+  "source": "",
+  "returnedFunds": null,
+  "defillamaId": null,
+  "language": "Solidity",
+  "description": "An attacker exploited SVT's deflationary token logic, which burned tokens directly from its PancakeSwap liquidity pool on sells and synchronized the reduced reserves. By routing transfers through PancakeSwap's router to bypass buy restrictions, the attacker repeatedly triggered the burn mechanism across 185 iterations, reducing the pool's SVT reserves while preserving its WBNB reserves. The resulting price distortion allowed the attacker to sell accumulated SVT and extract approximately 102.44 WBNB ($56.8K)"
+ },
+ {
+  "date": 1794787200,
+  "name": "Lighter Perps",
+  "classification": "Frontend & Infrastructure",
+  "technique": "API Key Compromised",
+  "amount": 10393057,
+  "chain": [
+   "zkLighter"
+  ],
+  "bridgeHack": false,
+  "targetType": "DeFi Protocol",
+  "source": "",
+  "returnedFunds": null,
+  "defillamaId": "6751",
+  "parentProtocolId": "parent#lighter",
+  "language": null,
+  "description": "On November 16, 2026, an attacker exploited a leaked API key belonging to a trader on Lighter, enabling unauthorized activity that resulted in the withdrawal of approximately 10.39 million USDC from the platform. The stolen funds were transferred to an attacker-controlled Ethereum wallet, exchanged for ETH through CoW Swap, and partially routed to Hyperliquid. Lighter confirmed that its protocol and smart contracts were not compromised, temporarily suspended withdrawals and liquidity pool creation, and activated Guardian mode to prevent further unauthorized withdrawals. An additional attempted withdrawal remained under investigation, with the full scope and recovery status unconfirmed"
+ },
+ {
+  "date": 1795219200,
+  "name": "Chainflip AMM",
+  "classification": "Key Compromise",
+  "technique": "Validator Key Compromised",
+  "amount": 11960000,
+  "chain": [
+   "Ethereum",
+   "Bitcoin"
+  ],
+  "bridgeHack": true,
+  "targetType": "DeFi Protocol",
+  "source": "",
+  "returnedFunds": null,
+  "defillamaId": "3853",
+  "parentProtocolId": "parent#chainflip",
+  "language": "Solidity",
+  "description": "An attacker exploited a vulnerability affecting Chainflip's aggregate validator signing system to authorize unauthorized withdrawals from its Bitcoin and Ethereum vaults. Approximately 122.86 BTC was stolen from the Bitcoin vault, followed by 520.22 ETH, 3.25M USDC and 758K USDT from the Ethereum vault, totaling approximately $12M. The Ethereum proceeds were converted to ETH and sent through Tornado Cash. Chainflip subsequently disclosed that it had identified the mechanism of signing-key exposure and implemented measures to prevent recurrence, but has not publicly detailed the technical root cause"
+ },
+ {
+  "date": 1795046400,
+  "name": "CALC",
+  "classification": "Frontend & Infrastructure",
+  "technique": "Key Leaked via Infrastructure",
+  "amount": 26900,
+  "chain": [
+   "Ethereum",
+   "Hyperliquid L1"
+  ],
+  "bridgeHack": false,
+  "targetType": "DeFi Protocol",
+  "source": "",
+  "returnedFunds": null,
+  "defillamaId": "2439",
+  "language": null,
+  "description": "CALC reported that its operational treasury was almost entirely drained during the Web3Auth/Keplr social-login wallet compromise. A vulnerability in Web3Auth's legacy infrastructure exposed wallet signing credentials, enabling unauthorized withdrawals from affected accounts. CALC used a Keplr hot wallet to fund its off-chain infrastructure expenses and reported losing 99.9888% of its treasury, with only a small amount identified by the recovery operation"
+ },
+ {
+  "date": 1792886400,
+  "name": "Yapeswap",
+  "classification": "Governance",
+  "technique": "Malicious Proposal",
+  "amount": 21900,
+  "chain": [
+   "Ethereum"
+  ],
+  "bridgeHack": false,
+  "targetType": "DeFi Protocol",
+  "source": "",
+  "returnedFunds": null,
+  "defillamaId": "478",
+  "language": "Solidity",
+  "description": "YapeSwap’s WorkersUnion governance contract allowed proposals to pass with zero quorum, enabling an attacker controlling approximately 0.000055% of voting power to transfer YapeFactory’s feeToSetter role to themselves. The attacker then installed a malicious Registry that returned fake vault addresses through latestVault(), while vaults() continued listing legitimate vaults. This redirected deposits into attacker-controlled destinations while YapePair incorrectly accounted for them as farming assets, resulting in approximately $21,900 in losses"
+ },
+ {
+  "date": 1794441600,
+  "name": "Edel",
+  "classification": "Protocol Logic",
+  "technique": "Unknown",
+  "amount": 300000,
+  "chain": [
+   "Ethereum"
+  ],
+  "bridgeHack": false,
+  "targetType": "DeFi Protocol",
+  "source": "",
+  "returnedFunds": null,
+  "defillamaId": "7578",
+  "language": null,
+  "description": "In November 2026, Edel Finance reported that approximately $300,000 worth of EDEL tokens had been stolen and sold on the market. The team began investigating the theft and coordinating with authorities and cryptocurrency exchanges to trace the stolen assets and block the attackers. The source of the stolen tokens, initial attack method, affected blockchain and recovery status remain undisclosed."
+ },
+ {
+  "date": 1794182400,
+  "name": "Ankr Bridge",
+  "classification": "Bridge & Cross-Chain",
+  "technique": "Cross-Chain Message Spoofing",
+  "amount": 304500,
+  "chain": [
+   "Ethereum"
+  ],
+  "bridgeHack": true,
+  "targetType": "DeFi Protocol",
+  "source": "",
+  "returnedFunds": null,
+  "defillamaId": null,
+  "language": null,
+  "description": "On November 9, 2026, an attacker exploited Ankr's cross-chain bridge on Ethereum by submitting five forged withdrawal receipts referencing a single Optimism deposit that had already been redeemed. The attacker modified the recipients, assets, and withdrawal amounts, while presenting valid signatures from the bridge's trusted consensus signer. The bridge accepted the falsified receipts and released approximately $304,500 in assets, including ankrETH, ankrPOL, ANKR, and other staking tokens. The origin of the unauthorized signatures remains under investigation"
+ },
+ {
+  "date": 1794960000,
+  "name": "K3 Capital",
+  "classification": "Input Validation",
+  "technique": "Missing Input Validation",
+  "amount": 3428800,
+  "chain": [
+   "Ethereum"
+  ],
+  "bridgeHack": false,
+  "targetType": "DeFi Protocol",
+  "source": "",
+  "returnedFunds": null,
+  "defillamaId": "6205",
+  "language": "Solidity",
+  "description": "Attackers exploited missing input validation in K3 Capital's sBOLD vault swap function, which accepted caller-supplied 1inch swap calldata without verifying that the approved collateral was actually spent. By supplying fraudulent swap instructions, attackers increased the vault's share price, redeemed sBOLD for excess BOLD, and used leftover router approvals to reclaim their collateral. Repeated across 99 transactions, the exploit drained approximately $3.43M from the vault"
+ },
+ {
+  "date": 1793059200,
+  "name": "Zilliqa X-Bridge",
+  "classification": "Key Compromise",
+  "technique": "Private Key Compromised",
+  "amount": null,
+  "chain": [
+   "Zilliqa"
+  ],
+  "bridgeHack": true,
+  "targetType": "DeFi Protocol",
+  "source": "",
+  "returnedFunds": null,
+  "defillamaId": null,
+  "language": null,
+  "description": "Zilliqa confirmed a security incident affecting its X-Bridge and ZRC2 proxy contracts associated with certain liquidity pools, including PlunderSwap. The affected assets include zUSDT, SEED, kUSD, and Zoge, while native ZIL and the Zilliqa EVM network reportedly remain unaffected. X-Bridge remains paused while operational keys are rotated and investigations continue"
+ },
+ {
+  "date": 1793059200,
+  "name": "Predict Fun",
+  "classification": "Frontend & Infrastructure",
+  "technique": "Frontend Compromise",
+  "amount": 400000,
+  "chain": [
+   "BSC"
+  ],
+  "bridgeHack": false,
+  "targetType": "Prediction Market",
+  "source": "",
+  "returnedFunds": null,
+  "defillamaId": "5129",
+  "language": null,
+  "description": "Several Predict.fun users experienced unauthorized wallet transfers totaling approximately 400,000 USDT. Preliminary findings suggest a possible compromise of the project’s API documentation website, which was hosted by a third-party provider. Predict.fun took the documentation site offline as a precaution and committed to reimbursing affected users"
+ },
+ {
+  "date": 1794873600,
+  "name": "B18 TimeBank",
+  "classification": "Protocol Logic",
+  "technique": "Unknown",
+  "amount": 404540,
+  "chain": [
+   "Base"
+  ],
+  "bridgeHack": false,
+  "targetType": "DeFi Protocol",
+  "source": "",
+  "returnedFunds": null,
+  "defillamaId": null,
+  "language": null,
+  "description": "On November 17, 2026, an attacker exploited B18 TimeBank's level-reward voucher redemption mechanism on Base, withdrawing approximately $404,540 in USDC from the protocol's settlement contract. The attacker redeemed signed reward vouchers to trigger the unauthorized withdrawal in a single identified transaction"
+ },
+ {
+  "date": 1794960000,
+  "name": "Peapods Finance",
+  "classification": "Key Compromise",
+  "technique": "Deployer Key Compromised",
+  "amount": null,
+  "chain": null,
+  "bridgeHack": false,
+  "targetType": "DeFi Protocol",
+  "source": "",
+  "returnedFunds": null,
+  "defillamaId": "4063",
+  "language": "Solidity",
+  "description": "Peapods Finance reported a suspected compromise of its deployer key, which was used to assign minting permissions on L2 PEAS contracts. The attacker minted unauthorized PEAS, bridged the tokens to Ethereum mainnet, and sold them into market liquidity. The team removed approximately 98–99% of L2 liquidity to limit further losses and warned users to withdraw LP and leveraged yield farming positions while investigating the compromise"
+ },
+ {
+  "date": 1647475200,
+  "name": "ApeCoin",
+  "classification": "Governance",
+  "technique": "Flashloan Governance Attack",
+  "amount": 820000,
+  "chain": [
+   "Ethereum"
+  ],
+  "bridgeHack": false,
+  "targetType": "Token",
+  "source": "",
+  "returnedFunds": null,
+  "defillamaId": "2665",
+  "language": null,
+  "description": "ApeCoin airdrop lacked snapshot protection against flash loans. An attacker flash-loaned BAYC NFTs from NFTX, claimed the airdrop allocation for those NFTs (60,564 APE tokens), and sold them for ~$820K profit in ETH."
+ },
+ {
+  "date": 1641081600,
+  "name": "DefiChain",
+  "classification": "Token & Share Accounting",
+  "technique": "Incorrect Fee Accounting",
+  "amount": null,
+  "chain": [
+   "DefiChain"
+  ],
+  "bridgeHack": true,
+  "targetType": "Chain",
+  "source": "",
+  "returnedFunds": null,
+  "defillamaId": "chain#defichain",
+  "language": null,
+  "description": "DeFiChain’s atomic swap implementation contained a fee-denomination vulnerability that allowed attackers to substitute BTC for DFI while preserving the numerical fee amount. This caused the protocol to pay disproportionately large fees in BTC-denominated assets, introducing unbacked dBTC into circulation. The vulnerability existed from approximately June 2021 and was discovered on January 2, 2022."
+ },
+ {
+  "date": 1528588800,
+  "name": "Coinrail",
+  "classification": "Access Control",
+  "technique": "Improper Access Control",
+  "amount": 37200000,
+  "chain": [
+   "Ethereum"
+  ],
+  "bridgeHack": false,
+  "targetType": "CEX",
+  "source": "",
+  "returnedFunds": null,
+  "defillamaId": null,
+  "language": null,
+  "description": "On June 10, 2018, South Korean exchange Coinrail suffered an intrusion that resulted in the theft of over $40M in altcoins. The attack compromised approximately 30% of assets held on the platform, including ~$20M in NPXS tokens, $14M in Aston X, and $6M in other tokens. Two-thirds of stolen assets were recovered through partner exchanges."
+ }
+]
