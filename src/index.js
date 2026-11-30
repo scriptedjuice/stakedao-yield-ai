@@ -13,7 +13,7 @@ import { createLogger } from './lib/log.js';
 import { runCycle } from './pipeline/run.js';
 import { runProposals } from './pipeline/proposals.js';
 import { refreshProposal } from './pipeline/refresh.js';
-import { createScheduler } from './scheduler/index.js';
+import { createScheduler, needsCycleOnStart } from './scheduler/index.js';
 import { buildServer } from './web/server.js';
 import { createBot } from './bot/index.js';
 import { createNotifier } from './bot/alerts.js';
@@ -177,7 +177,8 @@ async function main() {
 
   scheduler.start();
   log.info({ next: scheduler.nextRuns() }, 'планировщик запущен');
-  if (!runs.last('complete')) scheduler.trigger('hourly').catch(() => {});
+  // данные устарели (бот был остановлен и пропустил часовой цикл) → цикл сразу при старте
+  if (needsCycleOnStart(runs.last('complete'))) scheduler.trigger('hourly').catch(() => {});
 
   const shutdown = async (sig) => {
     log.info({ sig }, 'остановка');

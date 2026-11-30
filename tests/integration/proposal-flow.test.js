@@ -212,3 +212,17 @@ test('quote stores gas units and gas price for later calibration against the rea
   assert.equal(q.gas_price_wei, String(3n * 10n ** 9n));
   db.close();
 });
+
+test('/positions data: the latest scan wins even when it found nothing (no stale positions)', async () => {
+  const { positionsRepo } = await import('../../src/db/positions.js');
+  const { db, cycle, deps } = await setup();
+  await runProposals({ db, cfg, settings, cycle, deps }); // позиция найдена
+  assert.equal(positionsRepo(db).latestFor([W]).length, 1);
+  const cycle2 = await runCycle({ db, http: fixtureHttp(ALL_ROUTES), cfg, settings, kind: 'manual' });
+  deps.scanPositions = async () => []; // позицию вывели
+  await runProposals({ db, cfg, settings, cycle: cycle2, deps });
+  const latest = positionsRepo(db).latestFor([W]);
+  assert.equal(latest.length, 0, 'old positions are not shown after a scan that found nothing');
+  assert.equal(positionsRepo(db).lastScan().runId, cycle2.runId);
+  db.close();
+});

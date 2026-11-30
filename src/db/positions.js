@@ -19,10 +19,21 @@ export function positionsRepo(db) {
     get(id) {
       return db.prepare('SELECT * FROM positions WHERE id = ?').get(id) ?? null;
     },
-    /** Позиции последнего полного цикла, где они сканировались. */
+    /** Отметить, что кошельки просканированы в этом цикле (даже если позиций не нашлось). */
+    markScanned(runId, at) {
+      db.prepare(
+        'INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value',
+      ).run('_positions_last_scan', JSON.stringify({ runId, at }));
+    },
+    /** @returns {{ runId:number, at:number }|null} */
+    lastScan() {
+      const r = db.prepare("SELECT value FROM settings WHERE key = '_positions_last_scan'").get();
+      return r ? JSON.parse(r.value) : null;
+    },
+    /** Позиции последнего сканирования; если оно ничего не нашло — пусто (а не позиции старого цикла). */
     latestFor(wallets) {
       if (!wallets.length) return [];
-      const run = db.prepare('SELECT max(run_id) AS r FROM positions').get().r;
+      const run = this.lastScan()?.runId ?? db.prepare('SELECT max(run_id) AS r FROM positions').get().r;
       if (!run) return [];
       const ph = wallets.map(() => '?').join(',');
       return db

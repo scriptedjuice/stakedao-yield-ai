@@ -66,8 +66,16 @@ export function registerUs2(bot, d) {
   });
 
   bot.command('positions', async (ctx) => {
-    const list = positionsRepo(d.db).latestFor(myWallets(ctx.chat.id));
-    return d.reply(ctx, formatPositions(list));
+    const repo = positionsRepo(d.db);
+    const mine = myWallets(ctx.chat.id);
+    return d.reply(
+      ctx,
+      formatPositions(repo.latestFor(mine), new Map(), {
+        scannedAt: repo.lastScan()?.at ?? null,
+        now: d.now(),
+        hasWallets: mine.length > 0,
+      }),
+    );
   });
 
   /** Список предложений с кнопками пересчёта и обновления (актуальная информация по запросу). */

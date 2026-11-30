@@ -226,16 +226,26 @@ export function formatProposals(list) {
   ].join('\n');
 }
 
-/** @param {any[]} positions строки positionsRepo.latestFor */
-export function formatPositions(positions, bestByPosition = new Map()) {
+/**
+ * @param {any[]} positions строки positionsRepo.latestFor
+ * @param {{ scannedAt?: number|null, now?: number, hasWallets?: boolean }} [meta] время последнего сканирования кошельков
+ */
+export function formatPositions(positions, bestByPosition = new Map(), meta = {}) {
+  const when = meta.scannedAt
+    ? `Данные на ${isoUtc(meta.scannedAt)} (${ageMinutes(meta.scannedAt, meta.now)} мин назад). Обновить сейчас: /run`
+    : 'Кошельки ещё не сканировались. Запустить: /run';
   if (!positions.length)
-    return 'Позиций в стейбл-волтах StakeDao не найдено. Добавьте адрес: /wallet add 0x…';
+    return meta.hasWallets
+      ? `Позиций в стейбл-волтах StakeDao не найдено.\n${when}`
+      : 'Позиций в стейбл-волтах StakeDao не найдено. Добавьте адрес: /wallet add 0x…';
   return [
     '<b>Позиции</b>',
     ...positions.map((p) => {
       const best = bestByPosition.get(p.id);
       return `• ${esc(p.vault_name)} (${p.kind === 'vault' ? 'волт' : p.kind === 'lp_unstaked' ? 'LP без стейкинга' : 'гейдж Curve'}) — ${usd(p.value_usd)}, APY ${pct(p.apy_current)} · <code>${short(p.wallet)}</code>${best ? `\n   лучший кандидат: ${esc(best)}` : ''}`;
     }),
+    '',
+    when,
   ].join('\n');
 }
 

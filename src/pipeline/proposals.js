@@ -178,6 +178,7 @@ export async function runProposals({ db, cfg, settings, cycle, deps }) {
     cycle.rows.map((r) => r.vault),
   );
   const pRepo = positionsRepo(db);
+  pRepo.markScanned(cycle.runId, now());
   const qRepo = quotesRepo(db);
   const prRepo = proposalsRepo(db);
   const ethUsd = cycle.prices?.eth ?? 0;

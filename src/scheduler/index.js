@@ -2,6 +2,11 @@
 // Планировщик (croner, UTC): ежечасный цикл; параллельные циклы не запускаются (защита и в БД — status running).
 import { Cron } from 'croner';
 
+/** При старте: цикл нужен, если полного ещё не было или последний старше maxAgeSec (пропущен часовой цикл). */
+export function needsCycleOnStart(lastComplete, now = Math.floor(Date.now() / 1000), maxAgeSec = 3600) {
+  return !lastComplete?.finished_at || now - lastComplete.finished_at > maxAgeSec;
+}
+
 /**
  * @param {{ cfg: any, runCycle: (kind: string) => Promise<any>, log?: any }} deps
  */

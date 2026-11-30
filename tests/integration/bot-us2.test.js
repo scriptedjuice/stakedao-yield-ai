@@ -258,3 +258,21 @@ test('reject button moves proposal to rejected; /proposals lists it', async () =
   assert.match(h.last(), /rejected|отклонено/);
   db.close();
 });
+
+test('/positions says when the data was collected and how to refresh', async () => {
+  const { formatPositions } = await import('../../src/bot/format.js');
+  const t = formatPositions(
+    [{ id: 1, vault_name: 'PYUSD/crvUSD', kind: 'vault', value_usd: 7862, apy_current: 0.289, wallet: W }],
+    new Map(),
+    { scannedAt: 1_796_068_508, now: 1_796_069_900 },
+  );
+  assert.match(t, /Данные на 2026-11-30T19:55:08Z \(23 мин назад\)/);
+  assert.match(t, /\/run/);
+  const empty = formatPositions([], new Map(), {
+    scannedAt: 1_796_068_508,
+    now: 1_796_069_900,
+    hasWallets: true,
+  });
+  assert.match(empty, /не найдено/);
+  assert.doesNotMatch(empty, /Добавьте адрес/);
+});
