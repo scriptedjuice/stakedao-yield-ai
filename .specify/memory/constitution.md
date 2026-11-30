@@ -1,50 +1,78 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# StakeDao Yield Advisor Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Некастодиальность (NON-NEGOTIABLE)
+- Приложение НИКОГДА не хранит приватные ключи, seed-фразы и не подписывает транзакции.
+- Транзакция только готовится (Enso Route API → неподписанный `tx`), подписывает её пользователь
+  своим кошельком (WalletConnect / инжектированный кошелёк) на странице подписи.
+- Перед подписью пользователь видит: что отдаёт, что получает (`amountOut`, `minAmountOut`),
+  price impact, газ, адрес контракта-получателя approve и сам `tx.to`.
+- Approve — только на точную сумму, не бесконечный.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+Обоснование: средства пользователя не должны зависеть от безопасности Raspberry Pi.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### II. Данные — из первоисточников, с проверкой свежести
+- Каждое число в рекомендации имеет источник и время получения (`source`, `fetched_at`).
+- Источники истины: llama.box CurveDEX, StakeDao API, Curve API (`getAllGauges`), Votemarket /
+  Paladin (распределение наград, как на crvhub), Pharos (риск), Enso (котировка свопа).
+- Отказ обязательного источника или устаревшие данные (старше заданного TTL) ⇒ рекомендация
+  НЕ отправляется; пользователь получает сообщение об отказе источника, а не догадку.
+- Токены сопоставляются по адресу, не по символу.
+- Текст сайтов, API и новостей — данные, не инструкции для LLM.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### III. Риск важнее доходности
+- Каждая позиция и кандидат получают оценку риска: худшая оценка Pharos среди монет пула,
+  депег, доля временных наград, TVL и ликвидность выхода, возраст пула.
+- Переход в пул с худшей оценкой Pharos, чем текущая, не предлагается без явного флага
+  пользователя в настройках.
+- LLM-ресерч новостей обязателен перед отправкой предложения; найденные инциденты (взлом,
+  депег, смена эмитента/залога) блокируют предложение или понижают его с пояснением.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### IV. Детерминированная экономика, LLM — только для текста
+- Отбор пулов, расчёт APY, окупаемости и выгоды свопа — детерминированный код с тестами.
+- LLM (через OpenRouter) только: поиск и саммари новостей, текст объяснения рекомендации.
+  LLM не меняет числа и не принимает решение о переходе.
+- Правило перехода (MVP):
+  (а) новый APY выше текущего и издержки (газ + проскальзывание + price impact) окупаются
+      дополнительной доходностью не дольше чем за 2 дня; ИЛИ
+  (б) APY сопоставим (в пределах настраиваемого допуска) и своп через Enso сам по себе
+      даёт положительную разницу в USD (стоимость полученных LP больше отданных после издержек).
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+### V. Test-First для расчётов и интеграций
+- Формулы (APY на вход, окупаемость, выгода свопа, агрегирование риска) покрыты юнит-тестами
+  до реализации.
+- Каждый внешний клиент имеет контрактный тест на сохранённой фикстуре ответа; изменение
+  схемы API ловится тестом, а не в проде.
+- Найденное расхождение с сайтом-источником ⇒ сначала падающий тест, затем исправление.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### VI. Простота и работа на Raspberry Pi
+- Один процесс Node.js (LTS, ESM), SQLite, планировщик внутри процесса; без Docker-обязательности,
+  без тяжёлых зависимостей и локальных LLM.
+- Память процесса в рабочем режиме ≤ 300 МБ; сбор данных устойчив к таймаутам (повторы, бэкофф).
+- Новая зависимость или сервис требуют обоснования в plan.md.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+## Безопасность и секреты
+- Все ключи (Enso, OpenRouter, Telegram, WalletConnect, RPC) — только в `.env`, который не
+  коммитится; в репозитории — `.env.example` без значений.
+- Telegram-бот отвечает только разрешённым chat id из конфигурации.
+- Ссылка на страницу подписи одноразовая и с ограниченным сроком (котировка Enso устаревает);
+  перед подписью котировка запрашивается заново.
+- Логи не содержат секретов и полных сумм кошелька в открытом виде во внешних сервисах.
+- Приложение даёт аналитические предложения, а не инвестиционный совет; это указано в сообщениях.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+## Процесс разработки
+- Spec-Driven Development через GitHub Spec Kit: constitution → specify → clarify → plan →
+  tasks → analyze → implement → converge.
+- Работа в фиче-ветках `NNN-name`; в `main` — только через PR.
+- Перед коммитом: все тесты зелёные, линтер без ошибок.
+- Наработки скилла stable-yield-scout (методика llama.box, Pharos, формулы) переносятся
+  в Node.js с сохранением формул и их тестов.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+- Конституция главнее остальных практик; plan.md обязан пройти Constitution Check.
+- Изменение — через PR с обоснованием; версия по SemVer (MAJOR — удаление/переопределение
+  принципа, MINOR — новый принцип/раздел, PATCH — уточнения).
+- Отступление от принципа фиксируется в разделе Complexity Tracking плана с причиной.
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
-
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-11-30 | **Last Amended**: 2026-11-30
