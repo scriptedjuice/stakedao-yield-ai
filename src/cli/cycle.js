@@ -48,11 +48,19 @@ console.table(
     'llama.box': p(x.lbTotal),
     временная: p(x.yield.temporaryShare),
     'runway нед': x.runwayWeeks ?? '—',
+    'TVL пула': m(x.pool?.tvl ?? x.vault.tvl),
     'TVL волта': m(x.vault.tvl),
     Pharos: x.risk.worstGrade,
     флаги: x.risk.flags.join(',') || '—',
   })),
 );
-console.log(`Отсеяно: ${r.ranking.excluded.length}`);
+if (r.ranking.watch.length) {
+  console.log('\nНа грани (оценка Pharos на 1–2 ступени ниже порога, не для переходов):');
+  for (const x of r.ranking.watch.slice(0, Number(values.top)))
+    console.log(
+      `  ${p(x.yield.total).padStart(7)}  ${x.risk.worstGrade.padEnd(4)} пул ${m(x.pool?.tvl ?? x.vault.tvl).padStart(7)}  ${x.vault.name}`,
+    );
+}
+console.log(`\nОтсеяно: ${r.ranking.excluded.length}`);
 for (const e of r.ranking.excluded) console.log(`  ${e.name} — ${e.reason}`);
 db.close();

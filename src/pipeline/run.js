@@ -132,6 +132,7 @@ function persist(db, runId, rows, nextRows, now) {
       );
       vaults.snapshot(runId, v.address, {
         tvl_usd: v.tvl,
+        pool_tvl_usd: r.pool?.tvl ?? null,
         lp_price_usd: v.lpPrice,
         apy_fees: r.yield.fees,
         apy_crv: r.yield.crv,

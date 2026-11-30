@@ -8,6 +8,9 @@ import { worstGrade, isAtLeast, gradeRank, isPartial } from './grades.js';
  *             depeg?: { band:number, coins: Map<string,{price:number}> } | null }} RiskCtx
  */
 
+/** «На грани»: оценка на 1–2 ступени ниже порога, остальные фильтры пройдены (показ в /top, без предложений). */
+export const NEAR_MISS_STEPS = 2;
+
 /** Стейблы других валют и золото (по символу): EURA, EURC, cEUR, CJPY, KRWQ, XSGD, PAXG… */
 export const NON_USD_FIAT = /EUR|CHF|JPY|GBP|KRW|CNY|CNH|SGD|AUD|CAD|BRL|MXN|TRY|XAU|PAXG|GOLD/i;
 
@@ -95,16 +98,38 @@ export function assessRisk(row, ctx, cfg, settings = {}) {
     flags.push('source_mismatch');
   if (coinGrades.some((c) => c.grade === 'NR' || isPartial(c.grade))) flags.push('partial_rating');
 
-  let excludedReason = null;
+  // Причины исключения кроме оценки — чтобы понять, «на грани» ли волт (исключён только из-за оценки).
   const blocking = flags.filter((f) => cfg.risk.block_flags.includes(f));
-  if (!isStable) excludedReason = 'не стейбл-пул';
+  // Минимальный TVL — по пулу Curve: от него зависит выход; доля StakeDao в пуле на выход не влияет
+  // (USDC/USDT 30.11.2026: пул $6M, волт $479K — раньше ошибочно отсеивался).
+  const poolTvl = Math.max(row.poolTvl ?? row.vaultTvl ?? 0, 0);
+  const otherReason = !isStable
+    ? 'не стейбл-пул'
+    : blocking.length
+      ? `флаги: ${blocking.join(', ')}`
+      : poolTvl < cfg.universe.min_tvl_usd
+        ? `TVL пула ниже $${cfg.universe.min_tvl_usd}`
+        : null;
+
+  let excludedReason;
+  let nearMiss = false;
+  if (!isStable) excludedReason = otherReason;
   else if (worst === 'NR') {
     const nr = coinGrades.filter((c) => c.grade === 'NR').map((c) => c.symbol);
     excludedReason = `нет оценки Pharos: ${nr.join(', ')}`;
-  } else if (!isAtLeast(worst, minGrade)) excludedReason = `оценка Pharos ${worst} ниже ${minGrade}`;
-  else if (blocking.length) excludedReason = `флаги: ${blocking.join(', ')}`;
-  else if (Math.max(row.vaultTvl, 0) < cfg.universe.min_tvl_usd)
-    excludedReason = `TVL волта ниже $${cfg.universe.min_tvl_usd}`;
+  } else if (!isAtLeast(worst, minGrade)) {
+    excludedReason = `оценка Pharos ${worst} ниже ${minGrade}`;
+    const gap = gradeRank(worst) - gradeRank(minGrade);
+    nearMiss = !otherReason && gap >= 1 && gap <= NEAR_MISS_STEPS;
+  } else excludedReason = otherReason;
 
-  return { coinGrades, worstGrade: worst, flags, level: gradeRank(worst), excludedReason, isStable };
+  return {
+    coinGrades,
+    worstGrade: worst,
+    flags,
+    level: gradeRank(worst),
+    excludedReason,
+    isStable,
+    nearMiss,
+  };
 }

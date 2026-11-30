@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readdirSync } from 'node:fs';
 import { openDb, migrate } from '../../src/db/index.js';
 
 const TABLES = [
@@ -31,6 +32,10 @@ test('migrations are idempotent', () => {
   const db = openDb(':memory:');
   assert.doesNotThrow(() => migrate(db));
   const n = db.prepare('select count(*) as n from schema_migrations').get().n;
-  assert.equal(n, 1);
+  assert.equal(
+    n,
+    readdirSync(new URL('../../src/db/migrations/', import.meta.url)).filter((f) => f.endsWith('.sql'))
+      .length,
+  );
   db.close();
 });

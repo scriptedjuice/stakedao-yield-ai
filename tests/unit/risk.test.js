@@ -122,7 +122,39 @@ test('blocking flag excludes even a well-rated pool; small TVL excluded', () => 
   const killed = assessRisk({ ...base, gauge: { isKilled: true } }, ctx, cfg);
   assert.match(killed.excludedReason, /killed_gauge/);
   const small = assessRisk({ ...base, vaultTvl: 100_000, poolTvl: 100_000 }, ctx, cfg);
-  assert.match(small.excludedReason, /TVL/);
+  assert.match(small.excludedReason, /TVL пула/);
+});
+
+test('min TVL is checked on the Curve pool (exit liquidity), not on the StakeDao vault share', () => {
+  // USDC/USDT 30.11.2026: пул $6M, доля StakeDao $479K — раньше ошибочно отсеивался
+  const r = assessRisk({ ...base, vaultTvl: 479_000, poolTvl: 6_000_000 }, ctx, cfg);
+  assert.equal(r.excludedReason, null);
+  const empty = assessRisk({ ...base, vaultTvl: 0, poolTvl: 20_000_000 }, ctx, cfg);
+  assert.equal(empty.excludedReason, null);
+});
+
+test('near miss: excluded only by grade, 1–2 steps below the minimum', () => {
+  const W = '0x' + '9'.repeat(40);
+  const c2 = { ...ctx, ratingsMap: new Map([...ctx.ratingsMap, [W, 'w']]) };
+  const mk = (g) => {
+    c2.pharos = new Map([...ctx.pharos, ['w', { grade: g }]]);
+    return assessRisk({ ...base, coins: [base.coins[0], { address: W, symbol: 'W', price: 1 }] }, c2, cfg, {
+      min_pharos_grade: 'C',
+    });
+  };
+  assert.equal(mk('C').nearMiss, false); // проходит
+  assert.equal(mk('C-').nearMiss, true); // на 1 ступень ниже
+  assert.equal(mk('D').nearMiss, true); // на 2 ступени ниже
+  assert.equal(mk('F').nearMiss, false); // слишком низко
+  // исключён и по другой причине (killed gauge) → не «на грани»
+  c2.pharos = new Map([...ctx.pharos, ['w', { grade: 'C-' }]]);
+  const killed = assessRisk(
+    { ...base, gauge: { isKilled: true }, coins: [base.coins[0], { address: W, symbol: 'W', price: 1 }] },
+    c2,
+    cfg,
+    { min_pharos_grade: 'C' },
+  );
+  assert.equal(killed.nearMiss, false);
 });
 
 test('rated non-USD stablecoins (EUR ~$1.16) are not USD-stable', () => {

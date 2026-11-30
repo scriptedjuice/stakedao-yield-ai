@@ -84,6 +84,26 @@ test('/top before any cycle and after a cycle on fixtures', async () => {
   db.close();
 });
 
+test('/top shows a separate near-miss block, not offered for switching', async () => {
+  const db = openDb(':memory:');
+  const { sent, say } = harness(db);
+  await runCycle({
+    db,
+    http: fixtureHttp(ALL_ROUTES),
+    cfg,
+    kind: 'manual',
+    settings: { min_pharos_grade: 'C' },
+  });
+  await say(42, '/top');
+  const text = sent.at(-1).payload.text;
+  const [main, watch] = text.split('На грани');
+  assert.ok(watch, 'near-miss block present');
+  assert.match(watch, /не для переходов/);
+  assert.match(watch, /Pharos (C-|D)/);
+  assert.ok(!/Pharos (C-|D)\b/.test(main), 'main list has only grades ≥ C');
+  db.close();
+});
+
 test('/status lists sources with required marker; incomplete run points to last complete data', async () => {
   const db = openDb(':memory:');
   const { sent, say } = harness(db);

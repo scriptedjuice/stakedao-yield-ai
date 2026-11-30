@@ -10,7 +10,7 @@ universe:
   stable_only: true
   position_usd: 10000            # депозит по умолчанию для APY на вход в рейтинге
 risk:
-  min_pharos_grade: "C+"
+  min_pharos_grade: "C"
   block_flags: [depeg, killed_gauge, paused, hack_recent]
   source_mismatch_pp: 0.005      # 0,5 п.п. расхождения StakeDao vs llama.box
   rewards_spike_share: 0.7       # доля временных наград, выше — флаг

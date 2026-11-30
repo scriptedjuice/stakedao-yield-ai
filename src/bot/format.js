@@ -42,11 +42,20 @@ export function formatTop(view, opts = {}) {
     const runway = x.rewards_runway_weeks ? `, оплачено ${x.rewards_runway_weeks} нед.` : '';
     lines.push(
       `${i + 1}. <a href="https://app.stakedao.org/strategies/curve/1/${x.address}">${esc(x.name)}</a> — <b>${pct(x.apy_entry)}</b>`,
-      `   временная часть ${pct(x.temporary_share, 0)}${runway} · TVL ${usd(x.tvl_usd)} · Pharos ${esc(x.worst_grade)}`,
+      `   временная часть ${pct(x.temporary_share, 0)}${runway} · TVL пула ${usd(x.pool_tvl_usd ?? x.tvl_usd)} · Pharos ${esc(x.worst_grade)}`,
       `   флаги: ${esc(flagsRu(x.flags))}`,
     );
   });
   if (!view.top.length) lines.push('Нет волтов, прошедших фильтры риска.');
+  const watch = (view.watch ?? []).slice(0, Math.min(n, 10));
+  if (watch.length) {
+    lines.push('', `<b>На грани</b> — оценка Pharos на 1–2 ступени ниже порога, не для переходов:`);
+    for (const x of watch) {
+      lines.push(
+        `• ${esc(x.name)} — ${pct(x.apy_entry)} · Pharos ${esc(x.worst_grade)} · TVL пула ${usd(x.pool_tvl_usd ?? x.tvl_usd)}${x.flags?.length ? ` · ${esc(flagsRu(x.flags))}` : ''}`,
+      );
+    }
+  }
   lines.push(
     '',
     `Отсеяно: ${view.excluded.length}. Данные: ${isoUtc(view.run.finished_at)} (${ageMinutes(view.run.finished_at, opts.now)} мин назад).`,
