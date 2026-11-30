@@ -42,14 +42,17 @@ test('irregular or stale top-ups are not treated as recurring', () => {
 
 test('effective APY: current reward for its paid days, then the sustained (median) rate', () => {
   // BOLD/USDC 01.12: органика 2,4 %, награда 18,8 % ещё 2 дня, обычный уровень ≈ 2,0 %
-  const eff = effectiveApy({
-    organicApy: 0.024,
-    temporaryApy: 0.188,
-    runwayDays: 2,
-    temporaryParts: [{ apy: 0.188, runwayDays: 2, sustainedApy: 0.02 }],
-  });
+  const eff = effectiveApy(
+    {
+      organicApy: 0.024,
+      temporaryApy: 0.188,
+      runwayDays: 2,
+      temporaryParts: [{ apy: 0.188, runwayDays: 2, sustainedApy: 0.02 }],
+    },
+    30,
+  );
   assert.ok(Math.abs(eff - (0.024 + (0.188 * 2) / 30 + (0.02 * 28) / 30)) < 1e-12);
   // без регулярности — как раньше: после конца периода ноль
-  const old = effectiveApy({ organicApy: 0.024, temporaryApy: 0.188, runwayDays: 2 });
+  const old = effectiveApy({ organicApy: 0.024, temporaryApy: 0.188, runwayDays: 2 }, 30);
   assert.ok(Math.abs(old - (0.024 + (0.188 * 2) / 30)) < 1e-12);
 });

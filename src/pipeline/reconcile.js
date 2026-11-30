@@ -51,7 +51,7 @@ export async function reconcileProposals({ db, wallets, positions, rowsByVault, 
       text: [
         `✅ Переход ${fromName} → ${toName} выполнен (предложение #${p.id}).`,
         `Сейчас в ${toName}: ${usd(got.valueUsd)}${quoted ? ` (котировка обещала ${usd(quoted)}, ${diff >= 0 ? '+' : ''}${(diff * 100).toFixed(2)}%)` : ''}.`,
-        `Ожидаемо: эфф. APY ${(p.apy_from * 100).toFixed(2)}% → ${(p.apy_to * 100).toFixed(2)}%, +${usd(p.gain_30d_usd)} за 30 дн.`,
+        `Ожидаемо: эфф. APY ${(p.apy_from * 100).toFixed(2)}% → ${(p.apy_to * 100).toFixed(2)}%, +${usd(p.gain_30d_usd)} за период.`,
       ].join('\n'),
     });
   }

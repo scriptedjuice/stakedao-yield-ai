@@ -111,7 +111,7 @@ test('candidates are pre-filtered by effective APY: expiring rewards do not hide
     apr: { ...from.vault.apr, extras: 0.5, total: from.vault.apr.total + 0.5 },
     rewardsEnd: now + 2 * 86_400,
   };
-  await runProposals({ db, cfg, settings, cycle, deps });
+  await runProposals({ db, cfg, settings: { ...settings, horizon_days: 30 }, cycle, deps });
   assert.ok(quotes.length > 0, 'candidates with higher effective APY are quoted');
   db.close();
 });

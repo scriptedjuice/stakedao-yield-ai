@@ -17,6 +17,7 @@ risk:
   tvl_drop_14d: -0.3
   new_pool_days: 14
 rule:
+  horizon_days: 7                # горизонт расчёта: перекладываюсь примерно раз в неделю (2026-12-01)
   max_payback_days: 2
   apy_tolerance: 0.005
   min_swap_profit_usd: 5

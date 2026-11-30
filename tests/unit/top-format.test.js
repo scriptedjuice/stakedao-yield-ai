@@ -101,3 +101,7 @@ test('/top: recurring weekly reward is shown as such, not as "ends on …"', () 
   assert.match(line, /21\.14% сейчас · 🔁 еженедельно, обычно ~2\.00%/);
   assert.doesNotMatch(line, /до 03\.12/);
 });
+
+test('/top header shows the horizon', () => {
+  assert.match(formatTop(view, { now: NOW, horizonDays: 7 }), /эфф\. APY 7 дн\./);
+});

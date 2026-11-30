@@ -70,12 +70,13 @@ export function estimateCostUsd({ valueUsd, gasPriceWei, ethUsd }) {
 /**
  * Отбор кандидатов до котировки (чистая функция). Порядок:
  * 1) a_estimated — эфф. APY выше на премию за риск и оценочная окупаемость (газ ~1,9 млн + 5 bps) укладывается в лимит;
- *    по убыванию оценочной выгоды за 30 дн.;
+ *    по убыванию оценочной выгоды за горизонт (horizon_days);
  * 2) b_comparable — APY в пределах допуска и риск не хуже: прибыль свопа видна только из котировки (правило б).
  * @param {{ candidates:{row:any, profile:any}[], fromProfile:any, valueUsd:number, gasPriceWei:bigint, ethUsd:number, settings:any }} p
  */
 export function selectCandidates({ candidates, fromProfile, valueUsd, gasPriceWei, ethUsd, settings }) {
-  const fromEff = effectiveApy(fromProfile);
+  const H = settings.horizon_days;
+  const fromEff = effectiveApy(fromProfile, H);
   const est = estimateCostUsd({ valueUsd, gasPriceWei, ethUsd });
   const estQuote = {
     valueInUsd: valueUsd,
@@ -86,7 +87,7 @@ export function selectCandidates({ candidates, fromProfile, valueUsd, gasPriceWe
   const a = [];
   const b = [];
   for (const c of candidates) {
-    const eff = effectiveApy(c.profile);
+    const eff = effectiveApy(c.profile, H);
     if (eff < fromEff - settings.apy_tolerance) continue;
     const premium = riskPremiumRequired(
       fromProfile.grade,
@@ -233,13 +234,16 @@ export async function runProposals({ db, cfg, settings, cycle, deps }) {
       continue;
     }
 
-    // Кандидаты сравниваются по эффективному APY на 30 дней (временные награды — только на оплаченный срок, FR-012:
+    // Кандидаты сравниваются по эффективному APY на горизонт horizon_days (временные награды — только на оплаченный срок, FR-012:
     // BOLD/USDC 01.12.2026 — 21 % ном., 3,8 % эфф.), с премией за риск и оценкой издержек до котировки
     // (selectCandidates). Котируем не больше MAX_QUOTES_PER_POSITION пар, пропуская недавно котированные.
     const pool = cycle.ranking.top
       .filter((r) => r.vault.address !== pos.vault)
       .map((r) => ({ row: r, profile: yieldProfile(r, pos.valueUsd, now()) }))
-      .sort((a, b) => effectiveApy(b.profile) - effectiveApy(a.profile))
+      .sort(
+        (a, b) =>
+          effectiveApy(b.profile, settings.horizon_days) - effectiveApy(a.profile, settings.horizon_days),
+      )
       .slice(0, settings.top_n_candidates);
     const ranked = selectCandidates({
       candidates: pool,
@@ -381,6 +385,7 @@ export async function runProposals({ db, cfg, settings, cycle, deps }) {
           temporaryShare: c.row.yield?.temporaryShare ?? 0,
         },
         alternatives,
+        horizonDays: settings.horizon_days,
       };
       try {
         rationale = { alternatives, ...(await deps.explain(rc)) };
@@ -400,6 +405,7 @@ export async function runProposals({ db, cfg, settings, cycle, deps }) {
       cycleFinishedAt: now(),
       research,
       rationale,
+      horizonDays: settings.horizon_days,
     });
     result.sent.push(sent);
   }

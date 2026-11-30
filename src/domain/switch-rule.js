@@ -2,13 +2,14 @@
 // Экономика и правило перехода (research R7, FR-011, FR-012). Детерминированно, без LLM (конституция IV).
 import { gradeRank } from './grades.js';
 
-const HORIZON_DAYS = 30;
+// Горизонт расчёта: пользователь перекладывается примерно раз в неделю (2026-12-01) → 7 дней; настройка horizon_days.
+export const DEFAULT_HORIZON_DAYS = 7;
 const UNKNOWN_RUNWAY_DAYS = 7; // срок наград неизвестен → одна эпоха
 
 /** APY на горизонте: временные награды — только на оплаченный срок (FR-012). */
 export function effectiveApy(
   { organicApy, temporaryApy, runwayDays, temporaryParts },
-  horizonDays = HORIZON_DAYS,
+  horizonDays = DEFAULT_HORIZON_DAYS,
 ) {
   const part = (apy, rd, sustained = 0) => {
     const days = rd === null || rd === undefined ? UNKNOWN_RUNWAY_DAYS : Math.max(rd, 0);
@@ -44,15 +45,17 @@ export function riskPremiumRequired(fromGrade, toGrade, premiumPerStep) {
 export function evaluateSwitch({ from, to, quote, settings }) {
   const reasons = [];
   const warnings = [];
-  const apyFrom = effectiveApy(from);
-  const apyTo = effectiveApy(to);
+  const horizonDays = settings.horizon_days ?? DEFAULT_HORIZON_DAYS;
+  const apyFrom = effectiveApy(from, horizonDays);
+  const apyTo = effectiveApy(to, horizonDays);
   const { valueInUsd: vin, valueOutUsd: vout, gasUsd } = quote;
 
   const swapPnlUsd = vout - vin - gasUsd;
   const costUsd = gasUsd + Math.max(0, vin - vout);
   const dailyGain = (vin * (apyTo - apyFrom)) / 365;
   const paybackDays = dailyGain > 0 ? costUsd / dailyGain : null;
-  const gain30dUsd = (vin * (apyTo - apyFrom) * HORIZON_DAYS) / 365 + (vout - vin) - gasUsd;
+  // выгода за горизонт (имя поля историческое: gain30dUsd = выгода за horizon_days)
+  const gain30dUsd = (vin * (apyTo - apyFrom) * horizonDays) / 365 + (vout - vin) - gasUsd;
 
   // Риск: оценка не хуже — или хуже, но эффективный APY выше на премию за каждую ступень вниз (решение 2026-12-01).
   const riskStepsDown = Math.max(0, gradeRank(to.grade) - gradeRank(from.grade));
@@ -94,6 +97,7 @@ export function evaluateSwitch({ from, to, quote, settings }) {
     paybackDays,
     gain30dUsd,
     riskStepsDown,
+    horizonDays,
     riskPremiumRequired: premiumRequired,
   };
 }

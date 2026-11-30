@@ -113,7 +113,15 @@ export async function runCycle({ db, http, cfg, settings = {}, kind = 'hourly', 
     const rows = buildRows(data, sources, cfg, settings);
     const nextRows =
       kind === 'epoch_forecast' ? buildRows(data, sources, cfg, settings, { epoch: 'next' }) : null;
-    persist(db, runId, rows, nextRows, now(), cfg.universe.position_usd);
+    persist(
+      db,
+      runId,
+      rows,
+      nextRows,
+      now(),
+      cfg.universe.position_usd,
+      settings.horizon_days ?? cfg.rule.horizon_days,
+    );
     const ranking = rank(rows);
     runs.finish(runId, 'complete', sources, now());
     return { runId, status: 'complete', sources, ranking, rows, prices: data.prices, missingRequired: [] };
@@ -127,7 +135,7 @@ export async function runCycle({ db, http, cfg, settings = {}, kind = 'hourly', 
   }
 }
 
-function persist(db, runId, rows, nextRows, now, depositUsd) {
+function persist(db, runId, rows, nextRows, now, depositUsd, horizonDays) {
   const vaults = vaultsRepo(db);
   const risk = riskRepo(db);
   const next = new Map((nextRows || []).map((r) => [r.vault.address, r.yield.total]));
@@ -167,8 +175,8 @@ function persist(db, runId, rows, nextRows, now, depositUsd) {
         temporary_share: r.yield.temporaryShare,
         rewards_runway_weeks: r.runwayWeeks,
         tvl_growth_14d: r.tvlGrowth14d,
-        // эфф. APY на 30 дн.: временные награды — только на оплаченный срок (для честного /top)
-        apy_effective: effectiveApy(yieldProfile(r, depositUsd, now)),
+        // эфф. APY на горизонт: временные награды — только на оплаченный срок (для честного /top)
+        apy_effective: effectiveApy(yieldProfile(r, depositUsd, now), horizonDays),
         rewards_sustained_apy: sustainedOf(yieldProfile(r, depositUsd, now)),
         rewards_end: v.rewardsEnd ?? null,
         sources: r.sources,

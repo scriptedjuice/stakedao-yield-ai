@@ -45,7 +45,7 @@ const FLAG_ICON = {
 const ddmm = (t) => (t ? new Date(t * 1000).toISOString().slice(5, 10).split('-').reverse().join('.') : '');
 const effOf = (x) => x.apy_effective ?? x.apy_entry;
 
-/** Одна строка волта: эффективный APY (если временные награды кончаются раньше 30 дн. — ещё и номинальный). */
+/** Одна строка волта: эффективный APY на горизонт (если временные награды кончаются раньше — ещё и номинальный). */
 function topLine(x, i, held) {
   const eff = effOf(x);
   const nominalDiffers = x.apy_entry - eff > 0.005;
@@ -68,7 +68,7 @@ function topLine(x, i, held) {
 }
 
 /**
- * Компактный /top: одна строка на волт, сортировка по эффективному APY на 30 дн. (временные награды — только на
+ * Компактный /top: одна строка на волт, сортировка по эффективному APY на горизонт (временные награды — только на
  * оплаченный срок), ★ — ваши позиции. Колонки: APY · Pharos · TVL пула · 🎁 доля наград и до какого числа.
  * @param {ReturnType<typeof import('../db/ranking-view.js').latestRanking>} view
  * @param {{ n?: number, minGrade?: string, positionUsd?: number, now?: number, held?: Set<string>, best?: string }} [opts]
@@ -78,7 +78,7 @@ export function formatTop(view, opts = {}) {
   const n = Math.min(Math.max(opts.n ?? 10, 1), 30);
   const top = [...view.top].sort((a, b) => effOf(b) - effOf(a)).slice(0, n);
   const lines = [
-    `<b>Топ стейбл-волтов StakeDao</b> · эфф. APY 30 дн. на $${(opts.positionUsd ?? 10_000).toLocaleString('en-US')} · Pharos ≥ ${esc(opts.minGrade ?? 'C')}`,
+    `<b>Топ стейбл-волтов StakeDao</b> · эфф. APY ${opts.horizonDays ?? 7} дн. на $${(opts.positionUsd ?? 10_000).toLocaleString('en-US')} · Pharos ≥ ${esc(opts.minGrade ?? 'C')}`,
   ];
   if (opts.best) lines.push(opts.best);
   lines.push('');
@@ -196,7 +196,7 @@ export function formatProposal(p, ctx) {
     `Сумма: ${usd(ctx.position.valueUsd)}   Кошелёк: <code>${short(ctx.wallet)}</code>`,
     `APY: ${pct(p.apy_from)} → ${pct(p.apy_to)}${toProfileTemp ? ` (временная часть ${pct(toProfileTemp, 0)}${runwayDays !== null ? `, оплачена на ${runwayDays} дн.` : ', срок неизвестен'})` : ''}`,
     `Издержки: газ до $${gasUsd.toFixed(2)} + потери свопа $${loss.toFixed(2)}  | окупаемость ${p.payback_days === null ? '—' : `${p.payback_days.toFixed(1)} дн.`}`,
-    `Выгода: ${signed(p.gain_30d_usd)} за 30 дн.  | своп: ${signed(p.swap_pnl_usd)}`,
+    `Выгода: ${signed(p.gain_30d_usd)} за ${ctx.horizonDays ?? 7} дн.  | своп: ${signed(p.swap_pnl_usd)}`,
     `Риск: Pharos ${esc(p.risk_from)} → ${esc(p.risk_to)}${ctx.evaluation?.riskStepsDown ? ` (на ${ctx.evaluation.riskStepsDown} ступ. хуже; премия ${pct(p.apy_to - p.apy_from)} ≥ нужных ${pct(ctx.evaluation.riskPremiumRequired)})` : ''}  Флаги: ${esc(flagsRu(flags))}`,
     `Маршрут Enso: ${esc(ctx.quote?.route_kind ?? '—')}${ctx.quote?.price_impact !== null && ctx.quote?.price_impact !== undefined ? `, price impact ${pct(ctx.quote.price_impact)}` : ''}`,
   ];
@@ -275,9 +275,9 @@ export function formatRefresh(r, now = Math.floor(Date.now() / 1000)) {
     ev.pass
       ? `✅ Переход выгоден сейчас (правило: ${RULE_RU[ev.rule] ?? ev.rule}). Числа предложения обновлены.`
       : '❌ Сейчас переход не выгоден — числа предложения не менялись.',
-    `APY (эфф., 30 дн.): ${pct(ev.apyFrom)} → ${pct(ev.apyTo)}`,
+    `APY (эфф., ${ev.horizonDays ?? 7} дн.): ${pct(ev.apyFrom)} → ${pct(ev.apyTo)}`,
     `Издержки: газ до $${(q.gas_usd ?? 0).toFixed(2)} + потери свопа $${loss.toFixed(2)} | окупаемость ${ev.paybackDays === null ? '—' : `${ev.paybackDays.toFixed(1)} дн.`}`,
-    `Выгода: ${signed(ev.gain30dUsd)} за 30 дн. | своп: ${signed(ev.swapPnlUsd)}`,
+    `Выгода: ${signed(ev.gain30dUsd)} за ${ev.horizonDays ?? 7} дн. | своп: ${signed(ev.swapPnlUsd)}`,
     `Маршрут Enso: ${esc(q.route_kind ?? r.routeKind)}${q.price_impact !== null && q.price_impact !== undefined ? `, price impact ${pct(q.price_impact)}` : ''}`,
   ];
   if (!ev.pass && ev.reasons?.length) lines.push(`Причины: ${esc(ev.reasons.join('; '))}`);
@@ -306,7 +306,7 @@ export function formatProposals(list) {
     '<b>Последние предложения</b>',
     ...list.map(
       (p) =>
-        `#${p.id} ${esc(p.from_name)} → ${esc(p.to_name)}: ${pct(p.apy_from)} → ${pct(p.apy_to)}, ${signed(p.gain_30d_usd)}/30 дн. — ${STATUS_TEXT[p.status] ?? p.status}`,
+        `#${p.id} ${esc(p.from_name)} → ${esc(p.to_name)}: ${pct(p.apy_from)} → ${pct(p.apy_to)}, ${signed(p.gain_30d_usd)}/период — ${STATUS_TEXT[p.status] ?? p.status}`,
     ),
   ].join('\n');
 }

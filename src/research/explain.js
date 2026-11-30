@@ -23,7 +23,8 @@ export function explainAlternatives({
   settings,
   quoted,
 }) {
-  const fromEff = effectiveApy(from.profile);
+  const H = settings.horizon_days;
+  const fromEff = effectiveApy(from.profile, H);
   const est = estimateCostUsd({ valueUsd, gasPriceWei, ethUsd });
   const estQuote = {
     valueInUsd: valueUsd,
@@ -33,7 +34,7 @@ export function explainAlternatives({
   };
   const list = candidates
     .filter((c) => c.row.vault.name !== from.name)
-    .map((c) => ({ c, eff: effectiveApy(c.profile) }))
+    .map((c) => ({ c, eff: effectiveApy(c.profile, H) }))
     .sort((a, b) => b.eff - a.eff);
   const out = [];
   for (const { c, eff } of list) {
@@ -56,7 +57,7 @@ export function explainAlternatives({
       reason =
         ev.paybackDays !== null && ev.paybackDays > settings.max_payback_days
           ? `по оценке окупается за ${ev.paybackDays.toFixed(1)} дн. (лимит ${settings.max_payback_days})`
-          : 'проходит правило, но уступает выбранному по выгоде за 30 дн.';
+          : `проходит правило, но уступает выбранному по выгоде за ${H ?? 7} дн.`;
     }
     out.push({ ...base, status: 'rejected', reason });
   }
@@ -74,7 +75,7 @@ export function explainAlternatives({
 export function templateRationale(c) {
   const lines = [
     `Выбран ${c.to.name}: ${pp(c.to.apy)} эфф. против ${pp(c.from.apy)} в ${c.from.name}` +
-      `${c.to.paybackDays !== null ? `, окупается за ${c.to.paybackDays.toFixed(1)} дн.` : ''}, +$${c.to.gain30dUsd.toFixed(2)} за 30 дн.`,
+      `${c.to.paybackDays !== null ? `, окупается за ${c.to.paybackDays.toFixed(1)} дн.` : ''}, +${c.to.gain30dUsd.toFixed(2)} за ${c.horizonDays ?? 7} дн.`,
   ];
   if (c.to.grade !== c.from.grade)
     lines.push(`Риск Pharos ${c.from.grade} → ${c.to.grade}, премия за риск покрыта.`);
@@ -136,7 +137,7 @@ export function createExplainer({ llm, log }) {
       if (!llm) return fallback;
       const user = [
         `Текущий пул: ${c.from.name}, эфф. APY ${pp(c.from.apy)}, Pharos ${c.from.grade}.`,
-        `Выбран: ${c.to.name}, эфф. APY ${pp(c.to.apy)}, Pharos ${c.to.grade}, окупаемость ${c.to.paybackDays === null ? '—' : `${c.to.paybackDays.toFixed(1)} дн.`}, выгода за 30 дн. $${c.to.gain30dUsd.toFixed(2)}, доля временных наград ${pp(c.to.temporaryShare)}.`,
+        `Выбран: ${c.to.name}, эфф. APY ${pp(c.to.apy)}, Pharos ${c.to.grade}, окупаемость ${c.to.paybackDays === null ? '—' : `${c.to.paybackDays.toFixed(1)} дн.`}, выгода за ${c.horizonDays ?? 7} дн. ${c.to.gain30dUsd.toFixed(2)}, доля временных наград ${pp(c.to.temporaryShare)}.`,
         'Альтернативы:',
         ...c.alternatives
           .filter((a) => a.name !== c.to.name)

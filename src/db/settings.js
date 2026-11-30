@@ -15,6 +15,7 @@ export const SETTINGS = {
   notifications_paused_until: { parse: Number, check: (v) => Number.isFinite(v) && v >= 0 },
   dedupe_hours: { parse: Number, check: (v) => v > 0 && v <= 24 * 30 },
   risk_premium_per_step: { parse: Number, check: (v) => Number.isFinite(v) && v >= 0 && v <= 1 },
+  horizon_days: { parse: Number, check: (v) => Number.isFinite(v) && v >= 1 && v <= 90 },
 };
 
 /** @param {import('../config/schema.js').AppConfig} cfg */

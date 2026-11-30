@@ -8,6 +8,7 @@ const settings = {
   min_swap_profit_usd: 5,
   max_price_impact: 0.003,
   allow_worse_risk: false,
+  horizon_days: 30, // эти тесты считают выгоду за 30 дн.; горизонт 7 дн. — отдельный тест ниже
 };
 const close = (a, b, eps = 1e-9) => assert.ok(Math.abs(a - b) <= eps, `${a} ≉ ${b}`);
 
@@ -161,4 +162,15 @@ test('rule (b) never moves to a worse grade (comparable APY cannot pay a risk pr
     settings: withPremium,
   });
   assert.equal(r.pass, false);
+});
+
+// Горизонт (решение 2026-12-01): пользователь перекладывается примерно раз в неделю → 7 дней по умолчанию.
+test('horizon 7 days: a reward ending in 2 days counts 2/7, gain is over 7 days', () => {
+  const p = { organicApy: 0.024, temporaryApy: 0.188, runwayDays: 2 };
+  close(effectiveApy(p, 7), 0.024 + (0.188 * 2) / 7);
+  const rec = { ...p, temporaryParts: [{ apy: 0.188, runwayDays: 2, sustainedApy: 0.02 }] };
+  close(effectiveApy(rec, 7), 0.024 + (0.188 * 2) / 7 + (0.02 * 5) / 7);
+  const r = evaluateSwitch({ from, to: to(), quote: quote(), settings: { ...settings, horizon_days: 7 } });
+  close(r.gain30dUsd, (100_000 * 0.04 * 7) / 365 + (99_990 - 100_000) - 4);
+  assert.equal(r.horizonDays, 7);
 });

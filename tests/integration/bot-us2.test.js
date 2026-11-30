@@ -314,3 +314,12 @@ test('until the signing page exists the proposal links to the target vault on ap
   assert.match(link.text, /StakeDao/);
   db.close();
 });
+
+test('proposal message states gain for the configured horizon', async () => {
+  const db = openDb(':memory:');
+  const n = await withProposal(db);
+  const { text } = formatProposal(n.p, { ...n.ctx, horizonDays: 7 });
+  assert.match(text, /за 7 дн\./);
+  assert.doesNotMatch(text, /за 30 дн\./);
+  db.close();
+});

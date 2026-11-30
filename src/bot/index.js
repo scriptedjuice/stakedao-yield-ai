@@ -93,6 +93,7 @@ export function createBot(deps) {
         now: now(),
         held: new Set(myPositions(ctx.chat.id).map((p) => p.vault_name)),
         best: best(ctx.chat.id, view),
+        horizonDays: deps.settings().horizon_days,
       }),
     );
   });
