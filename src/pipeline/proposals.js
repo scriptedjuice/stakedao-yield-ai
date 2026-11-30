@@ -20,11 +20,32 @@ const PROPOSAL_TTL_SEC = 24 * 3600;
 export function yieldProfile(row, deposit, now) {
   const y = entryApy({ vault: row.vault, gauge: row.gauge, pool: row.pool, deposit });
   const runwayDays = row.vault.rewardsEnd ? Math.max(0, (row.vault.rewardsEnd - now) / 86_400) : null;
+  // по токенам наград: своя дата конца периода; у регулярно пополняемой награды гейджа (row.recurring) после конца
+  // периода — устойчивый уровень = текущий APR × медиана пополнений / последнее пополнение
+  const detail = row.vault.rewardsDetail ?? [];
+  const totalApr = detail.reduce((s, r) => s + r.apr, 0);
+  const temporaryParts =
+    y.extras > 0 && totalApr > 0
+      ? detail.map((r) => {
+          const apy = (y.extras * r.apr) / totalApr;
+          const rec = row.recurring?.get(r.symbol);
+          const sustainedApy =
+            rec?.recurring && rec.lastAmount > 0 ? (apy * rec.medianWeekly) / rec.lastAmount : 0;
+          return {
+            symbol: r.symbol,
+            apy,
+            runwayDays: r.end ? Math.max(0, (r.end - now) / 86_400) : runwayDays,
+            sustainedApy,
+            recurring: !!rec?.recurring,
+          };
+        })
+      : undefined;
   return {
     apy: y.total,
     organicApy: y.fees + y.crv,
     temporaryApy: y.extras,
     runwayDays: y.extras > 0 ? runwayDays : 0,
+    temporaryParts,
     grade: row.risk.worstGrade,
   };
 }

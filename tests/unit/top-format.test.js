@@ -82,3 +82,22 @@ test('best now without positions: overall best', () => {
     /🏆 Лучшее сейчас: PYUSD\/crvUSD — 29\.36% эфф\./,
   );
 });
+
+test('/top: recurring weekly reward is shown as such, not as "ends on …"', () => {
+  const v = {
+    ...view,
+    top: [
+      row('BOLD/USDC', 0.2114, 0.055, 'A', {
+        temporary_share: 0.89,
+        rewards_end: Date.parse('2026-12-03T00:00:00Z') / 1000,
+        rewards_sustained_apy: 0.02,
+      }),
+    ],
+  };
+  const line = formatTop(v, { now: NOW })
+    .split('\n')
+    .find((l) => /BOLD/.test(l));
+  assert.match(line, /5\.50% эфф\./);
+  assert.match(line, /21\.14% сейчас · 🔁 еженедельно, обычно ~2\.00%/);
+  assert.doesNotMatch(line, /до 03\.12/);
+});

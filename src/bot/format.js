@@ -49,9 +49,13 @@ const effOf = (x) => x.apy_effective ?? x.apy_entry;
 function topLine(x, i, held) {
   const eff = effOf(x);
   const nominalDiffers = x.apy_entry - eff > 0.005;
-  const apy = nominalDiffers
-    ? `<b>${pct(eff)} эфф.</b> (${pct(x.apy_entry)} до ${ddmm(x.rewards_end)})`
-    : `<b>${pct(eff)}</b>`;
+  const recurring = x.rewards_sustained_apy !== null && x.rewards_sustained_apy !== undefined;
+  const apy = !nominalDiffers
+    ? `<b>${pct(eff)}</b>`
+    : recurring
+      ? // регулярная награда гейджа: после текущей недели — обычный уровень (медиана пополнений), а не ноль
+        `<b>${pct(eff)} эфф.</b> (${pct(x.apy_entry)} сейчас · 🔁 еженедельно, обычно ~${pct(x.rewards_sustained_apy)})`
+      : `<b>${pct(eff)} эфф.</b> (${pct(x.apy_entry)} до ${ddmm(x.rewards_end)})`;
   const gift =
     x.temporary_share > 0.3 && !nominalDiffers
       ? ` · 🎁${pct(x.temporary_share, 0).replace('%', '')}%${x.rewards_end ? ` до ${ddmm(x.rewards_end)}` : ''}`
@@ -88,7 +92,7 @@ export function formatTop(view, opts = {}) {
     );
   lines.push(
     '',
-    `<i>🎁 доля временных наград · 📉 TVL падает · 🆕 новый · ◐ неполная оценка · ★ ваша позиция</i>`,
+    `<i>🎁 доля временных наград · 🔁 награда пополняется еженедельно · 📉 TVL падает · 🆕 новый · ◐ неполная оценка · ★ ваша позиция</i>`,
     `Отсеяно: ${view.excluded.length}. Данные: ${isoUtc(view.run.finished_at)} (${ageMinutes(view.run.finished_at, opts.now)} мин назад). ${DISCLAIMER}`,
   );
   return lines.join('\n');

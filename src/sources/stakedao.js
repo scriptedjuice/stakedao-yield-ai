@@ -77,6 +77,15 @@ export function parseStrategies(raw) {
       boost: s.apr.boost ?? 1,
       // ближайший конец активной временной награды (unix) — срок, на который учитывается временная часть APY (FR-012)
       rewardsEnd: rewardsEnd(s.rewards),
+      // активные награды по токенам: символ, APR (доля), конец текущего периода — для регулярных наград гейджа
+      rewardsDetail: (Array.isArray(s.rewards) ? s.rewards : [])
+        .filter((r) => Number(r?.apr) > 0)
+        .map((r) => ({
+          symbol: r.token?.symbol ?? '?',
+          address: lc(r.token?.address),
+          apr: Number(r.apr) / 100,
+          end: Number(r.end) > 0 ? Number(r.end) : null,
+        })),
       // Lending — органическая доходность займов: учитывается вместе с комиссиями
       apr: { fees: fees + lending, lending, crv, extras, extrasDetail, total: s.apr.current.total / 100 },
     };

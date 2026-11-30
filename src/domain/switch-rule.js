@@ -6,10 +6,21 @@ const HORIZON_DAYS = 30;
 const UNKNOWN_RUNWAY_DAYS = 7; // срок наград неизвестен → одна эпоха
 
 /** APY на горизонте: временные награды — только на оплаченный срок (FR-012). */
-export function effectiveApy({ organicApy, temporaryApy, runwayDays }, horizonDays = HORIZON_DAYS) {
-  const days =
-    runwayDays === null || runwayDays === undefined ? UNKNOWN_RUNWAY_DAYS : Math.max(runwayDays, 0);
-  return organicApy + temporaryApy * Math.min(1, days / horizonDays);
+export function effectiveApy(
+  { organicApy, temporaryApy, runwayDays, temporaryParts },
+  horizonDays = HORIZON_DAYS,
+) {
+  const part = (apy, rd, sustained = 0) => {
+    const days = rd === null || rd === undefined ? UNKNOWN_RUNWAY_DAYS : Math.max(rd, 0);
+    const paid = Math.min(1, days / horizonDays);
+    // после оплаченного срока — устойчивый уровень регулярно пополняемой награды (0, если пополнений нет)
+    return apy * paid + sustained * (1 - paid);
+  };
+  if (temporaryParts?.length)
+    return (
+      organicApy + temporaryParts.reduce((s, p) => s + part(p.apy, p.runwayDays, p.sustainedApy ?? 0), 0)
+    );
+  return organicApy + part(temporaryApy, runwayDays);
 }
 
 const pp = (x) => `${(x * 100).toFixed(2)} п.п.`;

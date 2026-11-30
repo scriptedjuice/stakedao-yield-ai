@@ -89,3 +89,24 @@ test('llama.box cache.json down → Curve fallback keeps the run complete', asyn
   assert.equal(r.sources.llamabox_or_curve_pools.via, 'curve');
   db.close();
 });
+
+test('recurring gauge reward raises effective APY above "ends at period finish" (BOLD/USDC)', async () => {
+  const { buildRows } = await import('../../src/pipeline/run.js');
+  const { yieldProfile } = await import('../../src/pipeline/proposals.js');
+  const { effectiveApy } = await import('../../src/domain/switch-rule.js');
+  const db = openDb(':memory:');
+  const r = await runCycle({ db, http: fixtureHttp(ALL_ROUTES), cfg, kind: 'manual' });
+  const bold = r.rows.find((x) => x.vault.name === 'BOLD/USDC');
+  assert.ok(bold, 'BOLD/USDC in fixture');
+  const now = Math.floor(Date.parse('2026-12-01T00:00:00Z') / 1000);
+  const plain = effectiveApy(yieldProfile(bold, 10_000, now));
+  // те же данные + сведения о регулярности награды BOLD
+  const withRec = {
+    ...bold,
+    recurring: new Map([['BOLD', { recurring: true, medianWeekly: 5300, lastAmount: 49943 }]]),
+  };
+  const eff = effectiveApy(yieldProfile(withRec, 10_000, now));
+  assert.ok(eff > plain + 0.01, `${eff} vs ${plain}`);
+  assert.ok(buildRows);
+  db.close();
+});

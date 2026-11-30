@@ -12,6 +12,13 @@ import { tvlGrowth14d } from '../sources/llamabox.js';
 import { scrub } from '../lib/log.js';
 import { effectiveApy } from '../domain/switch-rule.js';
 import { yieldProfile } from './proposals.js';
+import { collectRecurring } from './recurring.js';
+
+/** Устойчивый APR регулярных наград (сумма по токенам) или null, если регулярных нет. */
+const sustainedOf = (p) => {
+  const rec = (p.temporaryParts ?? []).filter((x) => x.recurring);
+  return rec.length ? rec.reduce((s, x) => s + x.sustainedApy, 0) : null;
+};
 
 /**
  * Строки волтов из собранных данных (чистая функция поверх data).
@@ -67,6 +74,7 @@ export function buildRows(data, sources, cfg, settings = {}, opts = {}) {
       gauge,
       pool,
       tvl: v.tvl,
+      recurring: v.gauge ? (data.recurring?.get(v.gauge) ?? null) : null,
       yield: y,
       risk,
       lbTotal: lb?.total ?? null,
@@ -98,6 +106,10 @@ export async function runCycle({ db, http, cfg, settings = {}, kind = 'hourly', 
       log?.warn({ runId, missingRequired }, 'цикл неполный: нет обязательных источников');
       return { runId, status: 'incomplete', sources, ranking: null, rows: [], missingRequired };
     }
+    // регулярные награды гейджей (Blockscout, необязательно): «конец периода» не считается концом наград
+    data.recurring = await collectRecurring({ db, http, strategies: data.stakedao, now: now(), log }).catch(
+      () => new Map(),
+    );
     const rows = buildRows(data, sources, cfg, settings);
     const nextRows =
       kind === 'epoch_forecast' ? buildRows(data, sources, cfg, settings, { epoch: 'next' }) : null;
@@ -157,6 +169,7 @@ function persist(db, runId, rows, nextRows, now, depositUsd) {
         tvl_growth_14d: r.tvlGrowth14d,
         // эфф. APY на 30 дн.: временные награды — только на оплаченный срок (для честного /top)
         apy_effective: effectiveApy(yieldProfile(r, depositUsd, now)),
+        rewards_sustained_apy: sustainedOf(yieldProfile(r, depositUsd, now)),
         rewards_end: v.rewardsEnd ?? null,
         sources: r.sources,
       });
