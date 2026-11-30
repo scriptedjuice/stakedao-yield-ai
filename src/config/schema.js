@@ -7,7 +7,11 @@ const frac = z.number().min(0).max(1);
 
 export const configSchema = z.object({
   schedule: z.object({ hourly: z.string(), epoch_forecast: z.string(), epoch_actual: z.string() }),
-  ttl_minutes: z.object({ pharos: z.number().positive(), default: z.number().positive(), quote: z.number().positive() }),
+  ttl_minutes: z.object({
+    pharos: z.number().positive(),
+    default: z.number().positive(),
+    quote: z.number().positive(),
+  }),
   universe: z.object({
     chain_id: z.literal(1),
     min_tvl_usd: z.number().min(0),
@@ -31,7 +35,11 @@ export const configSchema = z.object({
     top_n_candidates: z.number().int().min(1).max(20),
     dedupe_hours: z.number().positive(),
   }),
-  research: z.object({ lookback_days: z.number().int().positive(), cache_hours: z.number().positive(), model: z.string() }),
+  research: z.object({
+    lookback_days: z.number().int().positive(),
+    cache_hours: z.number().positive(),
+    model: z.string(),
+  }),
   sources: z.object({ required: z.array(z.string()), optional: z.array(z.string()) }),
 });
 

@@ -66,7 +66,7 @@ description: "Task list for StakeDao Yield Advisor"
 - [X] T025 [P] Реализовать клиент сопоставления адрес → pharos.id в `src/sources/llamabox.js` (функция `loadRatingsMap`)
 - [X] T026 [P] Реализовать клиент цен и hacks DefiLlama в `src/sources/defillama.js`
 - [X] T027 Реализовать viem-клиент (основной + запасной RPC, multicall3) и оценку газа (`eth_feeHistory`) в `src/chain/client.js`, `src/chain/gas.js`
-- [ ] T028 Реализовать точку входа: конфиг → БД → (планировщик, бот, HTTP подключаются в историях) и `GET /healthz` по contracts/http-api.md в `src/index.js`, `src/web/server.js`
+- [X] T028 Реализовать точку входа: конфиг → БД → (планировщик, бот, HTTP подключаются в историях) и `GET /healthz` по contracts/http-api.md в `src/index.js`, `src/web/server.js`
 
 **Checkpoint**: фундамент готов, `npm test` зелёный
 
@@ -82,28 +82,28 @@ app.stakedao.org/yield и llama.box (APY ±0,5 п.п., TVL ±2 %) — quickstart
 
 ### Tests for User Story 1 ⚠️ (сначала, должны падать)
 
-- [ ] T029 [P] [US1] Контрактный тест StakeDao strategies (поля из contracts/external-sources.md, разбор `apr.current.details[]`) в `tests/contract/stakedao.test.js`
-- [ ] T030 [P] [US1] Контрактный тест llama.box `stakedao.json`, `cache.json`, `incentive_runway.json`, `new_incentives.json`, `tvl_history.json`, `depeg.json` в `tests/contract/llamabox.test.js`
-- [ ] T031 [P] [US1] Контрактный тест Curve `getAllGauges` и резерва `getPools`/`getBaseApys` в `tests/contract/curve.test.js`
-- [ ] T032 [P] [US1] Юнит-тесты APY на вход с депозитом D (native, агрегатор с dilution, постоянные потоки, пустой гейдж) — значения из формул stable-yield-scout `references/formulas.md` — в `tests/unit/yield.test.js`
-- [ ] T033 [P] [US1] Юнит-тесты риска: худшая оценка монет и базового LP, флаги depeg/killed_gauge/new_pool/rewards_spike/tvl_drop/low_exit_liquidity/source_mismatch/partial_rating, исключение ниже C+ — в `tests/unit/risk.test.js`
-- [ ] T034 [P] [US1] Юнит-тесты рейтинга: фильтр стейблов, min TVL, «отсеяно» с причиной, сортировка — в `tests/unit/ranking.test.js`
-- [ ] T035 [P] [US1] Интеграционный тест цикла на фикстурах: complete при всех источниках; incomplete и отсутствие рейтинга-рекомендаций при отказе обязательного источника — в `tests/integration/cycle-ranking.test.js`
+- [X] T029 [P] [US1] Контрактный тест StakeDao strategies (поля из contracts/external-sources.md, разбор `apr.current.details[]`) в `tests/contract/stakedao.test.js`
+- [X] T030 [P] [US1] Контрактный тест llama.box `stakedao.json`, `cache.json`, `incentive_runway.json`, `new_incentives.json`, `tvl_history.json`, `depeg.json` в `tests/contract/llamabox.test.js`
+- [X] T031 [P] [US1] Контрактный тест Curve `getAllGauges` и резерва `getPools`/`getBaseApys` в `tests/contract/curve.test.js`
+- [X] T032 [P] [US1] Юнит-тесты APY на вход с депозитом D (native, агрегатор с dilution, постоянные потоки, пустой гейдж) — значения из формул stable-yield-scout `references/formulas.md` — в `tests/unit/yield.test.js`
+- [X] T033 [P] [US1] Юнит-тесты риска: худшая оценка монет и базового LP, флаги depeg/killed_gauge/new_pool/rewards_spike/tvl_drop/low_exit_liquidity/source_mismatch/partial_rating, исключение ниже C+ — в `tests/unit/risk.test.js`
+- [X] T034 [P] [US1] Юнит-тесты рейтинга: фильтр стейблов, min TVL, «отсеяно» с причиной, сортировка — в `tests/unit/ranking.test.js`
+- [X] T035 [P] [US1] Интеграционный тест цикла на фикстурах: complete при всех источниках; incomplete и отсутствие рейтинга-рекомендаций при отказе обязательного источника — в `tests/integration/cycle-ranking.test.js`
 
 ### Implementation for User Story 1
 
-- [ ] T036 [P] [US1] Реализовать клиент StakeDao strategies → нормализованные Vault + составляющие APY в `src/sources/stakedao.js`
-- [ ] T037 [P] [US1] Дополнить `src/sources/llamabox.js`: `stakedao.json`, `cache.json` (таймаут 150 с), runway, new_incentives, tvl_history, depeg
-- [ ] T038 [P] [US1] Реализовать клиент Curve (`getAllGauges`, резерв пулов) в `src/sources/curve.js`
-- [ ] T039 [US1] Реализовать репозитории Vault и YieldSnapshot (data-model.md Vault.address, Vault.status, Vault.is_stable, YieldSnapshot.apy_total_llamabox, YieldSnapshot.temporary_share, YieldSnapshot.sources) в `src/db/vaults.js`
-- [ ] T040 [US1] Реализовать APY на вход и временную часть в `src/domain/yield.js` (data-model.md YieldSnapshot.apy_entry, YieldSnapshot.temporary_share)
-- [ ] T041 [US1] Реализовать оценку риска и флаги в `src/domain/risk.js` и репозиторий `src/db/risk.js` (data-model.md RiskAssessment.worst_grade, RiskAssessment.flags, RiskAssessment.excluded_reason; порог min_pharos_grade из Settings, по умолчанию C+)
-- [ ] T042 [US1] Реализовать рейтинг и «отсеяно» в `src/domain/ranking.js`
-- [ ] T043 [US1] Реализовать цикл сбора: параллельные источники, проверка обязательных, запись Run/Vault/YieldSnapshot/RiskAssessment в `src/pipeline/collect.js`, `src/pipeline/run.js`
-- [ ] T044 [US1] Реализовать CLI `npm run cycle [--dry-run] [--kind]` с печатью топа и «отсеяно» в `src/cli/cycle.js`
-- [ ] T045 [US1] Реализовать Telegram-бота: whitelist chat id, `/start`, `/top [n]`, `/status` по contracts/telegram-bot.md в `src/bot/index.js`, `src/bot/format.js`
-- [ ] T046 [US1] Реализовать планировщик (ежечасно, защита от параллельных циклов) в `src/scheduler/index.js` и подключить бота и планировщик в `src/index.js`
-- [ ] T047 [US1] Живая сверка: `tests/live/ranking.live.test.js` — топ-3 волта против StakeDao API и llama.box (SC-001)
+- [X] T036 [P] [US1] Реализовать клиент StakeDao strategies → нормализованные Vault + составляющие APY в `src/sources/stakedao.js`
+- [X] T037 [P] [US1] Дополнить `src/sources/llamabox.js`: `stakedao.json`, `cache.json` (таймаут 150 с), runway, new_incentives, tvl_history, depeg
+- [X] T038 [P] [US1] Реализовать клиент Curve (`getAllGauges`, резерв пулов) в `src/sources/curve.js`
+- [X] T039 [US1] Реализовать репозитории Vault и YieldSnapshot (data-model.md Vault.address, Vault.status, Vault.is_stable, YieldSnapshot.apy_total_llamabox, YieldSnapshot.temporary_share, YieldSnapshot.sources) в `src/db/vaults.js`
+- [X] T040 [US1] Реализовать APY на вход и временную часть в `src/domain/yield.js` (data-model.md YieldSnapshot.apy_entry, YieldSnapshot.temporary_share)
+- [X] T041 [US1] Реализовать оценку риска и флаги в `src/domain/risk.js` и репозиторий `src/db/risk.js` (data-model.md RiskAssessment.worst_grade, RiskAssessment.flags, RiskAssessment.excluded_reason; порог min_pharos_grade из Settings, по умолчанию C+)
+- [X] T042 [US1] Реализовать рейтинг и «отсеяно» в `src/domain/ranking.js`
+- [X] T043 [US1] Реализовать цикл сбора: параллельные источники, проверка обязательных, запись Run/Vault/YieldSnapshot/RiskAssessment в `src/pipeline/collect.js`, `src/pipeline/run.js`
+- [X] T044 [US1] Реализовать CLI `npm run cycle [--dry-run] [--kind]` с печатью топа и «отсеяно» в `src/cli/cycle.js`
+- [X] T045 [US1] Реализовать Telegram-бота: whitelist chat id, `/start`, `/top [n]`, `/status` по contracts/telegram-bot.md в `src/bot/index.js`, `src/bot/format.js`
+- [X] T046 [US1] Реализовать планировщик (ежечасно, защита от параллельных циклов) в `src/scheduler/index.js` и подключить бота и планировщик в `src/index.js`
+- [X] T047 [US1] Живая сверка: `tests/live/ranking.live.test.js` — топ-3 волта против StakeDao API и llama.box (SC-001)
 
 **Checkpoint**: MVP — рейтинг работает и проверяется независимо
 

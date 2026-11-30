@@ -17,7 +17,11 @@ const REDACT = [
 ];
 
 export function createLogger(opts = {}) {
-  return pino({ level: process.env.LOG_LEVEL || 'info', redact: { paths: REDACT, censor: '[redacted]' }, ...opts });
+  return pino({
+    level: process.env.LOG_LEVEL || 'info',
+    redact: { paths: REDACT, censor: '[redacted]' },
+    ...opts,
+  });
 }
 
 /** Убирает секреты из строки (URL с ключом в query, Bearer). */

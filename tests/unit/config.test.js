@@ -23,7 +23,10 @@ test('loads config.yaml and env with defaults', () => {
 
 test('invalid config.yaml is rejected with the field path', () => {
   const bad = YAML.replace('min_pharos_grade: "C+"', 'min_pharos_grade: "Z"');
-  assert.throws(() => loadConfig({ env: {}, yamlText: bad }), (e) => e instanceof ConfigError && /min_pharos_grade/.test(e.message));
+  assert.throws(
+    () => loadConfig({ env: {}, yamlText: bad }),
+    (e) => e instanceof ConfigError && /min_pharos_grade/.test(e.message),
+  );
 });
 
 test('requireEnv names missing variables and never prints values', () => {

@@ -16,7 +16,10 @@ test('parses safety-grades: id → grade, score, partial evidence as *', () => {
 });
 
 test('unknown letter becomes NR; malformed payload is rejected', () => {
-  const { grades } = parsePharos({ updatedAt: 1, grades: [{ id: 'x', grade: 'Q', score: 1, partialEvidence: null }] });
+  const { grades } = parsePharos({
+    updatedAt: 1,
+    grades: [{ id: 'x', grade: 'Q', score: 1, partialEvidence: null }],
+  });
   assert.equal(grades.get('x').grade, 'NR');
   assert.throws(() => parsePharos({ grades: 'nope' }));
 });

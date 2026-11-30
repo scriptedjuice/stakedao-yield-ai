@@ -10,14 +10,18 @@ export function runsRepo(db) {
   return {
     /** @param {'hourly'|'epoch_forecast'|'epoch_actual'|'manual'} kind */
     start(kind, now = Math.floor(Date.now() / 1000)) {
-      const r = db.prepare("INSERT INTO runs (started_at, kind, status) VALUES (?, ?, 'running')").run(now, kind);
+      const r = db
+        .prepare("INSERT INTO runs (started_at, kind, status) VALUES (?, ?, 'running')")
+        .run(now, kind);
       return Number(r.lastInsertRowid);
     },
     /** @param {number} id @param {'complete'|'incomplete'|'failed'} status @param {Record<string, any>} sources */
     finish(id, status, sources, now = Math.floor(Date.now() / 1000)) {
       if (!FINAL.has(status)) throw new Error(`недопустимый статус ${status}`);
       const r = db
-        .prepare("UPDATE runs SET status = ?, sources = ?, finished_at = ? WHERE id = ? AND status = 'running'")
+        .prepare(
+          "UPDATE runs SET status = ?, sources = ?, finished_at = ? WHERE id = ? AND status = 'running'",
+        )
         .run(status, toJson(sources), now, id);
       if (r.changes !== 1) throw new Error(`run ${id} не в статусе running`);
     },

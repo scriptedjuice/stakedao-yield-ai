@@ -19,18 +19,25 @@ export function openDb(path) {
 
 /** @param {DatabaseSync} db */
 export function migrate(db) {
-  db.exec('CREATE TABLE IF NOT EXISTS schema_migrations (name TEXT PRIMARY KEY, applied_at INTEGER NOT NULL)');
+  db.exec(
+    'CREATE TABLE IF NOT EXISTS schema_migrations (name TEXT PRIMARY KEY, applied_at INTEGER NOT NULL)',
+  );
   const done = new Set(
     db
       .prepare('SELECT name FROM schema_migrations')
       .all()
       .map((r) => r.name),
   );
-  for (const f of readdirSync(MIGRATIONS).filter((f) => f.endsWith('.sql')).sort()) {
+  for (const f of readdirSync(MIGRATIONS)
+    .filter((f) => f.endsWith('.sql'))
+    .sort()) {
     if (done.has(f)) continue;
     transaction(db, () => {
       db.exec(readFileSync(join(MIGRATIONS, f), 'utf8'));
-      db.prepare('INSERT INTO schema_migrations (name, applied_at) VALUES (?, ?)').run(f, Math.floor(Date.now() / 1000));
+      db.prepare('INSERT INTO schema_migrations (name, applied_at) VALUES (?, ?)').run(
+        f,
+        Math.floor(Date.now() / 1000),
+      );
     });
   }
 }

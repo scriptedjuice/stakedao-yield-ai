@@ -5,7 +5,9 @@ import { mainnet } from 'viem/chains';
 
 /** @param {{ ETH_RPC_URL?: string, ETH_RPC_FALLBACK_URL?: string }} env */
 export function createChainClient(env) {
-  const urls = [env.ETH_RPC_URL, env.ETH_RPC_FALLBACK_URL || 'https://ethereum-rpc.publicnode.com'].filter(Boolean);
+  const urls = [env.ETH_RPC_URL, env.ETH_RPC_FALLBACK_URL || 'https://ethereum-rpc.publicnode.com'].filter(
+    Boolean,
+  );
   return createPublicClient({
     chain: mainnet,
     batch: { multicall: { batchSize: 1024, wait: 16 } },

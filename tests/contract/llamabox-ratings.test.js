@@ -13,12 +13,28 @@ test('maps Ethereum token address → pharos id (lowercase)', () => {
 test('ignores other chains and tokens without pharos', () => {
   const m = parseRatingsMap({
     tokens: {
-      '0x1': { address: '0xAA', chain: 'base', pharos: { id: 'a' } },
-      '0x2': { address: '0xBB', chain: 'ethereum' },
-      '0x3': { address: '0xCC', chain: 'ethereum', pharos: { id: 'c' } },
+      ['0x' + 'a'.repeat(40)]: { address: '0x' + 'A'.repeat(40), chain: 'base', pharos: { id: 'a' } },
+      ['0x' + 'b'.repeat(40)]: { address: '0x' + 'B'.repeat(40), chain: 'ethereum' },
+      ['0x' + 'c'.repeat(40)]: { address: '0x' + 'C'.repeat(40), chain: 'ethereum', pharos: { id: 'c' } },
     },
   });
-  assert.deepEqual([...m.entries()], [['0xcc', 'c']]);
+  assert.deepEqual([...m.entries()], [['0x' + 'c'.repeat(40), 'c']]);
+});
+
+test('tolerates null chain/address/pharos in real data (live run 2026-11-30)', () => {
+  const m = parseRatingsMap({
+    tokens: {
+      '0xfa9a1e901085e269f6d428f79cd5252d8b919344': { address: null, chain: null, pharos: null },
+      '0x00000000000000000000000000000000000000dd': { address: null, chain: 'ethereum', pharos: { id: 'd' } },
+      '0x0d57436f2d39c0664c6f0f2e349229483f87ea38': {
+        address: '0x0d57',
+        chain: 'ethereum',
+        pharos: { grade: 'B' },
+      },
+      '0x00000000000000000000000000000000000000ee': 'garbage',
+    },
+  });
+  assert.deepEqual([...m.entries()], [['0x00000000000000000000000000000000000000dd', 'd']]);
 });
 
 test('payload without tokens is rejected', () => {

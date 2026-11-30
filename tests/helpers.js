@@ -35,7 +35,7 @@ export const ALL_ROUTES = {
   'curvedex/tvl_history.json': 'llamabox-tvl_history.json',
   'curvedex/depeg.json': 'llamabox-depeg.json',
   'ratings/data/cache.json': 'llamabox-ratings.json',
-  'getAllGauges': 'curve-gauges.json',
+  getAllGauges: 'curve-gauges.json',
   'safety-grades': 'pharos-grades.json',
   'coins.llama.fi/prices': 'defillama-prices.json',
 };

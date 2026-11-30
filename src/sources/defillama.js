@@ -8,7 +8,9 @@ const CRV_KEY = `ethereum:${CRV}`;
 export const PRICES_URL = `https://coins.llama.fi/prices/current/${ETH_KEY},${CRV_KEY}`;
 export const HACKS_URL = 'https://api.llama.fi/hacks';
 
-const priceSchema = z.object({ coins: z.record(z.string(), z.object({ price: z.number().positive() }).passthrough()) });
+const priceSchema = z.object({
+  coins: z.record(z.string(), z.object({ price: z.number().positive() }).passthrough()),
+});
 
 export function parsePrices(raw) {
   const { coins } = priceSchema.parse(raw);
@@ -42,7 +44,13 @@ export function parseHacks(raw, { sinceSec = 0 } = {}) {
   return hackSchema
     .parse(raw)
     .filter((h) => h.date >= sinceSec)
-    .map((h) => ({ date: h.date, name: h.name, amount: h.amount ?? null, chains: h.chain ?? [], technique: h.technique ?? null }));
+    .map((h) => ({
+      date: h.date,
+      name: h.name,
+      amount: h.amount ?? null,
+      chains: h.chain ?? [],
+      technique: h.technique ?? null,
+    }));
 }
 
 /** @param {import('../lib/http.js').Http} http */

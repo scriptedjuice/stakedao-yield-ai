@@ -25,7 +25,11 @@ export function parsePharos(raw) {
   for (const g of d.grades) {
     const letter = g.grade && GRADES.includes(g.grade) ? g.grade : 'NR';
     const partial = g.partialEvidence !== null && g.partialEvidence !== undefined;
-    grades.set(g.id, { grade: partial && letter !== 'NR' ? `${letter}*` : letter, score: g.score ?? null, partial });
+    grades.set(g.id, {
+      grade: partial && letter !== 'NR' ? `${letter}*` : letter,
+      score: g.score ?? null,
+      partial,
+    });
   }
   return { grades, updatedAt: d.updatedAt ?? d.asOfSec ?? 0 };
 }

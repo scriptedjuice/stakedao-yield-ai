@@ -1,0 +1,76 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { openDb } from '../../src/db/index.js';
+import { runCycle } from '../../src/pipeline/run.js';
+import { loadConfig } from '../../src/config/index.js';
+import { fixtureHttp, ALL_ROUTES } from '../helpers.js';
+
+const { cfg } = loadConfig({ env: {} });
+
+test('full cycle on fixtures: complete run, stable ranking with sources, persisted snapshots', async () => {
+  const db = openDb(':memory:');
+  const http = fixtureHttp(ALL_ROUTES);
+  const r = await runCycle({ db, http, cfg, kind: 'manual' });
+  assert.equal(r.status, 'complete');
+  assert.ok(r.ranking.top.length >= 3, `top ${r.ranking.top.length}`); // на фикстуре 25 стейбл-волтов, C+ пропускает 4
+  for (const x of r.ranking.top) {
+    assert.ok(x.yield.total > 0);
+    assert.equal(x.risk.excludedReason, null);
+    assert.ok(x.risk.isStable);
+    assert.ok(x.sources.stakedao > 0, 'source timestamp');
+  }
+  // нестейбл пулы (msETH/WETH) и пулы без оценки (evaUSDT/evaUSDC) — в «отсеяно»
+  const excluded = new Map(r.ranking.excluded.map((e) => [e.name, e.reason]));
+  assert.match(excluded.get('msETH/WETH'), /стейбл/);
+  assert.match(excluded.get('evaUSDT/evaUSDC'), /оценк/);
+  // сортировка по APY на вход
+  const apys = r.ranking.top.map((x) => x.yield.total);
+  assert.deepEqual(
+    [...apys].sort((a, b) => b - a),
+    apys,
+  );
+
+  const runRow = db.prepare('SELECT * FROM runs WHERE id = ?').get(r.runId);
+  assert.equal(runRow.status, 'complete');
+  const snaps = db.prepare('SELECT count(*) n FROM yield_snapshots WHERE run_id = ?').get(r.runId).n;
+  assert.ok(snaps >= r.ranking.top.length);
+  const risk = db
+    .prepare('SELECT count(*) n FROM risk_assessments WHERE run_id = ? AND excluded_reason IS NOT NULL')
+    .get(r.runId).n;
+  assert.equal(risk, r.ranking.excluded.length);
+  db.close();
+});
+
+test('required source down → run incomplete, no ranking, failing source named', async () => {
+  const db = openDb(':memory:');
+  const http = fixtureHttp({ ...ALL_ROUTES, 'safety-grades': new Error('pharos: HTTP 503') });
+  const r = await runCycle({ db, http, cfg, kind: 'manual' });
+  assert.equal(r.status, 'incomplete');
+  assert.equal(r.ranking, null);
+  assert.equal(r.sources.pharos.status, 'down');
+  assert.match(r.sources.pharos.error, /503/);
+  db.close();
+});
+
+test('optional source down → still complete, marked degraded', async () => {
+  const db = openDb(':memory:');
+  const http = fixtureHttp({ ...ALL_ROUTES, 'curvedex/incentive_runway.json': new Error('HTTP 500') });
+  const r = await runCycle({ db, http, cfg, kind: 'manual' });
+  assert.equal(r.status, 'complete');
+  assert.equal(r.sources.llamabox_runway.status, 'down');
+  db.close();
+});
+
+test('llama.box cache.json down → Curve fallback keeps the run complete', async () => {
+  const db = openDb(':memory:');
+  const http = fixtureHttp({
+    ...ALL_ROUTES,
+    'curvedex/cache.json': new Error('timeout'),
+    'getPools/all/ethereum': { data: { poolData: [] } },
+    'getBaseApys/ethereum': { data: { baseApys: [] } },
+  });
+  const r = await runCycle({ db, http, cfg, kind: 'manual' });
+  assert.equal(r.status, 'complete');
+  assert.equal(r.sources.llamabox_or_curve_pools.via, 'curve');
+  db.close();
+});

@@ -8,7 +8,9 @@ function fakeFetch(responses) {
     calls.push(url);
     const r = responses.shift();
     if (r instanceof Error) throw r;
-    return new Response(typeof r.body === 'string' ? r.body : JSON.stringify(r.body ?? {}), { status: r.status ?? 200 });
+    return new Response(typeof r.body === 'string' ? r.body : JSON.stringify(r.body ?? {}), {
+      status: r.status ?? 200,
+    });
   };
   fn.calls = calls;
   return fn;
@@ -25,7 +27,12 @@ test('returns data with source and fetched_at', async () => {
 
 test('retries 4 times on network error, 429 and 5xx with 2–8 s pauses', async () => {
   sleeps.length = 0;
-  const f = fakeFetch([new TypeError('fetch failed'), { status: 429 }, { status: 503 }, { body: { ok: true } }]);
+  const f = fakeFetch([
+    new TypeError('fetch failed'),
+    { status: 429 },
+    { status: 503 },
+    { body: { ok: true } },
+  ]);
   const http = createHttp({ fetchImpl: f, sleep });
   const r = await http.json('https://x.test/b', { source: 'x' });
   assert.equal(r.data.ok, true);
@@ -37,7 +44,10 @@ test('retries 4 times on network error, 429 and 5xx with 2–8 s pauses', async 
 test('gives up after 4 retries (5 attempts) with SourceError', async () => {
   const f = fakeFetch(Array.from({ length: 5 }, () => ({ status: 502 })));
   const http = createHttp({ fetchImpl: f, sleep });
-  await assert.rejects(http.json('https://x.test/c', { source: 'curve' }), (e) => e instanceof SourceError && e.source === 'curve');
+  await assert.rejects(
+    http.json('https://x.test/c', { source: 'curve' }),
+    (e) => e instanceof SourceError && e.source === 'curve',
+  );
   assert.equal(f.calls.length, 5);
 });
 

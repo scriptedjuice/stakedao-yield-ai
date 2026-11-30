@@ -44,10 +44,9 @@ export function settingsRepo(db, defaults) {
       if (!spec) throw new SettingsError(`неизвестная настройка ${key}`);
       const v = spec.parse(raw);
       if (!spec.check(v)) throw new SettingsError(`недопустимое значение для ${key}: ${raw}`);
-      db.prepare('INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value').run(
-        key,
-        JSON.stringify(v),
-      );
+      db.prepare(
+        'INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value',
+      ).run(key, JSON.stringify(v));
       return v;
     },
   };

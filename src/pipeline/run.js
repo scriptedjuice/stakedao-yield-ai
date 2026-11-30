@@ -1,0 +1,152 @@
+// @ts-check
+// Цикл: сбор → строки волтов (APY на вход, риск) → запись в БД → рейтинг. Позиции, котировки и предложения — US2.
+import { collectAll } from './collect.js';
+import { runsRepo } from '../db/runs.js';
+import { vaultsRepo } from '../db/vaults.js';
+import { riskRepo } from '../db/risk.js';
+import { transaction } from '../db/index.js';
+import { entryApy } from '../domain/yield.js';
+import { assessRisk } from '../domain/risk.js';
+import { rank } from '../domain/ranking.js';
+import { tvlGrowth14d } from '../sources/llamabox.js';
+import { scrub } from '../lib/log.js';
+
+/**
+ * Строки волтов из собранных данных (чистая функция поверх data).
+ * @param {Record<string, any>} data @param {Record<string, any>} sources @param {any} cfg @param {any} settings
+ * @param {{ epoch?: 'now'|'next', deposit?: number }} [opts]
+ */
+export function buildRows(data, sources, cfg, settings = {}, opts = {}) {
+  const deposit = opts.deposit ?? cfg.universe.position_usd;
+  const pools = data.llamabox_or_curve_pools;
+  const ctx = {
+    ratingsMap: data.ratings_map,
+    pharos: data.pharos.grades,
+    lpCoins: pools.lpCoins,
+    depeg: data.llamabox_depeg ?? null,
+  };
+  const ts = (name) => sources[name]?.fetched_at ?? null;
+  return data.stakedao.map((v) => {
+    const gauge = v.gauge ? (data.curve_gauges.get(v.gauge) ?? null) : null;
+    const pool = (v.gauge && pools.byGauge.get(v.gauge)) || pools.byLp.get(v.lpToken) || null;
+    const lb = v.gauge ? (data.llamabox_stakedao?.get(v.gauge) ?? null) : null;
+    const history = pool ? (data.llamabox_tvl_history?.get(pool.address) ?? null) : null;
+    const runway = v.gauge ? (data.llamabox_runway?.get(v.gauge) ?? null) : null;
+    const y = entryApy({ vault: v, gauge, pool, deposit, epoch: opts.epoch ?? 'now' });
+    const growth = tvlGrowth14d(history);
+    const risk = assessRisk(
+      {
+        coins: v.coins,
+        tokensFilter: v.tokensFilter,
+        gauge,
+        temporaryShare: y.temporaryShare,
+        tvlGrowth14d: growth,
+        historyLen: history ? history.filter((x) => x !== null).length : null,
+        sdTotal: v.apr.total,
+        lbTotal: lb?.total ?? null,
+        poolTvl: pool?.tvl ?? v.tvl,
+        vaultTvl: v.tvl,
+        deposit,
+      },
+      ctx,
+      cfg,
+      settings,
+    );
+    return {
+      vault: v,
+      gauge,
+      pool,
+      tvl: v.tvl,
+      yield: y,
+      risk,
+      lbTotal: lb?.total ?? null,
+      runwayWeeks: runway?.weeks ?? null,
+      newIncentive: v.gauge ? (data.llamabox_new_incentives?.get(v.gauge) ?? null) : null,
+      tvlGrowth14d: growth,
+      sources: {
+        stakedao: ts('stakedao'),
+        pharos: ts('pharos'),
+        curve_gauges: ts('curve_gauges'),
+        pools: ts('llamabox_or_curve_pools'),
+        llamabox_stakedao: ts('llamabox_stakedao'),
+      },
+    };
+  });
+}
+
+/**
+ * @param {{ db: import('../db/index.js').Db, http: import('../lib/http.js').Http, cfg: any, settings?: any,
+ *           kind?: 'hourly'|'epoch_forecast'|'epoch_actual'|'manual', now?: () => number, log?: any }} p
+ */
+export async function runCycle({ db, http, cfg, settings = {}, kind = 'hourly', now = http.now, log }) {
+  const runs = runsRepo(db);
+  const runId = runs.start(kind, now());
+  try {
+    const { data, sources, missingRequired } = await collectAll(http, cfg);
+    if (missingRequired.length) {
+      runs.finish(runId, 'incomplete', sources, now());
+      log?.warn({ runId, missingRequired }, 'цикл неполный: нет обязательных источников');
+      return { runId, status: 'incomplete', sources, ranking: null, rows: [], missingRequired };
+    }
+    const rows = buildRows(data, sources, cfg, settings);
+    const nextRows =
+      kind === 'epoch_forecast' ? buildRows(data, sources, cfg, settings, { epoch: 'next' }) : null;
+    persist(db, runId, rows, nextRows, now());
+    const ranking = rank(rows);
+    runs.finish(runId, 'complete', sources, now());
+    return { runId, status: 'complete', sources, ranking, rows, missingRequired: [] };
+  } catch (e) {
+    try {
+      runs.finish(runId, 'failed', { error: { status: 'down', error: scrub(e?.message ?? e) } }, now());
+    } catch {
+      /* run уже завершён */
+    }
+    throw e;
+  }
+}
+
+function persist(db, runId, rows, nextRows, now) {
+  const vaults = vaultsRepo(db);
+  const risk = riskRepo(db);
+  const next = new Map((nextRows || []).map((r) => [r.vault.address, r.yield.total]));
+  transaction(db, () => {
+    for (const r of rows) {
+      const v = r.vault;
+      const status = r.risk.flags.includes('killed_gauge')
+        ? 'killed_gauge'
+        : r.risk.flags.includes('depeg')
+          ? 'depeg'
+          : 'active';
+      vaults.upsert(
+        {
+          address: v.address,
+          lpToken: v.lpToken,
+          gauge: v.gauge,
+          pool: r.pool?.address ?? null,
+          name: v.name,
+          coins: v.coins,
+          isStable: r.risk.isStable,
+          status,
+        },
+        now,
+      );
+      vaults.snapshot(runId, v.address, {
+        tvl_usd: v.tvl,
+        lp_price_usd: v.lpPrice,
+        apy_fees: r.yield.fees,
+        apy_crv: r.yield.crv,
+        apy_extras: r.yield.extras,
+        apy_merkl: v.apr.extrasDetail.filter((x) => /merkl/i.test(x.label)).reduce((a, x) => a + x.apr, 0),
+        apy_total_stakedao: v.apr.total,
+        apy_total_llamabox: r.lbTotal,
+        apy_entry: r.yield.total,
+        apy_next_epoch: next.get(v.address) ?? null,
+        temporary_share: r.yield.temporaryShare,
+        rewards_runway_weeks: r.runwayWeeks,
+        tvl_growth_14d: r.tvlGrowth14d,
+        sources: r.sources,
+      });
+      risk.save(runId, v.address, r.risk);
+    }
+  });
+}

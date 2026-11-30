@@ -37,7 +37,12 @@ export function createHttp(deps = {}) {
         res = await fetchImpl(url, {
           method,
           body: body === undefined ? undefined : JSON.stringify(body),
-          headers: { accept: 'application/json', 'user-agent': userAgent, ...(body ? { 'content-type': 'application/json' } : {}), ...headers },
+          headers: {
+            accept: 'application/json',
+            'user-agent': userAgent,
+            ...(body ? { 'content-type': 'application/json' } : {}),
+            ...headers,
+          },
           signal: AbortSignal.timeout(timeoutMs),
         });
       } catch (e) {
