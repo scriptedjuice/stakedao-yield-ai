@@ -131,4 +131,4 @@ submitted → executed | failed   (receipt)
 ## Settings (ключ-значение, меняются командами бота)
 `max_payback_days` (2), `apy_tolerance` (0.005), `min_swap_profit_usd` (5), `min_pharos_grade` (C),
 `max_price_impact` (0.003), `slippage_bps` (30), `top_n_candidates` (5), `allow_worse_risk` (false),
-`notifications_paused_until`, `dedupe_hours` (24).
+`notifications_paused_until`, `dedupe_hours` (24), `risk_premium_per_step` (0.015).

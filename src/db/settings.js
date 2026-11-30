@@ -14,6 +14,7 @@ export const SETTINGS = {
   allow_worse_risk: { parse: (s) => s === true || s === 'true', check: (v) => typeof v === 'boolean' },
   notifications_paused_until: { parse: Number, check: (v) => Number.isFinite(v) && v >= 0 },
   dedupe_hours: { parse: Number, check: (v) => v > 0 && v <= 24 * 30 },
+  risk_premium_per_step: { parse: Number, check: (v) => Number.isFinite(v) && v >= 0 && v <= 1 },
 };
 
 /** @param {import('../config/schema.js').AppConfig} cfg */

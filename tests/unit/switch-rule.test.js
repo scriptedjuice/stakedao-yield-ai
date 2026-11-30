@@ -112,3 +112,53 @@ test('reward-driven APY with short runway does not pass rule (a)', () => {
   assert.equal(r.pass, false);
   close(r.apyTo, 0.02);
 });
+
+// Премия за риск (решение 2026-12-01): более рискованный волт допустим, если эффективный APY выше
+// на risk_premium_per_step за каждую ступень оценки Pharos вниз.
+const withPremium = { ...settings, risk_premium_per_step: 0.015 };
+
+test('riskPremiumRequired: steps between grades × premium; better or equal grade → 0', async () => {
+  const { riskPremiumRequired } = await import('../../src/domain/switch-rule.js');
+  close(riskPremiumRequired('A', 'B-', 0.015), 4 * 0.015); // A → A- → B+ → B → B-
+  close(riskPremiumRequired('A', 'A+', 0.015), 0);
+  close(riskPremiumRequired('B', 'B', 0.015), 0);
+});
+
+test('worse grade passes when the APY premium covers the risk steps (USDC/USG case)', () => {
+  // BOLD/USDC A, 3,78 % эфф → USDC/USG B-, 13,16 %: премия 9,38 п.п. ≥ 4 × 1,5 = 6 п.п.
+  const r = evaluateSwitch({
+    from: { ...from, apy: 0.0378, organicApy: 0.0378, grade: 'A' },
+    to: to({ apy: 0.1316, organicApy: 0.1316, grade: 'B-' }),
+    // издержки малы, чтобы тест проверял только премию за риск (окупаемость — отдельные тесты)
+    quote: quote({ valueInUsd: 8000, valueOutUsd: 8000, gasUsd: 2 }),
+    settings: withPremium,
+  });
+  assert.equal(r.pass, true, r.reasons.join('; '));
+  assert.equal(r.riskStepsDown, 4);
+  close(r.riskPremiumRequired, 0.06);
+});
+
+test('worse grade fails when the premium is not enough (OUSD/USDC case)', () => {
+  // A → B- (4 ступени), 3,78 % → 8,18 %: +4,4 п.п. < 6 п.п.
+  const r = evaluateSwitch({
+    from: { ...from, apy: 0.0378, organicApy: 0.0378, grade: 'A' },
+    to: to({ apy: 0.0818, organicApy: 0.0818, grade: 'B-' }),
+    quote: quote({ valueInUsd: 8000, valueOutUsd: 7998, gasUsd: 9 }),
+    settings: withPremium,
+  });
+  assert.equal(r.pass, false);
+  assert.ok(
+    r.reasons.some((x) => /премия за риск/.test(x)),
+    r.reasons.join('; '),
+  );
+});
+
+test('rule (b) never moves to a worse grade (comparable APY cannot pay a risk premium)', () => {
+  const r = evaluateSwitch({
+    from,
+    to: to({ apy: 0.04, organicApy: 0.04, grade: 'B-' }),
+    quote: quote({ valueOutUsd: 100_050 }),
+    settings: withPremium,
+  });
+  assert.equal(r.pass, false);
+});

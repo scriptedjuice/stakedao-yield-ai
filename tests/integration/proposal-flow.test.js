@@ -116,6 +116,33 @@ test('candidates are pre-filtered by effective APY: expiring rewards do not hide
   db.close();
 });
 
+test('worse-grade candidates are quoted only when their APY premium covers the risk steps', async () => {
+  // позиция USDT/crvUSD (C+); frxUSD/USG и др. с оценкой C — на ступень хуже
+  const grades = (qs, cycle) =>
+    qs.map((q) => cycle.rows.find((r) => r.vault.address === q.vaultOut).risk.worstGrade);
+  const a = await setup();
+  await runProposals({
+    db: a.db,
+    cfg,
+    settings: { ...settings, risk_premium_per_step: 0.015 },
+    cycle: a.cycle,
+    deps: a.deps,
+  });
+  assert.ok(grades(a.quotes, a.cycle).includes('C'), 'C-grade candidate with big premium is quoted');
+  a.db.close();
+
+  const b = await setup();
+  await runProposals({
+    db: b.db,
+    cfg,
+    settings: { ...settings, risk_premium_per_step: 1 },
+    cycle: b.cycle,
+    deps: b.deps,
+  });
+  assert.ok(!grades(b.quotes, b.cycle).includes('C'), 'huge premium = never worse risk');
+  b.db.close();
+});
+
 test('no wallets → nothing scanned', async () => {
   const db = openDb(':memory:');
   const cycle = await runCycle({ db, http: fixtureHttp(ALL_ROUTES), cfg, settings, kind: 'manual' });

@@ -12,6 +12,18 @@ export function effectiveApy({ organicApy, temporaryApy, runwayDays }, horizonDa
   return organicApy + temporaryApy * Math.min(1, days / horizonDays);
 }
 
+const pp = (x) => `${(x * 100).toFixed(2)} п.п.`;
+
+/**
+ * Требуемая надбавка эффективного APY за переход в более рискованный волт: ступени оценки Pharos вниз × премия.
+ * Премия не задана → переход в худшую оценку запрещён (Infinity).
+ */
+export function riskPremiumRequired(fromGrade, toGrade, premiumPerStep) {
+  const steps = Math.max(0, gradeRank(toGrade) - gradeRank(fromGrade));
+  if (steps === 0) return 0;
+  return Number.isFinite(premiumPerStep) && premiumPerStep >= 0 ? steps * premiumPerStep : Infinity;
+}
+
 /**
  * @param {{ from: {apy:number, organicApy:number, temporaryApy:number, runwayDays:number|null, grade:string},
  *           to: {apy:number, organicApy:number, temporaryApy:number, runwayDays:number|null, grade:string},
@@ -31,8 +43,14 @@ export function evaluateSwitch({ from, to, quote, settings }) {
   const paybackDays = dailyGain > 0 ? costUsd / dailyGain : null;
   const gain30dUsd = (vin * (apyTo - apyFrom) * HORIZON_DAYS) / 365 + (vout - vin) - gasUsd;
 
-  const riskOk = gradeRank(to.grade) <= gradeRank(from.grade) || !!settings.allow_worse_risk;
-  if (!riskOk) reasons.push(`риск выше: Pharos ${from.grade} → ${to.grade}`);
+  // Риск: оценка не хуже — или хуже, но эффективный APY выше на премию за каждую ступень вниз (решение 2026-12-01).
+  const riskStepsDown = Math.max(0, gradeRank(to.grade) - gradeRank(from.grade));
+  const premiumRequired = riskPremiumRequired(from.grade, to.grade, settings.risk_premium_per_step);
+  const riskOk = riskStepsDown === 0 || !!settings.allow_worse_risk || apyTo - apyFrom >= premiumRequired;
+  if (!riskOk)
+    reasons.push(
+      `риск выше (Pharos ${from.grade} → ${to.grade}, ${riskStepsDown} ступ.): премия за риск ${pp(apyTo - apyFrom)} < нужных ${pp(premiumRequired)}`,
+    );
   if (quote.priceImpact === null || quote.priceImpact === undefined)
     warnings.push('price impact неизвестен (нет цены USD у Enso)');
   else if (quote.priceImpact > settings.max_price_impact)
@@ -64,5 +82,7 @@ export function evaluateSwitch({ from, to, quote, settings }) {
     costUsd,
     paybackDays,
     gain30dUsd,
+    riskStepsDown,
+    riskPremiumRequired: premiumRequired,
   };
 }

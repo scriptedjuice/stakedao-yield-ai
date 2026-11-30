@@ -130,7 +130,7 @@ export function formatProposal(p, ctx) {
     `APY: ${pct(p.apy_from)} → ${pct(p.apy_to)}${toProfileTemp ? ` (временная часть ${pct(toProfileTemp, 0)}${runwayDays !== null ? `, оплачена на ${runwayDays} дн.` : ', срок неизвестен'})` : ''}`,
     `Издержки: газ $${gasUsd.toFixed(2)} + потери свопа $${loss.toFixed(2)}  | окупаемость ${p.payback_days === null ? '—' : `${p.payback_days.toFixed(1)} дн.`}`,
     `Выгода: ${signed(p.gain_30d_usd)} за 30 дн.  | своп: ${signed(p.swap_pnl_usd)}`,
-    `Риск: Pharos ${esc(p.risk_from)} → ${esc(p.risk_to)}  Флаги: ${esc(flagsRu(flags))}`,
+    `Риск: Pharos ${esc(p.risk_from)} → ${esc(p.risk_to)}${ctx.evaluation?.riskStepsDown ? ` (на ${ctx.evaluation.riskStepsDown} ступ. хуже; премия ${pct(p.apy_to - p.apy_from)} ≥ нужных ${pct(ctx.evaluation.riskPremiumRequired)})` : ''}  Флаги: ${esc(flagsRu(flags))}`,
     `Маршрут Enso: ${esc(ctx.quote?.route_kind ?? '—')}${ctx.quote?.price_impact !== null && ctx.quote?.price_impact !== undefined ? `, price impact ${pct(ctx.quote.price_impact)}` : ''}`,
   ];
   if (ctx.research && ctx.research.verdict !== 'unavailable') {
@@ -198,6 +198,7 @@ export function formatSettings(s) {
     'slippage_bps',
     'top_n_candidates',
     'allow_worse_risk',
+    'risk_premium_per_step',
     'dedupe_hours',
     'notifications_paused_until',
   ];

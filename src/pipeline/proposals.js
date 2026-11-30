@@ -6,8 +6,7 @@ import { positionsRepo } from '../db/positions.js';
 import { quotesRepo } from '../db/quotes.js';
 import { proposalsRepo } from '../db/proposals.js';
 import { entryApy } from '../domain/yield.js';
-import { evaluateSwitch, effectiveApy } from '../domain/switch-rule.js';
-import { gradeRank } from '../domain/grades.js';
+import { evaluateSwitch, effectiveApy, riskPremiumRequired } from '../domain/switch-rule.js';
 import { dedupeDecision } from '../domain/dedupe.js';
 import { flagsRu } from '../bot/format.js';
 
@@ -74,18 +73,22 @@ export async function runProposals({ db, cfg, settings, cycle, deps }) {
     // кандидаты: допущенные волты, APY на вход с суммой позиции, не ниже текущего минус допуск
     // Сравнение — по эффективному APY на 30 дней (временные награды только на оплаченный срок, FR-012), иначе
     // истекающие награды текущего волта прячут кандидатов с лучшей органикой (BOLD/USDC 01.12.2026: 21 % ном., 3,8 % эфф.).
-    // Кандидаты с худшей оценкой Pharos отсекаются до котировки (правило всё равно их отклонит) — экономия кредитов Enso.
+    // Кандидаты с худшей оценкой Pharos без достаточной премии за риск (risk_premium_per_step за ступень) отсекаются
+    // до котировки — правило всё равно их отклонит; экономия кредитов Enso.
     const fromEff = effectiveApy(fromProfile);
     const candidates = cycle.ranking.top
       .filter((r) => r.vault.address !== pos.vault)
-      .filter(
-        (r) => settings.allow_worse_risk || gradeRank(r.risk.worstGrade) <= gradeRank(fromProfile.grade),
-      )
       .map((r) => {
         const profile = yieldProfile(r, pos.valueUsd, now());
         return { row: r, profile, eff: effectiveApy(profile) };
       })
       .filter((c) => c.eff >= fromEff - settings.apy_tolerance)
+      .filter(
+        (c) =>
+          settings.allow_worse_risk ||
+          c.eff - fromEff >=
+            riskPremiumRequired(fromProfile.grade, c.row.risk.worstGrade, settings.risk_premium_per_step),
+      )
       .sort((a, b) => b.eff - a.eff)
       .slice(0, settings.top_n_candidates);
 

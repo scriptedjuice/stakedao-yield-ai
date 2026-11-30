@@ -39,6 +39,7 @@ rule:                               # начальные значения Settin
   slippage_bps: 30
   top_n_candidates: 5
   dedupe_hours: 24
+  risk_premium_per_step: 0.015   # +1,5 п.п. эфф. APY за ступень Pharos вниз
 research:
   lookback_days: 14
   cache_hours: 12

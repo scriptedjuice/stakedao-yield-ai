@@ -34,6 +34,7 @@ export const configSchema = z.object({
     slippage_bps: z.number().int().min(1).max(500),
     top_n_candidates: z.number().int().min(1).max(20),
     dedupe_hours: z.number().positive(),
+    risk_premium_per_step: frac.default(0.015),
   }),
   research: z.object({
     lookback_days: z.number().int().positive(),
