@@ -110,6 +110,8 @@ sent → signing             (страница подписи открыта, с
 signing → stale            (свежая котировка не проходит правило; пользователь предупреждён)
 signing → submitted        (получен hash)
 submitted → executed | failed   (receipt)
+sent | signing | stale → executed   (переход сделан вручную: позиция переехала в to_vault, src/pipeline/reconcile.js)
+sent | signing | stale → expired    (исходной позиции нет, в to_vault её тоже нет)
 ```
 Дедупликация (FR-013): новое предложение по паре (position, to_vault) не отправляется, если есть
 `sent|signing` или последнее за 24 ч отличается по `gain_30d_usd` < 20 % (настраивается).

@@ -11,6 +11,7 @@ import { evaluateSwitch, effectiveApy, riskPremiumRequired } from '../domain/swi
 import { dedupeDecision } from '../domain/dedupe.js';
 import { flagsRu } from '../bot/format.js';
 import { explainAlternatives } from '../research/explain.js';
+import { reconcileProposals } from './reconcile.js';
 
 const QUOTE_TTL_SEC = 15 * 60; // котировка в БД; на странице подписи — свежая (TTL 2 мин)
 const PROPOSAL_TTL_SEC = 24 * 3600;
@@ -180,6 +181,8 @@ export async function runProposals({ db, cfg, settings, cycle, deps }) {
   );
   const pRepo = positionsRepo(db);
   pRepo.markScanned(cycle.runId, now());
+  // ручные переходы: предложение исполнено, если позиция переехала в предложенный волт
+  await reconcileProposals({ db, wallets, positions, rowsByVault, now: now(), alert: deps.alert });
   const qRepo = quotesRepo(db);
   const prRepo = proposalsRepo(db);
   const ethUsd = cycle.prices?.eth ?? 0;

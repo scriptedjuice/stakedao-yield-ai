@@ -3,9 +3,10 @@
 
 export const TRANSITIONS = {
   draft: ['blocked', 'sent'],
-  sent: ['rejected', 'expired', 'signing'],
-  signing: ['stale', 'submitted', 'expired', 'rejected'],
-  stale: ['signing', 'expired', 'rejected'],
+  // executed из sent/signing/stale — переход сделан пользователем вручную (обнаружен по кошельку, src/pipeline/reconcile.js)
+  sent: ['rejected', 'expired', 'signing', 'executed'],
+  signing: ['stale', 'submitted', 'expired', 'rejected', 'executed'],
+  stale: ['signing', 'expired', 'rejected', 'executed'],
   submitted: ['executed', 'failed'],
   blocked: [],
   rejected: [],

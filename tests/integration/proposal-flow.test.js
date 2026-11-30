@@ -226,3 +226,44 @@ test('/positions data: the latest scan wins even when it found nothing (no stale
   assert.equal(positionsRepo(db).lastScan().runId, cycle2.runId);
   db.close();
 });
+
+test('manual swap detected: position moved into the proposed vault → proposal executed + report', async () => {
+  const { db, cycle, deps, notified } = await setup();
+  const alerts = [];
+  deps.alert = async (a) => alerts.push(a);
+  await runProposals({ db, cfg, settings, cycle, deps });
+  const p = notified[0];
+  const to = cycle.rows.find((r) => r.vault.address === p.to_vault);
+  // пользователь сам перешёл (например, через сайт StakeDao)
+  deps.scanPositions = async () => [
+    {
+      wallet: W,
+      vault: to.vault.address,
+      kind: 'vault',
+      tokenIn: to.vault.address,
+      shares: (99_000n * E18).toString(),
+      assets: (99_000n * E18).toString(),
+      valueUsd: 99_000 * to.vault.lpPrice,
+    },
+  ];
+  const cycle2 = await runCycle({ db, http: fixtureHttp(ALL_ROUTES), cfg, settings, kind: 'manual' });
+  await runProposals({ db, cfg, settings, cycle: cycle2, deps });
+  assert.equal(proposalsRepo(db).get(p.id).status, 'executed');
+  const ex = db.prepare('SELECT * FROM executions WHERE proposal_id = ?').get(p.id);
+  assert.equal(ex.status, 'confirmed');
+  assert.ok(ex.received_value_usd > 0);
+  const rep = alerts.find((a) => a.kind === 'executed');
+  assert.ok(rep, 'report sent');
+  assert.match(rep.text, /выполнен/);
+  db.close();
+});
+
+test('position gone and not in the target vault → proposal expires quietly', async () => {
+  const { db, cycle, deps, notified } = await setup();
+  await runProposals({ db, cfg, settings, cycle, deps });
+  deps.scanPositions = async () => [];
+  const cycle2 = await runCycle({ db, http: fixtureHttp(ALL_ROUTES), cfg, settings, kind: 'manual' });
+  await runProposals({ db, cfg, settings, cycle: cycle2, deps });
+  assert.equal(proposalsRepo(db).get(notified[0].id).status, 'expired');
+  db.close();
+});
