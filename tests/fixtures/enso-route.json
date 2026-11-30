@@ -1,0 +1,22 @@
+{
+ "_note": "СИНТЕТИЧЕСКАЯ фикстура по OpenAPI Enso (https://api.enso.build/api-json, RouteShortcutTransaction, 2026-11-30). Заменить записанным живым ответом после T048 (нужен ENSO_API_KEY).",
+ "gas": "612345",
+ "amountOut": "10012345678901234567890",
+ "minAmountOut": "9982308641864530864000",
+ "priceImpact": 8,
+ "feeAmount": ["0"],
+ "createdAt": 24123456,
+ "validUntil": 1796060300,
+ "tx": {
+  "data": "0xb35d7e73000000000000000000000000",
+  "to": "0xf75584ef6673ad213a685a1b58cc0330b8ea22cf",
+  "from": "0x1111111111111111111111111111111111111111",
+  "value": "0"
+ },
+ "route": [
+  { "action": "redeem", "protocol": "stakedao", "tokenIn": ["0x0f67c05a034fec0183ad74d3be42c8ba27f6c4c4"], "tokenOut": ["0x625e92624bc2d88619accc1788365a69767f6200"] },
+  { "action": "swap", "protocol": "curve", "tokenIn": ["0x625e92624bc2d88619accc1788365a69767f6200"], "tokenOut": ["0x4dece678ceceb27446b35c672dc7d61f30bad69e"] },
+  { "action": "deposit", "protocol": "stakedao", "tokenIn": ["0x4dece678ceceb27446b35c672dc7d61f30bad69e"], "tokenOut": ["0x8d7f1b3a2f0b9d4e1c5a6b7c8d9e0f1a2b3c4d5e"] }
+ ],
+ "metadata": {}
+}

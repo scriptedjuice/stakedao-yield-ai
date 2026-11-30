@@ -49,5 +49,15 @@ export function settingsRepo(db, defaults) {
       ).run(key, JSON.stringify(v));
       return v;
     },
+    /** Служебные значения (ключи с «_», например время последнего предупреждения) — не настройки пользователя. */
+    getInternal(key) {
+      const r = db.prepare('SELECT value FROM settings WHERE key = ?').get(`_${key}`);
+      return r ? JSON.parse(r.value) : null;
+    },
+    setInternal(key, value) {
+      db.prepare(
+        'INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value',
+      ).run(`_${key}`, JSON.stringify(value));
+    },
   };
 }

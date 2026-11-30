@@ -1,0 +1,136 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { openDb } from '../../src/db/index.js';
+import { runCycle } from '../../src/pipeline/run.js';
+import { runProposals } from '../../src/pipeline/proposals.js';
+import { walletsRepo } from '../../src/db/wallets.js';
+import { proposalsRepo } from '../../src/db/proposals.js';
+import { loadConfig } from '../../src/config/index.js';
+import { defaultSettings } from '../../src/db/settings.js';
+import { fixtureHttp, ALL_ROUTES } from '../helpers.js';
+
+const { cfg } = loadConfig({ env: {} });
+const settings = defaultSettings(cfg);
+const W = '0x' + '1'.repeat(40);
+const E18 = 10n ** 18n;
+
+async function setup() {
+  const db = openDb(':memory:');
+  const cycle = await runCycle({ db, http: fixtureHttp(ALL_ROUTES), cfg, settings, kind: 'manual' });
+  walletsRepo(db).add(W, 42, 'main');
+  // позиция в USDT/crvUSD (≈4.3 %); кандидаты выше по APY — в рейтинге фикстуры
+  const from = cycle.rows.find((r) => r.vault.name === 'USDT/crvUSD');
+  const shares = 100_000n * E18;
+  const notified = [];
+  const quotes = [];
+  const deps = {
+    now: () => 1_796_100_000,
+    scanPositions: async () => [
+      {
+        wallet: W,
+        vault: from.vault.address,
+        kind: 'vault',
+        tokenIn: from.vault.address,
+        shares: shares.toString(),
+        assets: shares.toString(),
+        valueUsd: 100_000 * from.vault.lpPrice,
+      },
+    ],
+    // своп теряет $10 из ~$100K стоимости, газ ~ $3
+    quote: async (p) => {
+      quotes.push(p);
+      const to = cycle.rows.find((r) => r.vault.address === p.vaultOut);
+      const valueIn = 100_000 * from.vault.lpPrice;
+      const lpOut = (valueIn - 10) / to.vault.lpPrice;
+      return {
+        routeKind: 'route',
+        amountOut: BigInt(Math.floor(lpOut * 1e6)) * 10n ** 12n + '',
+        minAmountOut: '0',
+        priceImpact: 0.0001,
+        gas: 600_000n,
+        tx: { to: '0xrouter', data: '0x', value: '0' },
+        fetchedAt: 1_796_100_000,
+      };
+    },
+    sharesToAssets: async (_vault, s) => BigInt(s),
+    gasPriceWei: async () => 3n * 10n ** 9n, // 3 gwei
+    notify: async (p) => notified.push(p),
+    alert: async () => {},
+  };
+  return { db, cycle, deps, notified, quotes, from };
+}
+
+test('position → quotes for top candidates → one proposal sent with numbers from the rule', async () => {
+  const { db, cycle, deps, notified, quotes, from } = await setup();
+  const r = await runProposals({ db, cfg, settings, cycle, deps });
+  assert.ok(quotes.length >= 1 && quotes.length <= settings.top_n_candidates);
+  assert.ok(
+    quotes.every((q) => q.vaultOut !== from.vault.address),
+    'never quote into itself',
+  );
+  assert.equal(notified.length, 1);
+  const p = notified[0];
+  assert.equal(p.status, 'sent');
+  assert.equal(p.from_vault, from.vault.address);
+  assert.ok(['a_yield', 'b_swap_profit'].includes(p.rule));
+  assert.ok(p.apy_to > p.apy_from || p.rule === 'b_swap_profit');
+  assert.ok(p.payback_days === null || p.payback_days <= settings.max_payback_days);
+  assert.ok(p.gain_30d_usd > 0);
+  assert.equal(p.research_id, null, 'US3 research not yet attached');
+  assert.equal(r.sent.length, 1);
+  // данные сохранены
+  const saved = proposalsRepo(db).get(p.id);
+  assert.equal(saved.status, 'sent');
+  assert.ok(saved.quote_id);
+  db.close();
+});
+
+test('second run with unchanged conditions does not resend (SC-006)', async () => {
+  const { db, cycle, deps, notified } = await setup();
+  await runProposals({ db, cfg, settings, cycle, deps });
+  await runProposals({ db, cfg, settings, cycle, deps });
+  assert.equal(notified.length, 1);
+  db.close();
+});
+
+test('no proposal when quotes lose too much (payback > 2 days and no swap profit)', async () => {
+  const { db, cycle, deps, notified } = await setup();
+  const base = deps.quote;
+  deps.quote = async (p) => ({ ...(await base(p)), amountOut: '1' }); // почти всё теряется
+  await runProposals({ db, cfg, settings, cycle, deps });
+  assert.equal(notified.length, 0);
+  db.close();
+});
+
+test('no wallets → nothing scanned', async () => {
+  const db = openDb(':memory:');
+  const cycle = await runCycle({ db, http: fixtureHttp(ALL_ROUTES), cfg, settings, kind: 'manual' });
+  let scanned = false;
+  const r = await runProposals({
+    db,
+    cfg,
+    settings,
+    cycle,
+    deps: {
+      scanPositions: async () => ((scanned = true), []),
+      notify: async () => {},
+      alert: async () => {},
+    },
+  });
+  assert.equal(scanned, false);
+  assert.deepEqual(r.sent, []);
+  db.close();
+});
+
+test('position in an excluded vault (killed gauge/depeg) raises an urgent alert', async () => {
+  const { db, cycle, deps } = await setup();
+  const bad = cycle.rows.find((r) => r.vault.name === 'USDT/crvUSD');
+  bad.risk = { ...bad.risk, flags: [...bad.risk.flags, 'depeg'], excludedReason: 'флаги: depeg' };
+  const alerts = [];
+  deps.alert = async (a) => alerts.push(a);
+  await runProposals({ db, cfg, settings, cycle, deps });
+  assert.equal(alerts.length, 1);
+  assert.equal(alerts[0].kind, 'position_risk');
+  assert.match(alerts[0].text, /депег/);
+  db.close();
+});

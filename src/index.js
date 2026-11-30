@@ -1,5 +1,7 @@
 // @ts-check
-// Точка входа: конфиг → БД → HTTP (/healthz) → планировщик → Telegram-бот.
+// Точка входа: конфиг → БД → HTTP (/healthz) → Telegram-бот → планировщик.
+// Часовой цикл: рейтинг (US1) → при полном цикле — позиции, котировки Enso и предложения (US2);
+// при неполном — предупреждение о деградации (не чаще раза в 6 ч).
 import { join } from 'node:path';
 import { loadConfig, loadDotEnv, requireEnv } from './config/index.js';
 import { openDb } from './db/index.js';
@@ -9,9 +11,15 @@ import { latestRanking } from './db/ranking-view.js';
 import { createHttp } from './lib/http.js';
 import { createLogger } from './lib/log.js';
 import { runCycle } from './pipeline/run.js';
+import { runProposals } from './pipeline/proposals.js';
 import { createScheduler } from './scheduler/index.js';
 import { buildServer } from './web/server.js';
 import { createBot } from './bot/index.js';
+import { createNotifier } from './bot/alerts.js';
+import { createChainClient } from './chain/client.js';
+import { scanPositions, sharesToAssets } from './chain/positions.js';
+import { currentGasPrice } from './chain/gas.js';
+import { quoteSwitch } from './sources/enso.js';
 
 async function main() {
   loadDotEnv();
@@ -23,13 +31,47 @@ async function main() {
   runs.failStale();
   const settings = settingsRepo(db, defaultSettings(cfg));
   const http = createHttp();
+  const chain = createChainClient(env);
+  if (!env.ENSO_API_KEY)
+    log.warn('ENSO_API_KEY не задан: позиции отслеживаются, предложения перехода не формируются');
+  if (!env.ETH_RPC_URL) log.warn('ETH_RPC_URL не задан: используется публичный RPC');
 
-  const scheduler = createScheduler({
-    cfg,
-    log,
-    runCycle: (kind) =>
-      runCycle({ db, http, cfg, settings: settings.all(), kind: /** @type {any} */ (kind), log }),
-  });
+  let notifier;
+  const cycleAndProposals = async (kind) => {
+    const s = settings.all();
+    const cycle = await runCycle({ db, http, cfg, settings: s, kind: /** @type {any} */ (kind), log });
+    if (cycle.status !== 'complete') {
+      await notifier?.degraded(cycle).catch((e) => log.error({ err: e }, 'не отправлено предупреждение'));
+      return cycle;
+    }
+    const paused = notifier?.isPaused();
+    const p = await runProposals({
+      db,
+      cfg,
+      settings: s,
+      cycle,
+      deps: {
+        log,
+        scanPositions: (wallets, vaults) => scanPositions(chain, wallets, vaults),
+        // на паузе и без ключа Enso — только позиции и срочные предупреждения
+        quote:
+          env.ENSO_API_KEY && !paused
+            ? (q) => quoteSwitch(http, /** @type {string} */ (env.ENSO_API_KEY), q)
+            : undefined,
+        sharesToAssets: (vault, shares) => sharesToAssets(chain, vault, shares),
+        gasPriceWei: () => currentGasPrice(chain),
+        notify: (pr, ctx) => notifier.notify(pr, ctx),
+        alert: (a) => notifier.alert(a),
+      },
+    });
+    log.info(
+      { positions: p.positions.length, sent: p.sent.length, errors: p.errors.length },
+      'этап предложений',
+    );
+    return cycle;
+  };
+
+  const scheduler = createScheduler({ cfg, log, runCycle: cycleAndProposals });
 
   const server = buildServer({ runs });
   await server.listen({ port: env.PORT, host: '0.0.0.0' });
@@ -39,14 +81,30 @@ async function main() {
     token: /** @type {string} */ (env.TELEGRAM_BOT_TOKEN),
     allowedChatIds: env.TELEGRAM_ALLOWED_CHAT_IDS,
     log,
+    db,
+    settingsRepo: settings,
     getRanking: () => latestRanking(db),
     getStatus: () => ({ run: runs.last(), lastComplete: runs.last('complete') }),
     runNow: () => scheduler.trigger('manual'),
     settings: () => settings.all(),
     positionUsd: cfg.universe.position_usd,
   });
+  notifier = createNotifier({
+    api: bot.api,
+    settingsRepo: settings,
+    allowedChatIds: env.TELEGRAM_ALLOWED_CHAT_IDS,
+    log,
+    // кнопка «Выполнить» появится с US4 (страница подписи)
+    executeUrl: () => null,
+  });
   await bot.api.setMyCommands([
     { command: 'top', description: 'Лучшие стейбл-волты с учётом риска' },
+    { command: 'positions', description: 'Мои позиции' },
+    { command: 'proposals', description: 'Последние предложения' },
+    { command: 'wallet', description: 'Адреса: add | rm | list' },
+    { command: 'settings', description: 'Пороги правила' },
+    { command: 'pause', description: 'Пауза уведомлений, часы' },
+    { command: 'resume', description: 'Снять паузу' },
     { command: 'status', description: 'Состояние источников' },
     { command: 'run', description: 'Внеочередной цикл' },
   ]);

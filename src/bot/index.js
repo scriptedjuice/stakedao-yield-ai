@@ -1,8 +1,10 @@
 // @ts-check
 // Telegram-бот (grammY). Отвечает только chat id из TELEGRAM_ALLOWED_CHAT_IDS; остальным — молчание и запись в лог
-// (contracts/telegram-bot.md). Команды US1: /start, /top [n], /status, /run.
+// (contracts/telegram-bot.md). Команды: /start, /top [n], /status, /run (US1); /wallet, /positions, /proposals,
+// /settings, /set, /pause, /resume и кнопки предложений (US2).
 import { Bot } from 'grammy';
 import { formatTop, formatStatus, HELP } from './format.js';
+import { registerUs2 } from './commands.js';
 
 const RUN_COOLDOWN_SEC = 600;
 
@@ -74,6 +76,8 @@ export function createBot(deps) {
       await reply(ctx, 'Цикл завершился ошибкой, подробности в /status.');
     }
   });
+
+  if (deps.db && deps.settingsRepo) registerUs2(bot, { ...deps, now, reply });
 
   bot.catch((err) => deps.log?.error({ err: err.error }, 'ошибка бота'));
   return bot;

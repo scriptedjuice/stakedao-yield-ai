@@ -39,7 +39,7 @@ export function formatTop(view, opts = {}) {
     '',
   ];
   view.top.slice(0, n).forEach((x, i) => {
-    const runway = x.rewards_runway_weeks ? `, оплачено ${x.rewards_runway_weeks} нед.` : '';
+    const runway = x.rewards_runway_weeks ? `, инсентивы голосования ${x.rewards_runway_weeks} нед.` : '';
     lines.push(
       `${i + 1}. <a href="https://app.stakedao.org/strategies/curve/1/${x.address}">${esc(x.name)}</a> — <b>${pct(x.apy_entry)}</b>`,
       `   временная часть ${pct(x.temporary_share, 0)}${runway} · TVL пула ${usd(x.pool_tvl_usd ?? x.tvl_usd)} · Pharos ${esc(x.worst_grade)}`,
@@ -86,7 +86,122 @@ export function formatStatus(run, lastComplete, now) {
 export const HELP = [
   '<b>StakeDao Yield Advisor</b>',
   '/top [n] — лучшие стейбл-волты с учётом риска',
+  '/positions — ваши позиции и лучший кандидат',
+  '/proposals — последние предложения',
+  '/wallet add|rm|list — адреса для мониторинга (только чтение)',
+  '/settings, /set ключ значение — пороги правила',
+  '/pause часы, /resume — пауза уведомлений',
   '/status — состояние источников и возраст данных',
   '/run — внеочередной цикл (не чаще раза в 10 мин)',
   DISCLAIMER,
 ].join('\n');
+
+const short = (a) => (a ? `${a.slice(0, 6)}…${a.slice(-4)}` : '');
+const RULE_RU = { a_yield: 'доходность', b_swap_profit: 'своп с прибылью' };
+const signed = (x) => `${x >= 0 ? '+' : '−'}$${Math.abs(x).toFixed(2)}`;
+const STATUS_TEXT = {
+  draft: 'черновик',
+  blocked: 'заблокировано ресерчем',
+  sent: 'отправлено',
+  rejected: 'отклонено',
+  expired: 'истекло',
+  signing: 'подписывается',
+  stale: 'котировка устарела',
+  submitted: 'отправлено в сеть',
+  executed: 'исполнено',
+  failed: 'ошибка',
+};
+
+/**
+ * Сообщение-предложение (contracts/telegram-bot.md). Все числа — из записи Proposal и котировки; LLM — только блок ресерча.
+ * @param {any} p строка proposals @param {{ wallet:string, fromRow:any, toRow:any, position:any, quote:any, research?:any,
+ *   cycleFinishedAt:number, executeUrl?:string|null }} ctx
+ */
+export function formatProposal(p, ctx) {
+  const toProfileTemp = ctx.toRow?.yield?.temporaryShare ?? null;
+  const runwayEnd = ctx.toRow?.vault?.rewardsEnd ?? null;
+  const runwayDays = runwayEnd ? Math.max(0, Math.round((runwayEnd - ctx.cycleFinishedAt) / 86_400)) : null;
+  const gasUsd = ctx.quote?.gas_usd ?? 0;
+  const loss = Math.max(0, (ctx.quote?.value_in_usd ?? 0) - (ctx.quote?.value_out_usd ?? 0));
+  const flags = ctx.toRow?.risk?.flags ?? [];
+  const lines = [
+    `🔁 <b>Переход: ${esc(ctx.fromRow.vault.name)} → ${esc(ctx.toRow.vault.name)}</b>  [правило: ${RULE_RU[p.rule] ?? p.rule}]`,
+    `Сумма: ${usd(ctx.position.valueUsd)}   Кошелёк: <code>${short(ctx.wallet)}</code>`,
+    `APY: ${pct(p.apy_from)} → ${pct(p.apy_to)}${toProfileTemp ? ` (временная часть ${pct(toProfileTemp, 0)}${runwayDays !== null ? `, оплачена на ${runwayDays} дн.` : ', срок неизвестен'})` : ''}`,
+    `Издержки: газ $${gasUsd.toFixed(2)} + потери свопа $${loss.toFixed(2)}  | окупаемость ${p.payback_days === null ? '—' : `${p.payback_days.toFixed(1)} дн.`}`,
+    `Выгода: ${signed(p.gain_30d_usd)} за 30 дн.  | своп: ${signed(p.swap_pnl_usd)}`,
+    `Риск: Pharos ${esc(p.risk_from)} → ${esc(p.risk_to)}  Флаги: ${esc(flagsRu(flags))}`,
+    `Маршрут Enso: ${esc(ctx.quote?.route_kind ?? '—')}${ctx.quote?.price_impact !== null && ctx.quote?.price_impact !== undefined ? `, price impact ${pct(ctx.quote.price_impact)}` : ''}`,
+  ];
+  if (ctx.research && ctx.research.verdict !== 'unavailable') {
+    lines.push('', `<b>Ресерч (${esc(ctx.research.verdict)}):</b> ${esc(ctx.research.summary)}`);
+    for (const it of (ctx.research.items ?? []).slice(0, 5))
+      lines.push(`• <a href="${esc(it.url)}">${esc(it.title)}</a> (${esc(it.date)})`);
+  } else lines.push('', '⚠️ Ресерч не выполнен — предложение не проверено по новостям.');
+  lines.push('', `Данные: ${isoUtc(ctx.cycleFinishedAt)}. ${DISCLAIMER}`);
+
+  const row = [];
+  if (ctx.executeUrl) row.push({ text: '✅ Выполнить', web_app: { url: ctx.executeUrl } });
+  row.push(
+    { text: '✖ Отклонить', callback_data: `reject:${p.id}` },
+    { text: 'ℹ️ Детали', callback_data: `details:${p.id}` },
+  );
+  return { text: lines.join('\n'), keyboard: { inline_keyboard: [row] } };
+}
+
+/** Детали предложения по кнопке. */
+export function formatProposalDetails(p, quote) {
+  return [
+    `<b>Предложение #${p.id}</b> — ${STATUS_TEXT[p.status] ?? p.status}`,
+    `Из: <code>${esc(p.from_vault)}</code>`,
+    `В: <code>${esc(p.to_vault)}</code>`,
+    quote
+      ? `Котировка Enso (${esc(quote.route_kind)}): получить ${esc(quote.amount_out ?? '—')} долей, минимум ${esc(quote.min_amount_out ?? '—')}; стоимость ${usd(quote.value_in_usd)} → ${usd(quote.value_out_usd)}`
+      : 'Котировка: —',
+    `Перед подписью котировка запрашивается заново.`,
+  ].join('\n');
+}
+
+/** @param {any[]} list строки proposalsRepo.recent */
+export function formatProposals(list) {
+  if (!list.length) return 'Предложений пока нет.';
+  return [
+    '<b>Последние предложения</b>',
+    ...list.map(
+      (p) =>
+        `#${p.id} ${esc(p.from_name)} → ${esc(p.to_name)}: ${pct(p.apy_from)} → ${pct(p.apy_to)}, ${signed(p.gain_30d_usd)}/30 дн. — ${STATUS_TEXT[p.status] ?? p.status}`,
+    ),
+  ].join('\n');
+}
+
+/** @param {any[]} positions строки positionsRepo.latestFor */
+export function formatPositions(positions, bestByPosition = new Map()) {
+  if (!positions.length)
+    return 'Позиций в стейбл-волтах StakeDao не найдено. Добавьте адрес: /wallet add 0x…';
+  return [
+    '<b>Позиции</b>',
+    ...positions.map((p) => {
+      const best = bestByPosition.get(p.id);
+      return `• ${esc(p.vault_name)} (${p.kind === 'vault' ? 'волт' : p.kind === 'lp_unstaked' ? 'LP без стейкинга' : 'гейдж Curve'}) — ${usd(p.value_usd)}, APY ${pct(p.apy_current)} · <code>${short(p.wallet)}</code>${best ? `\n   лучший кандидат: ${esc(best)}` : ''}`;
+    }),
+  ].join('\n');
+}
+
+/** @param {Record<string, any>} s */
+export function formatSettings(s) {
+  const keys = [
+    'max_payback_days',
+    'apy_tolerance',
+    'min_swap_profit_usd',
+    'min_pharos_grade',
+    'max_price_impact',
+    'slippage_bps',
+    'top_n_candidates',
+    'allow_worse_risk',
+    'dedupe_hours',
+    'notifications_paused_until',
+  ];
+  return ['<b>Настройки</b> (/set ключ значение)', ...keys.map((k) => `${k}: ${esc(String(s[k]))}`)].join(
+    '\n',
+  );
+}

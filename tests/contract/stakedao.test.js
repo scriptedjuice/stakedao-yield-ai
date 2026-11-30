@@ -25,6 +25,8 @@ test('parses Curve strategies into vaults with lowercase addresses and APY parts
   assert.equal(v.apr.extrasDetail[0].label, 'ybwcrvUSD APR - Merkl');
   assert.ok(Math.abs(v.apr.fees + v.apr.crv + v.apr.extras - v.apr.total) < 1e-9);
   assert.ok(v.boost > 1);
+  // ybwcrvUSD (Merkl) оплачен до 1816459079 — ближайший конец активной временной награды
+  assert.equal(v.rewardsEnd, 1816459079);
   assert.ok(v.tokensFilter.includes('usd'));
 });
 

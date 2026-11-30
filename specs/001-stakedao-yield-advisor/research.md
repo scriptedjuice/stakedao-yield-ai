@@ -57,6 +57,10 @@
   План: первая задача реализации — контрактный тест на живом запросе с ключом.
   Fallback: `POST /api/v1/shortcuts/bundle` — `redeem` (ERC4626 волт A → LP A) → `route` (LP A → LP B) →
   `deposit` (LP B → волт B). Если и это не строится — предложение с пометкой «выполнить вручную».
+- **Статус 2026-11-30**: клиент реализован по OpenAPI (https://api.enso.build/api-json): priceImpact — bps (nullable),
+  slippage — строка bps, массивы — повторяющимися параметрами (по умолчанию OpenAPI, не задокументировано явно),
+  bundle — голый массив действий, ссылки {useOutputOfCallAt}. Фикстура tests/fixtures/enso-route.json синтетическая;
+  после T048 заменить живым ответом. Ответ «нет маршрута» не задокументирован — 4xx (кроме 401/403/429) считается им.
 - **Rate limit**: 10 rps, кредиты в заголовках `x-enso-credits-*`; котировки только для топ-N кандидатов.
 
 ## R6. Позиции пользователя
@@ -67,6 +71,11 @@
 - **Alternatives**: Enso `/wallet/balances` — тратит кредиты и не гарантирует распознавание волтов.
 
 ## R7. Экономика перехода (детерминированно)
+
+Срок временных наград (FR-012) — по StakeDao  (ближайший конец награды с apr > 0); incentive_runway
+llama.box описывает инсентивы голосования (Votemarket/Votium) для гейджа, а не награды LP, поэтому в правило не идёт.
+Срок неизвестен → одна эпоха (7 дней). Горизонт выгоды — 30 дней.
+
 ```
 valueIn   = convertToAssets_A(shares) × lpPrice_A
 valueOut  = convertToAssets_B(amountOut) × lpPrice_B          # из котировки Enso

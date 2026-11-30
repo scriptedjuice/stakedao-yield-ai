@@ -119,25 +119,25 @@ app.stakedao.org/yield и llama.box (APY ±0,5 п.п., TVL ±2 %) — quickstart
 
 ### Tests for User Story 2 ⚠️
 
-- [ ] T048 [US2] **Spike**: живой тест Enso route волт StakeDao → волт StakeDao (и bundle redeem → route → deposit) с `ENSO_API_KEY`; результат зафиксировать в research.md R5 — `tests/live/enso-route.live.test.js`
-- [ ] T049 [P] [US2] Контрактный тест Enso route/bundle/approve на фикстурах в `tests/contract/enso.test.js`
-- [ ] T050 [P] [US2] Юнит-тесты правила: (а) окупаемость ≤ 2 дн, APY выше, риск не хуже; (б) APY в допуске ±0,5 п.п. и swapPnl ≥ min; отказ при price impact > 0,3 %; временная часть только на runway; `allow_worse_risk` — в `tests/unit/switch-rule.test.js`
-- [ ] T051 [P] [US2] Юнит-тесты дедупликации (активное sent/signing, изменение выгоды < 20 % за 24 ч, истечение старого предложения) в `tests/unit/dedupe.test.js`
-- [ ] T052 [P] [US2] Юнит-тест позиций: multicall balanceOf/convertToAssets, стоимость USD, LP без стейкинга и гейдж Curve — `tests/unit/positions.test.js` (мок viem-транспорта)
-- [ ] T053 [P] [US2] Интеграционный тест: позиция → котировки → предложение → сообщение в фейковый Telegram API; дубль не отправляется — `tests/integration/proposal-flow.test.js`
+- [ ] T048 [US2] **Spike** (тест написан, ждёт ENSO_API_KEY; до него котировки по синтетической фикстуре OpenAPI): живой тест Enso route волт StakeDao → волт StakeDao (и bundle redeem → route → deposit) с `ENSO_API_KEY`; результат зафиксировать в research.md R5 — `tests/live/enso-route.live.test.js`
+- [X] T049 [P] [US2] Контрактный тест Enso route/bundle/approve на фикстурах в `tests/contract/enso.test.js`
+- [X] T050 [P] [US2] Юнит-тесты правила: (а) окупаемость ≤ 2 дн, APY выше, риск не хуже; (б) APY в допуске ±0,5 п.п. и swapPnl ≥ min; отказ при price impact > 0,3 %; временная часть только на runway; `allow_worse_risk` — в `tests/unit/switch-rule.test.js`
+- [X] T051 [P] [US2] Юнит-тесты дедупликации (активное sent/signing, изменение выгоды < 20 % за 24 ч, истечение старого предложения) в `tests/unit/dedupe.test.js`
+- [X] T052 [P] [US2] Юнит-тест позиций: multicall balanceOf/convertToAssets, стоимость USD, LP без стейкинга и гейдж Curve — `tests/unit/positions.test.js` (мок viem-транспорта)
+- [X] T053 [P] [US2] Интеграционный тест: позиция → котировки → предложение → сообщение в фейковый Telegram API; дубль не отправляется — `tests/integration/proposal-flow.test.js`
 
 ### Implementation for User Story 2
 
-- [ ] T054 [P] [US2] Реализовать репозиторий Wallet и команды `/wallet add|rm|list` (checksum-валидация) в `src/db/wallets.js`, `src/bot/commands/wallet.js` (data-model.md Wallet.address, Wallet.chat_id)
-- [ ] T055 [US2] Реализовать сканер позиций (vault / lp_unstaked / curve_gauge) в `src/chain/positions.js` и репозиторий `src/db/positions.js` (data-model.md Position.kind, Position.shares, Position.value_usd, Position.apy_current)
-- [ ] T056 [US2] Реализовать клиент Enso (route; fallback bundle; approve на точную сумму; учёт `x-enso-credits-*`, ≤ 10 rps) в `src/sources/enso.js`
-- [ ] T057 [US2] Реализовать репозиторий котировок в `src/db/quotes.js` (data-model.md SwapQuote.route_kind, SwapQuote.price_impact, SwapQuote.tx, SwapQuote.expires_at)
-- [ ] T058 [US2] Реализовать экономику и правило (а)/(б) по research.md R7 в `src/domain/switch-rule.js` (data-model.md Proposal.rule, Proposal.payback_days, Proposal.swap_pnl_usd, Proposal.gain_30d_usd)
-- [ ] T059 [US2] Реализовать дедупликацию в `src/domain/dedupe.js` (Settings.dedupe_hours)
-- [ ] T060 [US2] Реализовать репозиторий Proposal с переходами статусов из data-model.md (Proposal.status, Proposal.token_hash, Proposal.expires_at) в `src/db/proposals.js`
-- [ ] T061 [US2] Подключить этап позиций → котировки топ-N → правило → дедупликация → сохранение в `src/pipeline/proposals.js` и в `src/pipeline/run.js`
-- [ ] T062 [US2] Реализовать сообщение-предложение и кнопки «Отклонить»/«Детали» (кнопка «Выполнить» — заглушка-ссылка до US4), `/positions`, `/proposals`, `/settings`, `/set`, `/pause`, `/resume`, `/run` по contracts/telegram-bot.md в `src/bot/notify.js`, `src/bot/commands/*.js`
-- [ ] T063 [US2] Срочные уведомления о позиции в волте с killed_gauge/depeg/paused и о деградации источников (не чаще 6 ч) в `src/bot/alerts.js`
+- [X] T054 [P] [US2] Реализовать репозиторий Wallet и команды `/wallet add|rm|list` (checksum-валидация) в `src/db/wallets.js`, `src/bot/commands/wallet.js` (data-model.md Wallet.address, Wallet.chat_id)
+- [X] T055 [US2] Реализовать сканер позиций (vault / lp_unstaked / curve_gauge) в `src/chain/positions.js` и репозиторий `src/db/positions.js` (data-model.md Position.kind, Position.shares, Position.value_usd, Position.apy_current)
+- [X] T056 [US2] Реализовать клиент Enso (route; fallback bundle; approve на точную сумму; учёт `x-enso-credits-*`, ≤ 10 rps) в `src/sources/enso.js`
+- [X] T057 [US2] Реализовать репозиторий котировок в `src/db/quotes.js` (data-model.md SwapQuote.route_kind, SwapQuote.price_impact, SwapQuote.tx, SwapQuote.expires_at)
+- [X] T058 [US2] Реализовать экономику и правило (а)/(б) по research.md R7 в `src/domain/switch-rule.js` (data-model.md Proposal.rule, Proposal.payback_days, Proposal.swap_pnl_usd, Proposal.gain_30d_usd)
+- [X] T059 [US2] Реализовать дедупликацию в `src/domain/dedupe.js` (Settings.dedupe_hours)
+- [X] T060 [US2] Реализовать репозиторий Proposal с переходами статусов из data-model.md (Proposal.status, Proposal.token_hash, Proposal.expires_at) в `src/db/proposals.js`
+- [X] T061 [US2] Подключить этап позиций → котировки топ-N → правило → дедупликация → сохранение в `src/pipeline/proposals.js` и в `src/pipeline/run.js`
+- [X] T062 [US2] Реализовать сообщение-предложение и кнопки «Отклонить»/«Детали» (кнопка «Выполнить» — заглушка-ссылка до US4), `/positions`, `/proposals`, `/settings`, `/set`, `/pause`, `/resume`, `/run` по contracts/telegram-bot.md в `src/bot/notify.js`, `src/bot/commands/*.js`
+- [X] T063 [US2] Срочные уведомления о позиции в волте с killed_gauge/depeg/paused и о деградации источников (не чаще 6 ч) в `src/bot/alerts.js`
 
 **Checkpoint**: US1 + US2 — полноценные рекомендации без исполнения
 

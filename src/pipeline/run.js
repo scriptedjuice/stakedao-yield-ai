@@ -94,7 +94,7 @@ export async function runCycle({ db, http, cfg, settings = {}, kind = 'hourly', 
     persist(db, runId, rows, nextRows, now());
     const ranking = rank(rows);
     runs.finish(runId, 'complete', sources, now());
-    return { runId, status: 'complete', sources, ranking, rows, missingRequired: [] };
+    return { runId, status: 'complete', sources, ranking, rows, prices: data.prices, missingRequired: [] };
   } catch (e) {
     try {
       runs.finish(runId, 'failed', { error: { status: 'down', error: scrub(e?.message ?? e) } }, now());

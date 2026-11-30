@@ -75,10 +75,20 @@ export function parseStrategies(raw) {
       isLending: !!s.isLending,
       tokensFilter: s.tokensFilter ?? [],
       boost: s.apr.boost ?? 1,
+      // ближайший конец активной временной награды (unix) — срок, на который учитывается временная часть APY (FR-012)
+      rewardsEnd: rewardsEnd(s.rewards),
       // Lending — органическая доходность займов: учитывается вместе с комиссиями
       apr: { fees: fees + lending, lending, crv, extras, extrasDetail, total: s.apr.current.total / 100 },
     };
   });
+}
+
+/** Минимальный end среди наград с apr > 0 и end > 0 (CRV с end = 0 — постоянная эмиссия). */
+function rewardsEnd(rewards) {
+  const ends = (Array.isArray(rewards) ? rewards : [])
+    .filter((r) => Number(r?.apr) > 0 && Number(r?.end) > 0)
+    .map((r) => Number(r.end));
+  return ends.length ? Math.min(...ends) : null;
 }
 
 /** @param {import('../lib/http.js').Http} http */
