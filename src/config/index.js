@@ -35,6 +35,21 @@ export function requireEnv(env, names) {
   if (missing.length) throw new ConfigError(`не заданы переменные окружения: ${missing.join(', ')}`);
 }
 
+/**
+ * Модели ресерча OpenRouter в порядке приоритета: OPENROUTER_MODEL (список через запятую) важнее config.yaml
+ * (research.model + research.fallback_models). Первая недоступна → пробуется следующая.
+ * @param {{ OPENROUTER_MODEL?: string }} env @param {{ model: string, fallback_models?: string[] }} research
+ * @returns {string[]}
+ */
+export function researchModels(env, research) {
+  const fromEnv = String(env.OPENROUTER_MODEL ?? '')
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
+  const list = fromEnv.length ? fromEnv : [research.model, ...(research.fallback_models ?? [])];
+  return [...new Set(list.filter(Boolean))];
+}
+
 /** Подгружает .env в process.env, если файл есть (без перезаписи уже заданных переменных). */
 export function loadDotEnv(path = '.env') {
   if (existsSync(path)) process.loadEnvFile(path);

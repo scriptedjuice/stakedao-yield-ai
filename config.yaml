@@ -30,8 +30,9 @@ research:
   lookback_days: 14
   cache_hours: 12
   # бесплатный ключ OpenRouter (2026-12-01): $0 бюджета, 50 запросов/сутки к :free, веб-плагин недоступен (403)
-  model: "nvidia/nemotron-3.5-super-vl:free"
-  fallback_models: ["baidu/ernie-5.5-flash-preview:free", "nvidia/nemotron-3-ultra-550b-a55b:free"]
+  # выбор пользователя 2026-12-01; OPENROUTER_MODEL в .env (список через запятую) важнее
+  model: "nvidia/nemotron-3-ultra-550b-a55b:free"
+  fallback_models: ["nvidia/nemotron-3.5-super-vl:free"]
   max_requests_per_day: 40       # запас от лимита 50
 sources:
   required: [stakedao, pharos, curve_gauges, llamabox_or_curve_pools, ratings_map, prices]

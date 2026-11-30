@@ -7,7 +7,7 @@
 | `TELEGRAM_ALLOWED_CHAT_IDS` | нет | заранее разрешённые chat id через запятую; без них бот привязывается одноразовой ссылкой из консоли |
 | `ENSO_API_KEY` | да | developers.enso.build |
 | `OPENROUTER_API_KEY` | да | ресерч новостей |
-| `OPENROUTER_MODEL` | нет | модель с веб-поиском, по умолчанию задаётся в config.yaml |
+| `OPENROUTER_MODEL` | нет | модели ресерча через запятую в порядке приоритета (первая недоступна → следующая); пусто — research.model и research.fallback_models из config.yaml |
 | `ETH_RPC_URL` | да | Alchemy/Infura; `ETH_RPC_FALLBACK_URL` — запасной |
 | `WALLETCONNECT_PROJECT_ID` | да | Reown (WalletConnect) для Mini App |
 | `PUBLIC_BASE_URL` | да | HTTPS-адрес туннеля |

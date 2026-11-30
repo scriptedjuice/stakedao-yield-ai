@@ -49,7 +49,8 @@
   собирает само (DefiLlama hacks, депеги llama.box, оценки Pharos, RSS/открытые ленты) и передаёт модели как недоверенный
   текст; модель только классифицирует и пишет саммари. Тест JSON-схемы ресерча: nemotron-3.5-super-vl:free ✅ 21 с,
   ernie-5.5-flash-preview:free ✅ 4 с, nemotron-3-ultra-550b:free ✅ 40 с, gemma-4-31b-it:free — 429 у провайдера.
-  Решение: основная nemotron-3.5-super-vl:free, запасные ernie и nemotron-ultra (параметр models OpenRouter),
+  Решение пользователя: основная nemotron-3-ultra-550b-a55b:free, запасная nemotron-3.5-super-vl:free
+  (OPENROUTER_MODEL — список через запятую),
   не больше 40 запросов/сутки, кэш ресерча 12 ч, ресерч только для прошедших правило кандидатов.
 - **Alternatives**: CryptoPanic API (ключ, платные лимиты) — как опциональный источник позже.
 

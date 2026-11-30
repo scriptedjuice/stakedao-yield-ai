@@ -42,3 +42,17 @@ test('requireEnv names missing variables and never prints values', () => {
   );
   assert.doesNotThrow(() => requireEnv(env, ['ENSO_API_KEY']));
 });
+
+test('research models: OPENROUTER_MODEL comma list (priority order) overrides config.yaml', async () => {
+  const { researchModels } = await import('../../src/config/index.js');
+  const research = { model: 'a:free', fallback_models: ['b:free'] };
+  assert.deepEqual(researchModels({ OPENROUTER_MODEL: undefined }, research), ['a:free', 'b:free']);
+  assert.deepEqual(
+    researchModels(
+      { OPENROUTER_MODEL: 'nvidia/nemotron-3-ultra-550b-a55b:free, nvidia/nemotron-3.5-super-vl:free' },
+      research,
+    ),
+    ['nvidia/nemotron-3-ultra-550b-a55b:free', 'nvidia/nemotron-3.5-super-vl:free'],
+  );
+  assert.deepEqual(researchModels({ OPENROUTER_MODEL: 'x:free,,x:free' }, research), ['x:free'], 'dedupe, no empties');
+});
