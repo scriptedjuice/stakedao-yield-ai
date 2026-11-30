@@ -276,3 +276,30 @@ test('/positions says when the data was collected and how to refresh', async () 
   assert.match(empty, /не найдено/);
   assert.doesNotMatch(empty, /Добавьте адрес/);
 });
+
+test('proposal message has a "why this one" block with alternatives', async () => {
+  const db = openDb(':memory:');
+  const n = await withProposal(db);
+  const { text } = formatProposal(n.p, {
+    ...n.ctx,
+    rationale: {
+      source: 'llm',
+      model: 'nvidia/nemotron-3-ultra-550b-a55b:free',
+      text: 'Выбран PYUSD/crvUSD: доходность выше при приемлемом риске.',
+      alternatives: [
+        { name: 'PYUSD/crvUSD', apy: 0.2889, grade: 'C+', status: 'chosen', reason: 'выбран' },
+        {
+          name: 'USDC/USG',
+          apy: 0.1316,
+          grade: 'B-',
+          status: 'rejected',
+          reason: 'по оценке окупается за 2.7 дн.',
+        },
+      ],
+    },
+  });
+  assert.match(text, /Почему этот вариант/);
+  assert.match(text, /Выбран PYUSD\/crvUSD/);
+  assert.match(text, /USDC\/USG — 13\.16%, Pharos B-: по оценке окупается за 2\.7 дн\./);
+  db.close();
+});

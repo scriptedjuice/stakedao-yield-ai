@@ -10,6 +10,7 @@ import { loadConfig } from '../../src/config/index.js';
 import { defaultSettings } from '../../src/db/settings.js';
 import { createResearcher } from '../../src/research/researcher.js';
 import { LlmUnavailableError } from '../../src/research/openrouter.js';
+import { createExplainer } from '../../src/research/explain.js';
 import { fixtureHttp, ALL_ROUTES } from '../helpers.js';
 
 const { cfg } = loadConfig({ env: {} });
@@ -163,4 +164,42 @@ test('research for the same tokens is cached for 12 h', async () => {
   await r.research({ toRow });
   assert.equal(http.calls.text, textCalls, 'news not refetched while cached');
   db.close();
+});
+
+test('proposal explains the choice: alternatives with reasons + neural-network summary (or template fallback)', async () => {
+  const llm = {
+    calls: [],
+    async chatJson({ user, name }) {
+      this.calls.push(name);
+      if (name === 'research')
+        return { model: 'm:free', content: JSON.stringify({ verdict: 'neutral', summary: 'ok', items: [] }) };
+      // объяснение: модель пересказывает только наши числа
+      const nums = user.match(/\d+\.\d+%/g) ?? [];
+      return {
+        model: 'm:free',
+        content: JSON.stringify({
+          summary: `Выбран лучший по выгоде вариант: ${nums[0] ?? ''} эфф. доходности.`,
+        }),
+      };
+    },
+  };
+  const s = await setup((db) => createResearcher({ db, http: newsHttp(), llm, cfg, now: () => NOW }));
+  s.deps.explain = (input) => createExplainer({ llm }).explain(input);
+  await runProposals({ db: s.db, cfg, settings, cycle: s.cycle, deps: s.deps });
+  const { ctx } = s.notified[0];
+  assert.ok(ctx.rationale, 'rationale in message context');
+  assert.ok(ctx.rationale.alternatives.length >= 1);
+  assert.equal(ctx.rationale.alternatives[0].status, 'chosen');
+  assert.match(ctx.rationale.text, /Выбран/);
+  assert.equal(ctx.rationale.source, 'llm');
+  assert.ok(llm.calls.includes('rationale'));
+
+  // нейросеть недоступна → шаблон
+  const s2 = await setup((db) => createResearcher({ db, http: newsHttp(), llm: null, cfg, now: () => NOW }));
+  s2.deps.explain = (input) =>
+    createExplainer({ llm: { chatJson: async () => Promise.reject(new Error('down')) } }).explain(input);
+  await runProposals({ db: s2.db, cfg, settings, cycle: s2.cycle, deps: s2.deps });
+  assert.equal(s2.notified[0].ctx.rationale.source, 'template');
+  s.db.close();
+  s2.db.close();
 });

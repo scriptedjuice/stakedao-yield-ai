@@ -25,6 +25,7 @@ import { quoteSwitch } from './sources/enso.js';
 import { createEnsoBudget } from './sources/enso-budget.js';
 import { createOpenRouter } from './research/openrouter.js';
 import { createResearcher } from './research/researcher.js';
+import { createExplainer } from './research/explain.js';
 
 async function main() {
   loadDotEnv();
@@ -59,6 +60,7 @@ async function main() {
   if (!llm) log.warn('OPENROUTER_API_KEY не задан: предложения будут без ресерча новостей');
   else log.info({ models }, 'модели ресерча');
   const researcher = createResearcher({ db, http, llm, cfg, log });
+  const explainer = createExplainer({ llm, log });
   let lastCycle = null; // последний полный цикл в памяти — для пересчёта предложений по кнопке
   const chainDeps = () => ({
     log,
@@ -96,6 +98,7 @@ async function main() {
         quote: paused || !budget.allowAuto() ? undefined : chainDeps().quote,
         notify: (pr, ctx) => notifier.notify(pr, ctx),
         research: (args) => researcher.research(args),
+        explain: (c) => explainer.explain(c),
         alert: (a) => notifier.alert(a),
       },
     });

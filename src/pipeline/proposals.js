@@ -10,6 +10,7 @@ import { entryApy } from '../domain/yield.js';
 import { evaluateSwitch, effectiveApy, riskPremiumRequired } from '../domain/switch-rule.js';
 import { dedupeDecision } from '../domain/dedupe.js';
 import { flagsRu } from '../bot/format.js';
+import { explainAlternatives } from '../research/explain.js';
 
 const QUOTE_TTL_SEC = 15 * 60; // котировка в БД; на странице подписи — свежая (TTL 2 мин)
 const PROPOSAL_TTL_SEC = 24 * 3600;
@@ -211,12 +212,13 @@ export async function runProposals({ db, cfg, settings, cycle, deps }) {
     // Кандидаты сравниваются по эффективному APY на 30 дней (временные награды — только на оплаченный срок, FR-012:
     // BOLD/USDC 01.12.2026 — 21 % ном., 3,8 % эфф.), с премией за риск и оценкой издержек до котировки
     // (selectCandidates). Котируем не больше MAX_QUOTES_PER_POSITION пар, пропуская недавно котированные.
+    const pool = cycle.ranking.top
+      .filter((r) => r.vault.address !== pos.vault)
+      .map((r) => ({ row: r, profile: yieldProfile(r, pos.valueUsd, now()) }))
+      .sort((a, b) => effectiveApy(b.profile) - effectiveApy(a.profile))
+      .slice(0, settings.top_n_candidates);
     const ranked = selectCandidates({
-      candidates: cycle.ranking.top
-        .filter((r) => r.vault.address !== pos.vault)
-        .map((r) => ({ row: r, profile: yieldProfile(r, pos.valueUsd, now()) }))
-        .sort((a, b) => effectiveApy(b.profile) - effectiveApy(a.profile))
-        .slice(0, settings.top_n_candidates),
+      candidates: pool,
       fromProfile,
       valueUsd: pos.valueUsd,
       gasPriceWei: gasPrice,
@@ -239,6 +241,7 @@ export async function runProposals({ db, cfg, settings, cycle, deps }) {
     }
 
     let best = null;
+    const quoted = new Map(); // имя волта → итог правила по котировке (для «почему этот вариант»)
     for (const c of toQuote) {
       let r;
       try {
@@ -262,6 +265,10 @@ export async function runProposals({ db, cfg, settings, cycle, deps }) {
         deps.log?.warn({ err: e }, 'котировка Enso не получена');
         continue;
       }
+      quoted.set(c.row.vault.name, {
+        pass: !!r.ev?.pass,
+        reasons: r.ev ? r.ev.reasons : ['Enso не построил маршрут'],
+      });
       if (r.ev?.pass && (!best || r.ev.gain30dUsd > best.ev.gain30dUsd))
         best = { c, ev: r.ev, quoteId: r.quoteId };
     }
@@ -326,6 +333,37 @@ export async function runProposals({ db, cfg, settings, cycle, deps }) {
       const o = prRepo.get(oldId);
       if (o && ['sent', 'signing', 'stale'].includes(o.status)) prRepo.transition(oldId, 'expired', now());
     }
+    // «Почему этот вариант»: альтернативы и причины — код; короткий текст — нейросеть (или шаблон)
+    let rationale = null;
+    if (deps.explain) {
+      const alternatives = explainAlternatives({
+        candidates: pool,
+        from: { name: fromRow.vault.name, profile: fromProfile },
+        chosen: c.row.vault.name,
+        valueUsd: pos.valueUsd,
+        gasPriceWei: gasPrice,
+        ethUsd,
+        settings,
+        quoted,
+      });
+      const rc = {
+        from: { name: fromRow.vault.name, apy: ev.apyFrom, grade: fromProfile.grade },
+        to: {
+          name: c.row.vault.name,
+          apy: ev.apyTo,
+          grade: c.row.risk.worstGrade,
+          paybackDays: ev.paybackDays,
+          gain30dUsd: ev.gain30dUsd,
+          temporaryShare: c.row.yield?.temporaryShare ?? 0,
+        },
+        alternatives,
+      };
+      try {
+        rationale = { alternatives, ...(await deps.explain(rc)) };
+      } catch (e) {
+        deps.log?.warn({ err: String(e?.message ?? e) }, 'объяснение не построено');
+      }
+    }
     const sent = prRepo.transition(id, 'sent', now());
     await deps.notify(sent, {
       chatId: chatOf.get(pos.wallet),
@@ -337,6 +375,7 @@ export async function runProposals({ db, cfg, settings, cycle, deps }) {
       quote: qRepo.get(quoteId),
       cycleFinishedAt: now(),
       research,
+      rationale,
     });
     result.sent.push(sent);
   }

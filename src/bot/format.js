@@ -133,6 +133,17 @@ export function formatProposal(p, ctx) {
     `Риск: Pharos ${esc(p.risk_from)} → ${esc(p.risk_to)}${ctx.evaluation?.riskStepsDown ? ` (на ${ctx.evaluation.riskStepsDown} ступ. хуже; премия ${pct(p.apy_to - p.apy_from)} ≥ нужных ${pct(ctx.evaluation.riskPremiumRequired)})` : ''}  Флаги: ${esc(flagsRu(flags))}`,
     `Маршрут Enso: ${esc(ctx.quote?.route_kind ?? '—')}${ctx.quote?.price_impact !== null && ctx.quote?.price_impact !== undefined ? `, price impact ${pct(ctx.quote.price_impact)}` : ''}`,
   ];
+  if (ctx.rationale) {
+    lines.push('', '<b>🤖 Почему этот вариант</b>', esc(ctx.rationale.text));
+    const alts = (ctx.rationale.alternatives ?? []).filter((a) => a.status !== 'chosen');
+    if (alts.length) {
+      lines.push('<i>Рассмотрены:</i>');
+      for (const a of alts)
+        lines.push(`• ${esc(a.name)} — ${pct(a.apy)}, Pharos ${esc(a.grade)}: ${esc(a.reason)}`);
+    }
+    if (ctx.rationale.source === 'llm' && ctx.rationale.model)
+      lines.push(`<i>текст: ${esc(ctx.rationale.model)}, числа и отбор — расчёт бота</i>`);
+  }
   const RESEARCH_RU = {
     neutral: '✅ Ресерч: значимых рисков не найдено',
     downgrade: '⚠️ Ресерч: есть риски, оцените сами',
