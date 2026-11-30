@@ -225,6 +225,13 @@ export function formatProposal(p, ctx) {
 
   const row = [];
   if (ctx.executeUrl) row.push({ text: '✅ Выполнить', web_app: { url: ctx.executeUrl } });
+  // пока нет своей страницы подписи (US4) — страница целевого волта: StakeDao строит маршрут через Enso, кошелёк
+  // (Rabby/MetaMask) показывает симуляцию; переход бот обнаружит сам (src/pipeline/reconcile.js)
+  else
+    row.push({
+      text: '↗ Перейти в StakeDao',
+      url: `https://app.stakedao.org/strategies/curve/1/${p.to_vault}`,
+    });
   row.push(
     { text: '✖ Отклонить', callback_data: `reject:${p.id}` },
     { text: 'ℹ️ Детали', callback_data: `details:${p.id}` },

@@ -303,3 +303,14 @@ test('proposal message has a "why this one" block with alternatives', async () =
   assert.match(text, /USDC\/USG — 13\.16%, Pharos B-: по оценке окупается за 2\.7 дн\./);
   db.close();
 });
+
+test('until the signing page exists the proposal links to the target vault on app.stakedao.org', async () => {
+  const db = openDb(':memory:');
+  const n = await withProposal(db);
+  const { keyboard } = formatProposal(n.p, n.ctx);
+  const link = keyboard.inline_keyboard.flat().find((b) => b.url);
+  assert.ok(link, 'url button');
+  assert.equal(link.url, `https://app.stakedao.org/strategies/curve/1/${n.p.to_vault}`);
+  assert.match(link.text, /StakeDao/);
+  db.close();
+});
