@@ -43,6 +43,16 @@ export function createScheduler({ cfg, runCycle, log }) {
       // epoch_forecast / epoch_actual — US5 (T086)
       return this;
     },
+    /** Ежедневная служебная задача (резервная копия и т.п.). */
+    daily(cron, fn) {
+      jobs.push(
+        new Cron(
+          cron,
+          { timezone: 'UTC', protect: true, catch: (e) => log?.error({ err: e }, 'ошибка задачи') },
+          fn,
+        ),
+      );
+    },
     stop() {
       jobs.forEach((j) => j.stop());
       jobs.length = 0;

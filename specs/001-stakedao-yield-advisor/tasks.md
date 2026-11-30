@@ -222,7 +222,7 @@ APY ниже текущего (quickstart сценарий 7).
 
 ## Phase 8: Polish & Cross-Cutting Concerns
 
-- [ ] T088 [P] systemd unit и инструкции туннеля (Cloudflare Tunnel и Tailscale Funnel) в `deploy/stakedao-yield.service`, `deploy/cloudflared.example.yml`, `deploy/README.md`
+- [X] T088 [P] systemd unit и инструкции туннеля (Cloudflare Tunnel и Tailscale Funnel) в `deploy/stakedao-yield.service`, `deploy/cloudflared.example.yml`, `deploy/README.md`
 - [ ] T089 [P] README проекта (установка, ключи, команды бота, ограничения: аналитика, не инвестсовет) в `README.md`
 - [ ] T090 [P] Ротация `data/raw/` (14 дней) и очистка старых котировок `tx` в `src/scheduler/cleanup.js`
 - [ ] T091 Проверка памяти и длительности цикла (RSS ≤ 300 МБ, цикл ≤ 5 мин) — `tests/live/perf.live.test.js`

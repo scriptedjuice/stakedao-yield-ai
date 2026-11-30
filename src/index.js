@@ -2,9 +2,10 @@
 // Точка входа: конфиг → БД → HTTP (/healthz) → Telegram-бот → планировщик.
 // Часовой цикл: рейтинг (US1) → при полном цикле — позиции, котировки Enso и предложения (US2);
 // при неполном — предупреждение о деградации (не чаще раза в 6 ч).
-import { join } from 'node:path';
+import { join, basename } from 'node:path';
 import { loadConfig, loadDotEnv, requireEnv, researchModels } from './config/index.js';
-import { openDb } from './db/index.js';
+import { openDbSafe, backupDb } from './db/backup.js';
+import { clockIsSane, nowSec } from './lib/time.js';
 import { runsRepo } from './db/runs.js';
 import { settingsRepo, defaultSettings } from './db/settings.js';
 import { latestRanking } from './db/ranking-view.js';
@@ -32,9 +33,20 @@ async function main() {
   const { cfg, env } = loadConfig();
   requireEnv(env, ['TELEGRAM_BOT_TOKEN']);
   const log = createLogger();
-  const db = openDb(join(env.DATA_DIR, 'app.db'));
+  // отключение света: проверка целостности базы и восстановление из копии (src/db/backup.js)
+  const backupsDir = join(env.DATA_DIR, 'backups');
+  const opened = openDbSafe(join(env.DATA_DIR, 'app.db'), backupsDir, log);
+  const db = opened.db;
   const runs = runsRepo(db);
   runs.failStale();
+  // у Raspberry Pi нет часов на батарейке: ждём синхронизации времени (до 10 мин), иначе расписание и возраст данных врут
+  for (let i = 0; i < 60 && !clockIsSane(nowSec(), runs.last()?.started_at ?? null); i++) {
+    if (i === 0) log.warn('системное время неверное (нет NTP после загрузки?) — жду синхронизации');
+    await new Promise((r) => setTimeout(r, 10_000));
+  }
+  await backupDb(db, backupsDir).catch((e) =>
+    log.error({ err: String(e?.message ?? e) }, 'резервная копия не сделана'),
+  );
   const settings = settingsRepo(db, defaultSettings(cfg));
   const owners = createOwners({ settingsRepo: settings, envIds: env.TELEGRAM_ALLOWED_CHAT_IDS });
   const http = createHttp();
@@ -179,6 +191,18 @@ async function main() {
   });
 
   scheduler.start();
+  scheduler.daily('0 3 * * *', () =>
+    backupDb(db, backupsDir).then((p) => log.info({ p }, 'резервная копия')),
+  );
+  if (opened.restoredFrom || opened.reset)
+    notifier
+      .alert({
+        kind: 'db',
+        text: opened.restoredFrom
+          ? `⚠️ База была повреждена (отключение питания?) и восстановлена из копии ${basename(opened.restoredFrom)}.`
+          : '⚠️ База была повреждена, копий не было — начато с чистой базы. Добавьте адреса заново: /wallet add.',
+      })
+      .catch(() => {});
   log.info({ next: scheduler.nextRuns() }, 'планировщик запущен');
   // данные устарели (бот был остановлен и пропустил часовой цикл) → цикл сразу при старте
   if (needsCycleOnStart(runs.last('complete'))) scheduler.trigger('hourly').catch(() => {});
