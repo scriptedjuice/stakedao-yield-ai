@@ -119,7 +119,7 @@ app.stakedao.org/yield и llama.box (APY ±0,5 п.п., TVL ±2 %) — quickstart
 
 ### Tests for User Story 2 ⚠️
 
-- [ ] T048 [US2] **Spike** (тест написан, ждёт ENSO_API_KEY; до него котировки по синтетической фикстуре OpenAPI): живой тест Enso route волт StakeDao → волт StakeDao (и bundle redeem → route → deposit) с `ENSO_API_KEY`; результат зафиксировать в research.md R5 — `tests/live/enso-route.live.test.js`
+- [X] T048 [US2] **Spike** (2026-12-01: прямой route волт→волт строится; фикстура — живой ответ): живой тест Enso route волт StakeDao → волт StakeDao (и bundle redeem → route → deposit) с `ENSO_API_KEY`; результат зафиксировать в research.md R5 — `tests/live/enso-route.live.test.js`
 - [X] T049 [P] [US2] Контрактный тест Enso route/bundle/approve на фикстурах в `tests/contract/enso.test.js`
 - [X] T050 [P] [US2] Юнит-тесты правила: (а) окупаемость ≤ 2 дн, APY выше, риск не хуже; (б) APY в допуске ±0,5 п.п. и swapPnl ≥ min; отказ при price impact > 0,3 %; временная часть только на runway; `allow_worse_risk` — в `tests/unit/switch-rule.test.js`
 - [X] T051 [P] [US2] Юнит-тесты дедупликации (активное sent/signing, изменение выгоды < 20 % за 24 ч, истечение старого предложения) в `tests/unit/dedupe.test.js`
