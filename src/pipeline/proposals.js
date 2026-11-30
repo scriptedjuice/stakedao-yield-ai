@@ -2,6 +2,7 @@
 // Этап предложений (US2): позиции → кандидаты (топ-N по APY на вход с суммой позиции) → котировки Enso →
 // правило (а)/(б) → дедупликация → предложение → уведомление. Ресерч (US3) встраивается перед отправкой.
 import { walletsRepo } from '../db/wallets.js';
+import { gasUsd as gasCostUsd } from '../chain/gas.js';
 import { positionsRepo } from '../db/positions.js';
 import { quotesRepo } from '../db/quotes.js';
 import { proposalsRepo } from '../db/proposals.js';
@@ -39,7 +40,7 @@ export const MAX_QUOTES_PER_POSITION = 1;
 
 /** Оценка издержек перехода без Enso. */
 export function estimateCostUsd({ valueUsd, gasPriceWei, ethUsd }) {
-  const gasUsd = (Number(EST_GAS_UNITS * BigInt(gasPriceWei ?? 0n)) / 1e18) * (ethUsd ?? 0);
+  const gasUsd = gasCostUsd(EST_GAS_UNITS, BigInt(gasPriceWei ?? 0n), ethUsd ?? 0);
   return { gasUsd, slippageUsd: valueUsd * EST_SLIPPAGE };
 }
 
@@ -129,7 +130,7 @@ export async function quoteAndEvaluate({
     ? await deps.sharesToAssets(toRow.vault.address, q.amountOut)
     : BigInt(q.amountOut);
   const valueOutUsd = (Number(lpOut / 10n ** 12n) / 1e6) * (toRow.vault.lpPrice ?? 1);
-  const gasUsd = (Number(BigInt(q.gas ?? 0n) * gasPrice) / 1e18) * ethUsd;
+  const gasUsd = gasCostUsd(q.gas ?? 0n, gasPrice, ethUsd);
   const ev = evaluateSwitch({
     from: fromProfile,
     to: toProfile,

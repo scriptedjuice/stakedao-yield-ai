@@ -49,7 +49,10 @@ test('LP price for valuation comes from one source (Curve gauge lpTokenPrice) fo
   const withGauge = r.rows.filter((x) => x.gauge?.lpPrice > 0);
   assert.ok(withGauge.length > 5);
   for (const x of withGauge) assert.equal(x.vault.lpPrice, x.gauge.lpPrice, x.vault.name);
-  assert.ok(r.rows.every((x) => x.vault.lpPriceStakedao !== undefined), 'StakeDao price kept for reference');
+  assert.ok(
+    r.rows.every((x) => x.vault.lpPriceStakedao !== undefined),
+    'StakeDao price kept for reference',
+  );
   db.close();
 });
 

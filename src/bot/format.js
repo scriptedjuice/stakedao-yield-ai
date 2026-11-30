@@ -128,7 +128,7 @@ export function formatProposal(p, ctx) {
     `🔁 <b>Переход: ${esc(ctx.fromRow.vault.name)} → ${esc(ctx.toRow.vault.name)}</b>  [правило: ${RULE_RU[p.rule] ?? p.rule}]`,
     `Сумма: ${usd(ctx.position.valueUsd)}   Кошелёк: <code>${short(ctx.wallet)}</code>`,
     `APY: ${pct(p.apy_from)} → ${pct(p.apy_to)}${toProfileTemp ? ` (временная часть ${pct(toProfileTemp, 0)}${runwayDays !== null ? `, оплачена на ${runwayDays} дн.` : ', срок неизвестен'})` : ''}`,
-    `Издержки: газ $${gasUsd.toFixed(2)} + потери свопа $${loss.toFixed(2)}  | окупаемость ${p.payback_days === null ? '—' : `${p.payback_days.toFixed(1)} дн.`}`,
+    `Издержки: газ до $${gasUsd.toFixed(2)} + потери свопа $${loss.toFixed(2)}  | окупаемость ${p.payback_days === null ? '—' : `${p.payback_days.toFixed(1)} дн.`}`,
     `Выгода: ${signed(p.gain_30d_usd)} за 30 дн.  | своп: ${signed(p.swap_pnl_usd)}`,
     `Риск: Pharos ${esc(p.risk_from)} → ${esc(p.risk_to)}${ctx.evaluation?.riskStepsDown ? ` (на ${ctx.evaluation.riskStepsDown} ступ. хуже; премия ${pct(p.apy_to - p.apy_from)} ≥ нужных ${pct(ctx.evaluation.riskPremiumRequired)})` : ''}  Флаги: ${esc(flagsRu(flags))}`,
     `Маршрут Enso: ${esc(ctx.quote?.route_kind ?? '—')}${ctx.quote?.price_impact !== null && ctx.quote?.price_impact !== undefined ? `, price impact ${pct(ctx.quote.price_impact)}` : ''}`,
@@ -182,7 +182,7 @@ export function formatRefresh(r, now = Math.floor(Date.now() / 1000)) {
       ? `✅ Переход выгоден сейчас (правило: ${RULE_RU[ev.rule] ?? ev.rule}). Числа предложения обновлены.`
       : '❌ Сейчас переход не выгоден — числа предложения не менялись.',
     `APY (эфф., 30 дн.): ${pct(ev.apyFrom)} → ${pct(ev.apyTo)}`,
-    `Издержки: газ $${(q.gas_usd ?? 0).toFixed(2)} + потери свопа $${loss.toFixed(2)} | окупаемость ${ev.paybackDays === null ? '—' : `${ev.paybackDays.toFixed(1)} дн.`}`,
+    `Издержки: газ до $${(q.gas_usd ?? 0).toFixed(2)} + потери свопа $${loss.toFixed(2)} | окупаемость ${ev.paybackDays === null ? '—' : `${ev.paybackDays.toFixed(1)} дн.`}`,
     `Выгода: ${signed(ev.gain30dUsd)} за 30 дн. | своп: ${signed(ev.swapPnlUsd)}`,
     `Маршрут Enso: ${esc(q.route_kind ?? r.routeKind)}${q.price_impact !== null && q.price_impact !== undefined ? `, price impact ${pct(q.price_impact)}` : ''}`,
   ];

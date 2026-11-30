@@ -29,7 +29,7 @@ const list = [
 
 test('estimated cost: ~1.9M gas at the current gas price plus 5 bps slippage', () => {
   const c = estimateCostUsd({ valueUsd: 10_000, gasPriceWei: 10n ** 9n, ethUsd: 2000 });
-  assert.ok(Math.abs(c.gasUsd - Number(EST_GAS_UNITS) * 1e-9 * 2000) < 1e-9);
+  assert.ok(Math.abs(c.gasUsd - Number(EST_GAS_UNITS) * 1.25 * 1e-9 * 2000) < 1e-6); // лимит +25 %
   assert.ok(Math.abs(c.slippageUsd - 5) < 1e-9);
 });
 
