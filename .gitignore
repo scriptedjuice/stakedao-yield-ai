@@ -1,0 +1,15 @@
+node_modules/
+data/
+coverage/
+src/web/public/
+dist/
+build/
+*.log
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+*.tmp
+.vscode/
+.idea/

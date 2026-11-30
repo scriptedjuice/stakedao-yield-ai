@@ -1,0 +1,1679 @@
+{
+ "updated": 1796059621,
+ "poolCount": 2515,
+ "totalTvl": 1028607213,
+ "totalVolume": 126178930,
+ "pools": [
+  {
+   "address": "0xa4c567c662349BeC3D0fB94C4e7f85bA95E208e4",
+   "name": "Curve.fi Factory Plain Pool: msETH/WETH",
+   "type": "eth",
+   "registryId": "factory",
+   "tvl": 9137157.281819599,
+   "volumeUSD": 49587.57,
+   "dailyApy": 0.04,
+   "weeklyApy": 0.02,
+   "totalApy": 4.9056,
+   "gaugeCrvApy": [
+    4.8856,
+    12.2141
+   ],
+   "priceChange24h": 0.1668,
+   "coins": [
+    "msETH",
+    "WETH"
+   ],
+   "coinsAddresses": [
+    "0x64351fC9810aDAd17A690E4e1717Df5e7e085160",
+    "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+    "0x0000000000000000000000000000000000000000",
+    "0x0000000000000000000000000000000000000000"
+   ],
+   "decimals": [
+    "18",
+    "18",
+    "0",
+    "0"
+   ],
+   "coinsDetailed": [
+    {
+     "symbol": "msETH",
+     "address": "0x64351fC9810aDAd17A690E4e1717Df5e7e085160",
+     "decimals": "18",
+     "poolBalance": "5898498769792901623263",
+     "usdPrice": 1440.059559581317
+    },
+    {
+     "symbol": "WETH",
+     "address": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+     "decimals": "18",
+     "poolBalance": "392782361042487516620",
+     "usdPrice": 1636.9567602124134
+    }
+   ],
+   "gaugeAddress": "0x4e227d29b33b77113f84bcc189a6f886755a1f24",
+   "amplificationCoefficient": "200",
+   "virtualPrice": "1079925009400251064",
+   "totalSupply": "5779381241626048740956",
+   "implementationAddress": "0xc629a01eC23AB04E1050500A3717A2a5c0701497",
+   "poolUrls": {
+    "swap": [
+     "https://www.curve.finance/dex/ethereum/pools/0xa4c567c662349BeC3D0fB94C4e7f85bA95E208e4",
+     "https://classic.curve.finance/factory/331"
+    ],
+    "deposit": [
+     "https://www.curve.finance/dex/ethereum/pools/0xa4c567c662349BeC3D0fB94C4e7f85bA95E208e4",
+     "https://classic.curve.finance/factory/331/deposit"
+    ],
+    "withdraw": [
+     "https://www.curve.finance/dex/ethereum/pools/0xa4c567c662349BeC3D0fB94C4e7f85bA95E208e4",
+     "https://classic.curve.finance/factory/331/withdraw"
+    ]
+   },
+   "poolId": "factory-v2-331"
+  },
+  {
+   "address": "0x4DEcE678ceceb27446b35C672dC7d61F30bAD69E",
+   "name": "Curve.fi Factory Plain Pool: crvUSD/USDC",
+   "type": "usd",
+   "registryId": "factory-crvusd",
+   "tvl": 7760301.998651133,
+   "volumeUSD": 5213185.54,
+   "dailyApy": 1.27,
+   "weeklyApy": 0.96,
+   "totalApy": 2.9309,
+   "gaugeCrvApy": [
+    1.9709,
+    4.9274
+   ],
+   "priceChange24h": -0.0039,
+   "coins": [
+    "USDC",
+    "crvUSD"
+   ],
+   "coinsAddresses": [
+    "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+    "0xf939E0A03FB07F59A73314E73794Be0E57ac1b4E",
+    "0x0000000000000000000000000000000000000000",
+    "0x0000000000000000000000000000000000000000"
+   ],
+   "decimals": [
+    "6",
+    "18",
+    "0",
+    "0"
+   ],
+   "coinsDetailed": [
+    {
+     "symbol": "USDC",
+     "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+     "decimals": "6",
+     "poolBalance": "1058478334532",
+     "usdPrice": 1
+    },
+    {
+     "symbol": "crvUSD",
+     "address": "0xf939E0A03FB07F59A73314E73794Be0E57ac1b4E",
+     "decimals": "18",
+     "poolBalance": "6723613029003409908550544",
+     "usdPrice": 0.9967592773721085
+    }
+   ],
+   "gaugeAddress": "0x95f00391cb5eebcd190eb58728b4ce23dbfa6ac1",
+   "amplificationCoefficient": "2000",
+   "virtualPrice": "1028699848914391321",
+   "totalSupply": "7562848334102402314768692",
+   "implementationAddress": "0x67fe41A94e779CcFa22cff02cc2957DC9C0e4286",
+   "poolUrls": {
+    "swap": [
+     "https://www.curve.finance/dex/ethereum/pools/0x4DEcE678ceceb27446b35C672dC7d61F30bAD69E",
+     "https://classic.curve.finance/factory-crvusd-0"
+    ],
+    "deposit": [
+     "https://www.curve.finance/dex/ethereum/pools/0x4DEcE678ceceb27446b35C672dC7d61F30bAD69E",
+     "https://classic.curve.finance/factory-crvusd-0/deposit"
+    ],
+    "withdraw": [
+     "https://www.curve.finance/dex/ethereum/pools/0x4DEcE678ceceb27446b35C672dC7d61F30bAD69E",
+     "https://classic.curve.finance/factory-crvusd-0/withdraw"
+    ]
+   },
+   "poolId": "factory-crvusd-0"
+  },
+  {
+   "address": "0x390f3595bCa2Df7d23783dFd126427CCeb997BF4",
+   "name": "Curve.fi Factory Plain Pool: crvUSD/USDT",
+   "type": "usd",
+   "registryId": "factory-crvusd",
+   "tvl": 8633580.394739872,
+   "volumeUSD": 8668974.63,
+   "dailyApy": 1.92,
+   "weeklyApy": 1.36,
+   "totalApy": 2.946,
+   "gaugeCrvApy": [
+    1.586,
+    3.9651
+   ],
+   "priceChange24h": 0.009,
+   "coins": [
+    "USDT",
+    "crvUSD"
+   ],
+   "coinsAddresses": [
+    "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+    "0xf939E0A03FB07F59A73314E73794Be0E57ac1b4E",
+    "0x0000000000000000000000000000000000000000",
+    "0x0000000000000000000000000000000000000000"
+   ],
+   "decimals": [
+    "6",
+    "18",
+    "0",
+    "0"
+   ],
+   "coinsDetailed": [
+    {
+     "symbol": "USDT",
+     "address": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+     "decimals": "6",
+     "poolBalance": "1356105258914",
+     "usdPrice": 1
+    },
+    {
+     "symbol": "crvUSD",
+     "address": "0xf939E0A03FB07F59A73314E73794Be0E57ac1b4E",
+     "decimals": "18",
+     "poolBalance": "7301136092771030771882280",
+     "usdPrice": 0.9967592773721085
+    }
+   ],
+   "gaugeAddress": "0x4e6bb6b7447b7b2aa268c16ab87f4bb48bf57939",
+   "amplificationCoefficient": "2000",
+   "virtualPrice": "1029551196897304562",
+   "totalSupply": "8406878823486066152095705",
+   "implementationAddress": "0x67fe41A94e779CcFa22cff02cc2957DC9C0e4286",
+   "poolUrls": {
+    "swap": [
+     "https://www.curve.finance/dex/ethereum/pools/0x390f3595bCa2Df7d23783dFd126427CCeb997BF4",
+     "https://classic.curve.finance/factory-crvusd-1"
+    ],
+    "deposit": [
+     "https://www.curve.finance/dex/ethereum/pools/0x390f3595bCa2Df7d23783dFd126427CCeb997BF4",
+     "https://classic.curve.finance/factory-crvusd-1/deposit"
+    ],
+    "withdraw": [
+     "https://www.curve.finance/dex/ethereum/pools/0x390f3595bCa2Df7d23783dFd126427CCeb997BF4",
+     "https://classic.curve.finance/factory-crvusd-1/withdraw"
+    ]
+   },
+   "poolId": "factory-crvusd-1"
+  },
+  {
+   "address": "0x625E92624Bc2D88619ACCc1788365A69767f6200",
+   "name": "pyUSD/crvUSD",
+   "type": "unknown",
+   "registryId": "factory-stable-ng",
+   "tvl": 32875411.218081776,
+   "volumeUSD": 1372578.65,
+   "dailyApy": 0.24,
+   "weeklyApy": 0.22,
+   "totalApy": 25.1919,
+   "gaugeCrvApy": [
+    0.843,
+    2.1076
+   ],
+   "merklApr": 24.1288,
+   "priceChange24h": -0.0358,
+   "coins": [
+    "PYUSD",
+    "crvUSD"
+   ],
+   "coinsAddresses": [
+    "0x6c3ea9036406852006290770BEdFcAbA0e23A0e8",
+    "0xf939E0A03FB07F59A73314E73794Be0E57ac1b4E"
+   ],
+   "decimals": [
+    "6",
+    "18"
+   ],
+   "coinsDetailed": [
+    {
+     "symbol": "PYUSD",
+     "address": "0x6c3ea9036406852006290770BEdFcAbA0e23A0e8",
+     "decimals": "6",
+     "poolBalance": "4400622906826",
+     "usdPrice": 1.0000408658502384
+    },
+    {
+     "symbol": "crvUSD",
+     "address": "0xf939E0A03FB07F59A73314E73794Be0E57ac1b4E",
+     "decimals": "18",
+     "poolBalance": "28567206230259699111667061",
+     "usdPrice": 0.9967585995825344
+    }
+   ],
+   "gaugeAddress": "0xf69fb60b79e463384b40dbfdfb633ab5a863c9a2",
+   "amplificationCoefficient": "2000",
+   "virtualPrice": "1009115094548499310",
+   "totalSupply": "32660565735842714040529233",
+   "implementationAddress": "0xDCc91f930b42619377C200BA05b7513f2958b202",
+   "poolUrls": {
+    "swap": [
+     "https://www.curve.finance/dex/ethereum/pools/0x625E92624Bc2D88619ACCc1788365A69767f6200",
+     "https://classic.curve.finance/factory-stable-ng-42"
+    ],
+    "deposit": [
+     "https://www.curve.finance/dex/ethereum/pools/0x625E92624Bc2D88619ACCc1788365A69767f6200",
+     "https://classic.curve.finance/factory-stable-ng-42/deposit"
+    ],
+    "withdraw": [
+     "https://www.curve.finance/dex/ethereum/pools/0x625E92624Bc2D88619ACCc1788365A69767f6200",
+     "https://classic.curve.finance/factory-stable-ng-42/withdraw"
+    ]
+   },
+   "poolId": "factory-stable-ng-42"
+  },
+  {
+   "address": "0xd29f8980852c2c76fC3f6E96a7Aa06E0BedCC1B1",
+   "name": "LlamaThena",
+   "type": "unknown",
+   "registryId": "factory-stable-ng",
+   "tvl": 1473739.8490513973,
+   "volumeUSD": 57614.92,
+   "dailyApy": 6.69,
+   "weeklyApy": 6.86,
+   "totalApy": 7.4045,
+   "gaugeCrvApy": [
+    0.5445,
+    1.3612
+   ],
+   "priceChange24h": -0.0461,
+   "coins": [
+    "scrvUSD",
+    "sUSDe"
+   ],
+   "coinsAddresses": [
+    "0x0655977FEb2f289A4aB78af67BAB0d17aAb84367",
+    "0x9D39A5DE30e57443BfF2A8307A4256c8797A3497"
+   ],
+   "decimals": [
+    "18",
+    "18"
+   ],
+   "coinsDetailed": [
+    {
+     "symbol": "scrvUSD",
+     "address": "0x0655977FEb2f289A4aB78af67BAB0d17aAb84367",
+     "decimals": "18",
+     "poolBalance": "970990286485634429567006",
+     "usdPrice": 1.1130716447161006
+    },
+    {
+     "symbol": "sUSDe",
+     "address": "0x9D39A5DE30e57443BfF2A8307A4256c8797A3497",
+     "decimals": "18",
+     "poolBalance": "311660650844773027197625",
+     "usdPrice": 1.2608524457750452
+    }
+   ],
+   "gaugeAddress": "0x4fcd885b3070d5a44d22b2a4b443b67fa95e0d8f",
+   "amplificationCoefficient": "500",
+   "virtualPrice": "1134378551832138039",
+   "totalSupply": "1302111877928030529496173",
+   "implementationAddress": "0xDCc91f930b42619377C200BA05b7513f2958b202",
+   "poolUrls": {
+    "swap": [
+     "https://www.curve.finance/dex/ethereum/pools/0xd29f8980852c2c76fC3f6E96a7Aa06E0BedCC1B1",
+     "https://classic.curve.finance/factory-stable-ng-296"
+    ],
+    "deposit": [
+     "https://www.curve.finance/dex/ethereum/pools/0xd29f8980852c2c76fC3f6E96a7Aa06E0BedCC1B1",
+     "https://classic.curve.finance/factory-stable-ng-296/deposit"
+    ],
+    "withdraw": [
+     "https://www.curve.finance/dex/ethereum/pools/0xd29f8980852c2c76fC3f6E96a7Aa06E0BedCC1B1",
+     "https://classic.curve.finance/factory-stable-ng-296/withdraw"
+    ]
+   },
+   "poolId": "factory-stable-ng-296"
+  },
+  {
+   "address": "0x76A962BA6770068bCF454D34dDE17175611e6637",
+   "name": "SaveDola",
+   "type": "unknown",
+   "registryId": "factory-stable-ng",
+   "tvl": 7298076.175441597,
+   "volumeUSD": 337549.08,
+   "dailyApy": 6.62,
+   "weeklyApy": 6.57,
+   "totalApy": 7.0082,
+   "gaugeCrvApy": [
+    0.4382,
+    1.0954
+   ],
+   "priceChange24h": 0.0007,
+   "coins": [
+    "scrvUSD",
+    "sDOLA"
+   ],
+   "coinsAddresses": [
+    "0x0655977FEb2f289A4aB78af67BAB0d17aAb84367",
+    "0xb45ad160634c528Cc3D2926d9807104FA3157305"
+   ],
+   "decimals": [
+    "18",
+    "18"
+   ],
+   "coinsDetailed": [
+    {
+     "symbol": "scrvUSD",
+     "address": "0x0655977FEb2f289A4aB78af67BAB0d17aAb84367",
+     "decimals": "18",
+     "poolBalance": "1958533309815858838046076",
+     "usdPrice": 1.1130716447161006
+    },
+    {
+     "symbol": "sDOLA",
+     "address": "0xb45ad160634c528Cc3D2926d9807104FA3157305",
+     "decimals": "18",
+     "poolBalance": "3586289721922565507649243",
+     "usdPrice": 1.4271262725282123
+    }
+   ],
+   "gaugeAddress": "0xda0c79988b30d07857994e2c2650fce644b690e1",
+   "amplificationCoefficient": "1000",
+   "virtualPrice": "1173830630108206512",
+   "totalSupply": "6242802025936787515468940",
+   "implementationAddress": "0xDCc91f930b42619377C200BA05b7513f2958b202",
+   "poolUrls": {
+    "swap": [
+     "https://www.curve.finance/dex/ethereum/pools/0x76A962BA6770068bCF454D34dDE17175611e6637",
+     "https://classic.curve.finance/factory-stable-ng-297"
+    ],
+    "deposit": [
+     "https://www.curve.finance/dex/ethereum/pools/0x76A962BA6770068bCF454D34dDE17175611e6637",
+     "https://classic.curve.finance/factory-stable-ng-297/deposit"
+    ],
+    "withdraw": [
+     "https://www.curve.finance/dex/ethereum/pools/0x76A962BA6770068bCF454D34dDE17175611e6637",
+     "https://classic.curve.finance/factory-stable-ng-297/withdraw"
+    ]
+   },
+   "poolId": "factory-stable-ng-297"
+  },
+  {
+   "address": "0x4f493B7dE8aAC7d55F71853688b1F7C8F0243C85",
+   "name": "Curve.fi Strategic USD Reserves",
+   "type": "unknown",
+   "registryId": "factory-stable-ng",
+   "tvl": 5972511.545054,
+   "volumeUSD": 3004731.97,
+   "dailyApy": 0.09,
+   "weeklyApy": 0.33,
+   "totalApy": 1.3421,
+   "gaugeCrvApy": [
+    1.0121,
+    2.5302
+   ],
+   "priceChange24h": -0.012,
+   "coins": [
+    "USDC",
+    "USDT"
+   ],
+   "coinsAddresses": [
+    "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+    "0xdAC17F958D2ee523a2206206994597C13D831ec7"
+   ],
+   "decimals": [
+    "6",
+    "6"
+   ],
+   "coinsDetailed": [
+    {
+     "symbol": "USDC",
+     "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+     "decimals": "6",
+     "poolBalance": "700788490431",
+     "usdPrice": 1
+    },
+    {
+     "symbol": "USDT",
+     "address": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+     "decimals": "6",
+     "poolBalance": "5271723054623",
+     "usdPrice": 1
+    }
+   ],
+   "gaugeAddress": "0x479dfb03cddea20dc4e8788b81fd7c7a08fd3555",
+   "amplificationCoefficient": "10000",
+   "virtualPrice": "1019731489469052100",
+   "totalSupply": "5856531370989294177171992",
+   "implementationAddress": "0xDCc91f930b42619377C200BA05b7513f2958b202",
+   "poolUrls": {
+    "swap": [
+     "https://www.curve.finance/dex/ethereum/pools/0x4f493B7dE8aAC7d55F71853688b1F7C8F0243C85",
+     "https://classic.curve.finance/factory-stable-ng-355"
+    ],
+    "deposit": [
+     "https://www.curve.finance/dex/ethereum/pools/0x4f493B7dE8aAC7d55F71853688b1F7C8F0243C85",
+     "https://classic.curve.finance/factory-stable-ng-355/deposit"
+    ],
+    "withdraw": [
+     "https://www.curve.finance/dex/ethereum/pools/0x4f493B7dE8aAC7d55F71853688b1F7C8F0243C85",
+     "https://classic.curve.finance/factory-stable-ng-355/withdraw"
+    ]
+   },
+   "poolId": "factory-stable-ng-355"
+  },
+  {
+   "address": "0x5B03CcCAb7BA3010fA5CAd23746cbf0794938e96",
+   "name": "Curve Strategic Ethena Reserves",
+   "type": "unknown",
+   "registryId": "factory-stable-ng",
+   "tvl": 648246.1868997293,
+   "volumeUSD": 76844,
+   "dailyApy": 0.18,
+   "weeklyApy": 0.23,
+   "totalApy": 2.5525,
+   "gaugeCrvApy": [
+    2.3225,
+    5.8062
+   ],
+   "priceChange24h": 0.0106,
+   "coins": [
+    "USDT",
+    "USDe"
+   ],
+   "coinsAddresses": [
+    "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+    "0x4c9EDD5852cd905f086C759E8383e09bff1E68B3"
+   ],
+   "decimals": [
+    "6",
+    "18"
+   ],
+   "coinsDetailed": [
+    {
+     "symbol": "USDT",
+     "address": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+     "decimals": "6",
+     "poolBalance": "571328383459",
+     "usdPrice": 1
+    },
+    {
+     "symbol": "USDe",
+     "address": "0x4c9EDD5852cd905f086C759E8383e09bff1E68B3",
+     "decimals": "18",
+     "poolBalance": "76927627400808060508720",
+     "usdPrice": 0.9998722960734556
+    }
+   ],
+   "gaugeAddress": "0x1c94126f29a9d6f9ef3ccb1d5d58ebcacc519f85",
+   "amplificationCoefficient": "10000",
+   "virtualPrice": "1045145295916496255",
+   "totalSupply": "620211334763113958739139",
+   "implementationAddress": "0xDCc91f930b42619377C200BA05b7513f2958b202",
+   "poolUrls": {
+    "swap": [
+     "https://www.curve.finance/dex/ethereum/pools/0x5B03CcCAb7BA3010fA5CAd23746cbf0794938e96",
+     "https://classic.curve.finance/factory-stable-ng-365"
+    ],
+    "deposit": [
+     "https://www.curve.finance/dex/ethereum/pools/0x5B03CcCAb7BA3010fA5CAd23746cbf0794938e96",
+     "https://classic.curve.finance/factory-stable-ng-365/deposit"
+    ],
+    "withdraw": [
+     "https://www.curve.finance/dex/ethereum/pools/0x5B03CcCAb7BA3010fA5CAd23746cbf0794938e96",
+     "https://classic.curve.finance/factory-stable-ng-365/withdraw"
+    ]
+   },
+   "poolId": "factory-stable-ng-365"
+  },
+  {
+   "address": "0xc522A6606BBA746d7960404F22a3DB936B6F4F50",
+   "name": "reUSD/scrvUSD",
+   "type": "unknown",
+   "registryId": "factory-stable-ng",
+   "tvl": 4990333.183968501,
+   "volumeUSD": 54620.68,
+   "dailyApy": 1.88,
+   "weeklyApy": 2.17,
+   "totalApy": 4.3882,
+   "gaugeCrvApy": [
+    2.2182,
+    5.5455
+   ],
+   "priceChange24h": 0.1578,
+   "coins": [
+    "reUSD",
+    "scrvUSD"
+   ],
+   "coinsAddresses": [
+    "0x57aB1E0003F623289CD798B1824Be09a793e4Bec",
+    "0x0655977FEb2f289A4aB78af67BAB0d17aAb84367"
+   ],
+   "decimals": [
+    "18",
+    "18"
+   ],
+   "coinsDetailed": [
+    {
+     "symbol": "reUSD",
+     "address": "0x57aB1E0003F623289CD798B1824Be09a793e4Bec",
+     "decimals": "18",
+     "poolBalance": "3699711708729325258752305",
+     "usdPrice": 0.9893059473814321
+    },
+    {
+     "symbol": "scrvUSD",
+     "address": "0x0655977FEb2f289A4aB78af67BAB0d17aAb84367",
+     "decimals": "18",
+     "poolBalance": "1195059090077832196378702",
+     "usdPrice": 1.1130716447161006
+    }
+   ],
+   "gaugeAddress": "0xaf01d68714e7ea67f43f08b5947e367126b889b1",
+   "amplificationCoefficient": "200",
+   "virtualPrice": "1027164861866405028",
+   "totalSupply": "4897894986180194590788707",
+   "implementationAddress": "0xDCc91f930b42619377C200BA05b7513f2958b202",
+   "poolUrls": {
+    "swap": [
+     "https://www.curve.finance/dex/ethereum/pools/0xc522A6606BBA746d7960404F22a3DB936B6F4F50",
+     "https://classic.curve.finance/factory-stable-ng-392"
+    ],
+    "deposit": [
+     "https://www.curve.finance/dex/ethereum/pools/0xc522A6606BBA746d7960404F22a3DB936B6F4F50",
+     "https://classic.curve.finance/factory-stable-ng-392/deposit"
+    ],
+    "withdraw": [
+     "https://www.curve.finance/dex/ethereum/pools/0xc522A6606BBA746d7960404F22a3DB936B6F4F50",
+     "https://classic.curve.finance/factory-stable-ng-392/withdraw"
+    ]
+   },
+   "poolId": "factory-stable-ng-392"
+  },
+  {
+   "address": "0x48d670D189B4b48757992D36897bCa6E3f889040",
+   "name": "reUSD/sDola",
+   "type": "unknown",
+   "registryId": "factory-stable-ng",
+   "tvl": 1684913.863654463,
+   "volumeUSD": 15525.01,
+   "dailyApy": 1.84,
+   "weeklyApy": 1.89,
+   "totalApy": 4.3881,
+   "gaugeCrvApy": [
+    2.4981,
+    6.2454
+   ],
+   "priceChange24h": 0.1283,
+   "coins": [
+    "reUSD",
+    "sDOLA"
+   ],
+   "coinsAddresses": [
+    "0x57aB1E0003F623289CD798B1824Be09a793e4Bec",
+    "0xb45ad160634c528Cc3D2926d9807104FA3157305"
+   ],
+   "decimals": [
+    "18",
+    "18"
+   ],
+   "coinsDetailed": [
+    {
+     "symbol": "reUSD",
+     "address": "0x57aB1E0003F623289CD798B1824Be09a793e4Bec",
+     "decimals": "18",
+     "poolBalance": "1207211873476313672960163",
+     "usdPrice": 0.9893059473814321
+    },
+    {
+     "symbol": "sDOLA",
+     "address": "0xb45ad160634c528Cc3D2926d9807104FA3157305",
+     "decimals": "18",
+     "poolBalance": "343776151360261755450077",
+     "usdPrice": 1.4271262725282123
+    }
+   ],
+   "gaugeAddress": "0xcb25249bfa8cdb6012a75070e5c2885151368bef",
+   "amplificationCoefficient": "200",
+   "virtualPrice": "1086458812380188906",
+   "totalSupply": "1563919090863712394660050",
+   "implementationAddress": "0xDCc91f930b42619377C200BA05b7513f2958b202",
+   "poolUrls": {
+    "swap": [
+     "https://www.curve.finance/dex/ethereum/pools/0x48d670D189B4b48757992D36897bCa6E3f889040",
+     "https://classic.curve.finance/factory-stable-ng-413"
+    ],
+    "deposit": [
+     "https://www.curve.finance/dex/ethereum/pools/0x48d670D189B4b48757992D36897bCa6E3f889040",
+     "https://classic.curve.finance/factory-stable-ng-413/deposit"
+    ],
+    "withdraw": [
+     "https://www.curve.finance/dex/ethereum/pools/0x48d670D189B4b48757992D36897bCa6E3f889040",
+     "https://classic.curve.finance/factory-stable-ng-413/withdraw"
+    ]
+   },
+   "poolId": "factory-stable-ng-413"
+  },
+  {
+   "address": "0xEFc6516323FbD28e80B85A497B65A86243a54B3E",
+   "name": "BOLD/USDC Pool",
+   "type": "unknown",
+   "registryId": "factory-stable-ng",
+   "tvl": 14272333.92216655,
+   "volumeUSD": 113783.34,
+   "dailyApy": 0.16,
+   "weeklyApy": 0.37,
+   "totalApy": 1.5667,
+   "gaugeCrvApy": [
+    1.1967,
+    2.9918
+   ],
+   "priceChange24h": -0.0736,
+   "coins": [
+    "BOLD",
+    "USDC"
+   ],
+   "coinsAddresses": [
+    "0x6440f144b7e50D6a8439336510312d2F54beB01D",
+    "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+   ],
+   "decimals": [
+    "18",
+    "6"
+   ],
+   "coinsDetailed": [
+    {
+     "symbol": "BOLD",
+     "address": "0x6440f144b7e50D6a8439336510312d2F54beB01D",
+     "decimals": "18",
+     "poolBalance": "4000079677442849010977075",
+     "usdPrice": 1.004148853851659
+    },
+    {
+     "symbol": "USDC",
+     "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+     "decimals": "6",
+     "poolBalance": "10255658498747",
+     "usdPrice": 1
+    }
+   ],
+   "gaugeAddress": "0x07a01471fa544d9c6531b631e6a96a79a9ad05e9",
+   "amplificationCoefficient": "300",
+   "virtualPrice": "1009249641319673427",
+   "totalSupply": "14119497342406518760548516",
+   "implementationAddress": "0xDCc91f930b42619377C200BA05b7513f2958b202",
+   "poolUrls": {
+    "swap": [
+     "https://www.curve.finance/dex/ethereum/pools/0xEFc6516323FbD28e80B85A497B65A86243a54B3E",
+     "https://classic.curve.finance/factory-stable-ng-455"
+    ],
+    "deposit": [
+     "https://www.curve.finance/dex/ethereum/pools/0xEFc6516323FbD28e80B85A497B65A86243a54B3E",
+     "https://classic.curve.finance/factory-stable-ng-455/deposit"
+    ],
+    "withdraw": [
+     "https://www.curve.finance/dex/ethereum/pools/0xEFc6516323FbD28e80B85A497B65A86243a54B3E",
+     "https://classic.curve.finance/factory-stable-ng-455/withdraw"
+    ]
+   },
+   "poolId": "factory-stable-ng-455"
+  },
+  {
+   "address": "0x2c683fAd51da2cd17793219CC86439C1875c353e",
+   "name": "ETH+/ETH",
+   "type": "unknown",
+   "registryId": "factory-stable-ng",
+   "tvl": 7801559.475626115,
+   "volumeUSD": 28289.7,
+   "dailyApy": 1.54,
+   "weeklyApy": 1.88,
+   "totalApy": 1.88,
+   "priceChange24h": -0.0096,
+   "coins": [
+    "ETH+",
+    "WETH"
+   ],
+   "coinsAddresses": [
+    "0xE72B141DF173b999AE7c1aDcbF60Cc9833Ce56a8",
+    "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
+   ],
+   "decimals": [
+    "18",
+    "18"
+   ],
+   "coinsDetailed": [
+    {
+     "symbol": "ETH+",
+     "address": "0xE72B141DF173b999AE7c1aDcbF60Cc9833Ce56a8",
+     "decimals": "18",
+     "poolBalance": "2845848975044395830573",
+     "usdPrice": 1802.0110691190139
+    },
+    {
+     "symbol": "WETH",
+     "address": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+     "decimals": "18",
+     "poolBalance": "1633096356930174336028",
+     "usdPrice": 1636.9567602124134
+    }
+   ],
+   "gaugeAddress": "0xad6d1a4b1b2f33712a8b18bedc95c0a1f9832269",
+   "amplificationCoefficient": "750",
+   "virtualPrice": "1035538761163720701",
+   "totalSupply": "4609092422696993073635",
+   "implementationAddress": "0xDCc91f930b42619377C200BA05b7513f2958b202",
+   "poolUrls": {
+    "swap": [
+     "https://www.curve.finance/dex/ethereum/pools/0x2c683fAd51da2cd17793219CC86439C1875c353e",
+     "https://classic.curve.finance/factory-stable-ng-482"
+    ],
+    "deposit": [
+     "https://www.curve.finance/dex/ethereum/pools/0x2c683fAd51da2cd17793219CC86439C1875c353e",
+     "https://classic.curve.finance/factory-stable-ng-482/deposit"
+    ],
+    "withdraw": [
+     "https://www.curve.finance/dex/ethereum/pools/0x2c683fAd51da2cd17793219CC86439C1875c353e",
+     "https://classic.curve.finance/factory-stable-ng-482/withdraw"
+    ]
+   },
+   "poolId": "factory-stable-ng-482"
+  },
+  {
+   "address": "0x13e12BB0E6A2f1A3d6901a59a9d585e89A6243e1",
+   "name": "crvUSD/frxUSD",
+   "type": "unknown",
+   "registryId": "factory-stable-ng",
+   "tvl": 8358418.158074058,
+   "volumeUSD": 870726.47,
+   "dailyApy": 0.39,
+   "weeklyApy": 0.24,
+   "totalApy": 2.9516,
+   "gaugeCrvApy": [
+    2.7116,
+    6.7791
+   ],
+   "priceChange24h": 0.0463,
+   "coins": [
+    "frxUSD",
+    "crvUSD"
+   ],
+   "coinsAddresses": [
+    "0xCAcd6fd266aF91b8AeD52aCCc382b4e165586E29",
+    "0xf939E0A03FB07F59A73314E73794Be0E57ac1b4E"
+   ],
+   "decimals": [
+    "18",
+    "18"
+   ],
+   "coinsDetailed": [
+    {
+     "symbol": "frxUSD",
+     "address": "0xCAcd6fd266aF91b8AeD52aCCc382b4e165586E29",
+     "decimals": "18",
+     "poolBalance": "1176960335773785490109133",
+     "usdPrice": 0.999832497672697
+    },
+    {
+     "symbol": "crvUSD",
+     "address": "0xf939E0A03FB07F59A73314E73794Be0E57ac1b4E",
+     "decimals": "18",
+     "poolBalance": "7205009286003150826437438",
+     "usdPrice": 0.9967585995825344
+    }
+   ],
+   "gaugeAddress": "0x22804b0f6be741a9fa1bbaecdd6c8d4116e96944",
+   "amplificationCoefficient": "2000",
+   "virtualPrice": "1006124682179169085",
+   "totalSupply": "8328716969637023062729539",
+   "implementationAddress": "0xDCc91f930b42619377C200BA05b7513f2958b202",
+   "poolUrls": {
+    "swap": [
+     "https://www.curve.finance/dex/ethereum/pools/0x13e12BB0E6A2f1A3d6901a59a9d585e89A6243e1",
+     "https://classic.curve.finance/factory-stable-ng-510"
+    ],
+    "deposit": [
+     "https://www.curve.finance/dex/ethereum/pools/0x13e12BB0E6A2f1A3d6901a59a9d585e89A6243e1",
+     "https://classic.curve.finance/factory-stable-ng-510/deposit"
+    ],
+    "withdraw": [
+     "https://www.curve.finance/dex/ethereum/pools/0x13e12BB0E6A2f1A3d6901a59a9d585e89A6243e1",
+     "https://classic.curve.finance/factory-stable-ng-510/withdraw"
+    ]
+   },
+   "poolId": "factory-stable-ng-510"
+  },
+  {
+   "address": "0xB5571E76693ba60110B5811DD650FFefce1C955f",
+   "name": "MUSD/USDC/USDT",
+   "type": "usd",
+   "registryId": "factory-stable-ng",
+   "tvl": 2540530.322242818,
+   "volumeUSD": 13782.36,
+   "dailyApy": 0.03,
+   "weeklyApy": 0.14,
+   "totalApy": 6.6078,
+   "gaugeCrvApy": [
+    4.8849,
+    12.2123
+   ],
+   "merklApr": 1.5829,
+   "priceChange24h": 0,
+   "coins": [
+    "MUSD",
+    "crv2pool"
+   ],
+   "coinsAddresses": [
+    "0xdD468A1DDc392dcdbEf6db6e34E89AA338F9F186",
+    "0x4f493B7dE8aAC7d55F71853688b1F7C8F0243C85"
+   ],
+   "decimals": [
+    "18",
+    "18",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "coinsDetailed": [
+    {
+     "symbol": "MUSD",
+     "address": "0xdD468A1DDc392dcdbEf6db6e34E89AA338F9F186",
+     "decimals": "18",
+     "poolBalance": "2056174492511912040235701",
+     "usdPrice": 0.9890345997898685
+    },
+    {
+     "symbol": "crv2pool",
+     "address": "0x4f493B7dE8aAC7d55F71853688b1F7C8F0243C85",
+     "decimals": "18",
+     "poolBalance": "497382988297073406560189",
+     "usdPrice": 1.0191394114195227
+    }
+   ],
+   "gaugeAddress": "0x7d6b0d7e8f5e78c0890f9e512ed70f57fd225cac",
+   "amplificationCoefficient": "300",
+   "virtualPrice": "1005917666590701635",
+   "totalSupply": "2545863884627814021246618",
+   "isMetaPool": true,
+   "implementationAddress": "0xede71F77d7c900dCA5892720E76316C6E575F0F7",
+   "poolUrls": {
+    "swap": [
+     "https://www.curve.finance/dex/ethereum/pools/0xB5571E76693ba60110B5811DD650FFefce1C955f",
+     "https://classic.curve.finance/factory-stable-ng-518"
+    ],
+    "deposit": [
+     "https://www.curve.finance/dex/ethereum/pools/0xB5571E76693ba60110B5811DD650FFefce1C955f",
+     "https://classic.curve.finance/factory-stable-ng-518/deposit"
+    ],
+    "withdraw": [
+     "https://www.curve.finance/dex/ethereum/pools/0xB5571E76693ba60110B5811DD650FFefce1C955f",
+     "https://classic.curve.finance/factory-stable-ng-518/withdraw"
+    ]
+   },
+   "poolId": "factory-stable-ng-518"
+  },
+  {
+   "address": "0x9A9e2e70919c75D80aAaA1D483c46CdBb8ac4d1b",
+   "name": "frxUSD/msUSD",
+   "type": "unknown",
+   "registryId": "factory-stable-ng",
+   "tvl": 6744409.570658148,
+   "volumeUSD": 32902.26,
+   "dailyApy": 0.08,
+   "weeklyApy": 0.05,
+   "totalApy": 5.2514,
+   "gaugeCrvApy": [
+    5.2014,
+    13.0035
+   ],
+   "priceChange24h": -0.189,
+   "coins": [
+    "frxUSD",
+    "msUSD"
+   ],
+   "coinsAddresses": [
+    "0xCAcd6fd266aF91b8AeD52aCCc382b4e165586E29",
+    "0xab5eB14c09D416F0aC63661E57EDB7AEcDb9BEfA"
+   ],
+   "decimals": [
+    "18",
+    "18"
+   ],
+   "coinsDetailed": [
+    {
+     "symbol": "frxUSD",
+     "address": "0xCAcd6fd266aF91b8AeD52aCCc382b4e165586E29",
+     "decimals": "18",
+     "poolBalance": "586713711911174827685331",
+     "usdPrice": 0.999832497672697
+    },
+    {
+     "symbol": "msUSD",
+     "address": "0xab5eB14c09D416F0aC63661E57EDB7AEcDb9BEfA",
+     "decimals": "18",
+     "poolBalance": "7523169957247305237196491",
+     "usdPrice": 0.8185105706308261
+    }
+   ],
+   "gaugeAddress": "0x6a253c9fe5aaff662e072aa694ce53b917adb278",
+   "amplificationCoefficient": "100",
+   "virtualPrice": "1011477309287696216",
+   "totalSupply": "7913829103985163541328494",
+   "implementationAddress": "0xDCc91f930b42619377C200BA05b7513f2958b202",
+   "poolUrls": {
+    "swap": [
+     "https://www.curve.finance/dex/ethereum/pools/0x9A9e2e70919c75D80aAaA1D483c46CdBb8ac4d1b",
+     "https://classic.curve.finance/factory-stable-ng-599"
+    ],
+    "deposit": [
+     "https://www.curve.finance/dex/ethereum/pools/0x9A9e2e70919c75D80aAaA1D483c46CdBb8ac4d1b",
+     "https://classic.curve.finance/factory-stable-ng-599/deposit"
+    ],
+    "withdraw": [
+     "https://www.curve.finance/dex/ethereum/pools/0x9A9e2e70919c75D80aAaA1D483c46CdBb8ac4d1b",
+     "https://classic.curve.finance/factory-stable-ng-599/withdraw"
+    ]
+   },
+   "poolId": "factory-stable-ng-599"
+  },
+  {
+   "address": "0xEcb0F0d68C19BdAaDAEbE24f6752A4Db34e2c2cb",
+   "name": "pmUSD/crvUSD",
+   "type": "unknown",
+   "registryId": "factory-stable-ng",
+   "tvl": 1411425.593045819,
+   "volumeUSD": 418.25,
+   "dailyApy": 0.01,
+   "weeklyApy": 0.03,
+   "totalApy": 7.5193,
+   "gaugeCrvApy": [
+    7.4893,
+    18.7233
+   ],
+   "priceChange24h": 3.8226,
+   "coins": [
+    "pmUSD",
+    "crvUSD"
+   ],
+   "coinsAddresses": [
+    "0xC0c17dD08263C16f6b64E772fB9B723Bf1344DdF",
+    "0xf939E0A03FB07F59A73314E73794Be0E57ac1b4E"
+   ],
+   "decimals": [
+    "18",
+    "18"
+   ],
+   "coinsDetailed": [
+    {
+     "symbol": "pmUSD",
+     "address": "0xC0c17dD08263C16f6b64E772fB9B723Bf1344DdF",
+     "decimals": "18",
+     "poolBalance": "3491183905607248119889206",
+     "usdPrice": 0.38507259751814926
+    },
+    {
+     "symbol": "crvUSD",
+     "address": "0xf939E0A03FB07F59A73314E73794Be0E57ac1b4E",
+     "decimals": "18",
+     "poolBalance": "67284433892185836789327",
+     "usdPrice": 0.9967585995825344
+    }
+   ],
+   "gaugeAddress": "0xf3c43e7d722963b9569d1e39873df9e2dfe8c087",
+   "amplificationCoefficient": "200",
+   "virtualPrice": "1002090412022433193",
+   "totalSupply": "3449959514210799479029410",
+   "implementationAddress": "0xDCc91f930b42619377C200BA05b7513f2958b202",
+   "poolUrls": {
+    "swap": [
+     "https://www.curve.finance/dex/ethereum/pools/0xEcb0F0d68C19BdAaDAEbE24f6752A4Db34e2c2cb",
+     "https://classic.curve.finance/factory-stable-ng-652"
+    ],
+    "deposit": [
+     "https://www.curve.finance/dex/ethereum/pools/0xEcb0F0d68C19BdAaDAEbE24f6752A4Db34e2c2cb",
+     "https://classic.curve.finance/factory-stable-ng-652/deposit"
+    ],
+    "withdraw": [
+     "https://www.curve.finance/dex/ethereum/pools/0xEcb0F0d68C19BdAaDAEbE24f6752A4Db34e2c2cb",
+     "https://classic.curve.finance/factory-stable-ng-652/withdraw"
+    ]
+   },
+   "poolId": "factory-stable-ng-652"
+  },
+  {
+   "address": "0xBf5047039F2980C21eB5692c790BAd8A9533b900",
+   "name": "pmUSD/frxUSD",
+   "type": "unknown",
+   "registryId": "factory-stable-ng",
+   "tvl": 1311560.3821588669,
+   "volumeUSD": 250.86,
+   "weeklyApy": 0.03,
+   "totalApy": 7.4949,
+   "gaugeCrvApy": [
+    7.4649,
+    18.6622
+   ],
+   "priceChange24h": 3.9649,
+   "coins": [
+    "pmUSD",
+    "frxUSD"
+   ],
+   "coinsAddresses": [
+    "0xC0c17dD08263C16f6b64E772fB9B723Bf1344DdF",
+    "0xCAcd6fd266aF91b8AeD52aCCc382b4e165586E29"
+   ],
+   "decimals": [
+    "18",
+    "18"
+   ],
+   "coinsDetailed": [
+    {
+     "symbol": "pmUSD",
+     "address": "0xC0c17dD08263C16f6b64E772fB9B723Bf1344DdF",
+     "decimals": "18",
+     "poolBalance": "3244108514422692149068825",
+     "usdPrice": 0.38507259751814926
+    },
+    {
+     "symbol": "frxUSD",
+     "address": "0xCAcd6fd266aF91b8AeD52aCCc382b4e165586E29",
+     "decimals": "18",
+     "poolBalance": "62353534241477258220582",
+     "usdPrice": 0.999832497672697
+    }
+   ],
+   "gaugeAddress": "0x81d837437fd18736ffd3b5c9a5a2aa835c7637e7",
+   "amplificationCoefficient": "200",
+   "virtualPrice": "1001844933577002090",
+   "totalSupply": "3206179753656925013350075",
+   "implementationAddress": "0xDCc91f930b42619377C200BA05b7513f2958b202",
+   "poolUrls": {
+    "swap": [
+     "https://www.curve.finance/dex/ethereum/pools/0xBf5047039F2980C21eB5692c790BAd8A9533b900",
+     "https://classic.curve.finance/factory-stable-ng-653"
+    ],
+    "deposit": [
+     "https://www.curve.finance/dex/ethereum/pools/0xBf5047039F2980C21eB5692c790BAd8A9533b900",
+     "https://classic.curve.finance/factory-stable-ng-653/deposit"
+    ],
+    "withdraw": [
+     "https://www.curve.finance/dex/ethereum/pools/0xBf5047039F2980C21eB5692c790BAd8A9533b900",
+     "https://classic.curve.finance/factory-stable-ng-653/withdraw"
+    ]
+   },
+   "poolId": "factory-stable-ng-653"
+  },
+  {
+   "address": "0xEfc056790bb19702b2164ec6Ea6bA3AE01d81195",
+   "name": "USG/frxUSD",
+   "type": "unknown",
+   "registryId": "factory-stable-ng",
+   "tvl": 964948.2210328899,
+   "volumeUSD": 117270.72,
+   "dailyApy": 3,
+   "weeklyApy": 1.56,
+   "totalApy": 8.5911,
+   "gaugeCrvApy": [
+    7.0311,
+    17.5778
+   ],
+   "priceChange24h": 0.167,
+   "coins": [
+    "frxUSD",
+    "USG"
+   ],
+   "coinsAddresses": [
+    "0xCAcd6fd266aF91b8AeD52aCCc382b4e165586E29",
+    "0xB1c2Db5d6cA03FCe73dBd304d320bF76C55Ae1B1"
+   ],
+   "decimals": [
+    "18",
+    "18"
+   ],
+   "coinsDetailed": [
+    {
+     "symbol": "frxUSD",
+     "address": "0xCAcd6fd266aF91b8AeD52aCCc382b4e165586E29",
+     "decimals": "18",
+     "poolBalance": "206000199850026369616960",
+     "usdPrice": 0.999832497672697
+    },
+    {
+     "symbol": "USG",
+     "address": "0xB1c2Db5d6cA03FCe73dBd304d320bF76C55Ae1B1",
+     "decimals": "18",
+     "poolBalance": "763874409125627222876454",
+     "usdPrice": 0.9935959597920508
+    }
+   ],
+   "gaugeAddress": "0x39b1df92f9485a73cadf4846abde59eac0901a94",
+   "amplificationCoefficient": "419",
+   "virtualPrice": "1002791234540322488",
+   "totalSupply": "966607794041973698835083",
+   "implementationAddress": "0xDCc91f930b42619377C200BA05b7513f2958b202",
+   "poolUrls": {
+    "swap": [
+     "https://www.curve.finance/dex/ethereum/pools/0xEfc056790bb19702b2164ec6Ea6bA3AE01d81195",
+     "https://classic.curve.finance/factory-stable-ng-705"
+    ],
+    "deposit": [
+     "https://www.curve.finance/dex/ethereum/pools/0xEfc056790bb19702b2164ec6Ea6bA3AE01d81195",
+     "https://classic.curve.finance/factory-stable-ng-705/deposit"
+    ],
+    "withdraw": [
+     "https://www.curve.finance/dex/ethereum/pools/0xEfc056790bb19702b2164ec6Ea6bA3AE01d81195",
+     "https://classic.curve.finance/factory-stable-ng-705/withdraw"
+    ]
+   },
+   "poolId": "factory-stable-ng-705"
+  },
+  {
+   "address": "0xAFbA5800252530CE71b03Ba2BCa2Dd5aE44a7F3d",
+   "name": "VUSD/crvUSD",
+   "type": "unknown",
+   "registryId": "factory-stable-ng",
+   "tvl": 493525.83431411674,
+   "volumeUSD": 6715.33,
+   "dailyApy": 0.03,
+   "weeklyApy": 0.04,
+   "totalApy": 9.8468,
+   "gaugeCrvApy": [
+    9.8068,
+    24.5169
+   ],
+   "priceChange24h": 0.0421,
+   "coins": [
+    "VUSD",
+    "crvUSD"
+   ],
+   "coinsAddresses": [
+    "0xCa83DDE9c22254f58e771bE5E157773212AcBAc3",
+    "0xf939E0A03FB07F59A73314E73794Be0E57ac1b4E"
+   ],
+   "decimals": [
+    "18",
+    "18"
+   ],
+   "coinsDetailed": [
+    {
+     "symbol": "VUSD",
+     "address": "0xCa83DDE9c22254f58e771bE5E157773212AcBAc3",
+     "decimals": "18",
+     "poolBalance": "225071292561159715270168",
+     "usdPrice": 0.9984726666324375
+    },
+    {
+     "symbol": "crvUSD",
+     "address": "0xf939E0A03FB07F59A73314E73794Be0E57ac1b4E",
+     "decimals": "18",
+     "poolBalance": "269672416932991672880014",
+     "usdPrice": 0.9967585995825344
+    }
+   ],
+   "gaugeAddress": "0x737e7700e03a8c451c9b72103554a40760f1b57a",
+   "amplificationCoefficient": "100",
+   "virtualPrice": "1000558470207297827",
+   "totalSupply": "494447509729225764140151",
+   "implementationAddress": "0xDCc91f930b42619377C200BA05b7513f2958b202",
+   "poolUrls": {
+    "swap": [
+     "https://www.curve.finance/dex/ethereum/pools/0xAFbA5800252530CE71b03Ba2BCa2Dd5aE44a7F3d",
+     "https://classic.curve.finance/factory-stable-ng-745"
+    ],
+    "deposit": [
+     "https://www.curve.finance/dex/ethereum/pools/0xAFbA5800252530CE71b03Ba2BCa2Dd5aE44a7F3d",
+     "https://classic.curve.finance/factory-stable-ng-745/deposit"
+    ],
+    "withdraw": [
+     "https://www.curve.finance/dex/ethereum/pools/0xAFbA5800252530CE71b03Ba2BCa2Dd5aE44a7F3d",
+     "https://classic.curve.finance/factory-stable-ng-745/withdraw"
+    ]
+   },
+   "poolId": "factory-stable-ng-745"
+  },
+  {
+   "address": "0x9D8AFD5Ce19A3b948049468188f1De13951A4383",
+   "name": "frxUSD/sDOLA",
+   "type": "unknown",
+   "registryId": "factory-stable-ng",
+   "tvl": 520316.59923342254,
+   "volumeUSD": 2530.62,
+   "dailyApy": 5.14,
+   "weeklyApy": 4.88,
+   "totalApy": 4.88,
+   "priceChange24h": 0.0364,
+   "coins": [
+    "frxUSD",
+    "sDOLA"
+   ],
+   "coinsAddresses": [
+    "0xCAcd6fd266aF91b8AeD52aCCc382b4e165586E29",
+    "0xb45ad160634c528Cc3D2926d9807104FA3157305"
+   ],
+   "decimals": [
+    "18",
+    "18"
+   ],
+   "coinsDetailed": [
+    {
+     "symbol": "frxUSD",
+     "address": "0xCAcd6fd266aF91b8AeD52aCCc382b4e165586E29",
+     "decimals": "18",
+     "poolBalance": "87351518348708393414027",
+     "usdPrice": 0.999832497672697
+    },
+    {
+     "symbol": "sDOLA",
+     "address": "0xb45ad160634c528Cc3D2926d9807104FA3157305",
+     "decimals": "18",
+     "poolBalance": "303392713596597036245844",
+     "usdPrice": 1.4271262725282123
+    }
+   ],
+   "gaugeAddress": "0xbd6d1a33a6fa37379ecc89b6cff7c7d7f8c305ec",
+   "amplificationCoefficient": "1000",
+   "virtualPrice": "1042272734945360892",
+   "totalSupply": "500904525526896428709893",
+   "implementationAddress": "0xDCc91f930b42619377C200BA05b7513f2958b202",
+   "poolUrls": {
+    "swap": [
+     "https://www.curve.finance/dex/ethereum/pools/0x9D8AFD5Ce19A3b948049468188f1De13951A4383",
+     "https://classic.curve.finance/factory-stable-ng-786"
+    ],
+    "deposit": [
+     "https://www.curve.finance/dex/ethereum/pools/0x9D8AFD5Ce19A3b948049468188f1De13951A4383",
+     "https://classic.curve.finance/factory-stable-ng-786/deposit"
+    ],
+    "withdraw": [
+     "https://www.curve.finance/dex/ethereum/pools/0x9D8AFD5Ce19A3b948049468188f1De13951A4383",
+     "https://classic.curve.finance/factory-stable-ng-786/withdraw"
+    ]
+   },
+   "poolId": "factory-stable-ng-786"
+  },
+  {
+   "address": "0x3C0965582dB7A0F660D491aA6174B9438f911c21",
+   "name": "evaUSDC/evaUSDT",
+   "type": "unknown",
+   "registryId": "factory-stable-ng",
+   "tvl": 3871450.5613172427,
+   "volumeUSD": 3747.69,
+   "weeklyApy": 0.01,
+   "totalApy": 0.185,
+   "gaugeCrvApy": [
+    0.175,
+    0.4374
+   ],
+   "priceChange24h": 0.0009,
+   "coins": [
+    "evaUSDT",
+    "evaUSDC"
+   ],
+   "coinsAddresses": [
+    "0x501eBf66d76A96D4FB26ccead42957653e16B8B8",
+    "0x741bD193B6b40f8703d2e116FD1965421f290F58"
+   ],
+   "decimals": [
+    "6",
+    "6"
+   ],
+   "coinsDetailed": [
+    {
+     "symbol": "evaUSDT",
+     "address": "0x501eBf66d76A96D4FB26ccead42957653e16B8B8",
+     "decimals": "6",
+     "poolBalance": "2054808856767",
+     "usdPrice": 0.9969712472281258
+    },
+    {
+     "symbol": "evaUSDC",
+     "address": "0x741bD193B6b40f8703d2e116FD1965421f290F58",
+     "decimals": "6",
+     "poolBalance": "1827633686730",
+     "usdPrice": 0.9973909026771746
+    }
+   ],
+   "gaugeAddress": "0xbe6228125448e40f5dcbb2dbdf7ff3f5721000b4",
+   "amplificationCoefficient": "200",
+   "virtualPrice": "1000082887588288498",
+   "totalSupply": "3882087587181316222524858",
+   "implementationAddress": "0xDCc91f930b42619377C200BA05b7513f2958b202",
+   "poolUrls": {
+    "swap": [
+     "https://www.curve.finance/dex/ethereum/pools/0x3C0965582dB7A0F660D491aA6174B9438f911c21",
+     "https://classic.curve.finance/factory-stable-ng-794"
+    ],
+    "deposit": [
+     "https://www.curve.finance/dex/ethereum/pools/0x3C0965582dB7A0F660D491aA6174B9438f911c21",
+     "https://classic.curve.finance/factory-stable-ng-794/deposit"
+    ],
+    "withdraw": [
+     "https://www.curve.finance/dex/ethereum/pools/0x3C0965582dB7A0F660D491aA6174B9438f911c21",
+     "https://classic.curve.finance/factory-stable-ng-794/withdraw"
+    ]
+   },
+   "poolId": "factory-stable-ng-794"
+  },
+  {
+   "address": "0x104d6a1b97A6CEf88D905d7b865A378d90be932A",
+   "name": "DUSD/frxUSD",
+   "type": "unknown",
+   "registryId": "factory-stable-ng",
+   "tvl": 3386934.992562947,
+   "dailyApy": 0.05,
+   "weeklyApy": 0.02,
+   "totalApy": 1.7959,
+   "gaugeCrvApy": [
+    1.7759,
+    4.4398
+   ],
+   "priceChange24h": 0,
+   "coins": [
+    "frxUSD",
+    "DUSD"
+   ],
+   "coinsAddresses": [
+    "0xCAcd6fd266aF91b8AeD52aCCc382b4e165586E29",
+    "0x63d74d22E689C715a04F2C13962b1f77F443d35b"
+   ],
+   "decimals": [
+    "18",
+    "18"
+   ],
+   "coinsDetailed": [
+    {
+     "symbol": "frxUSD",
+     "address": "0xCAcd6fd266aF91b8AeD52aCCc382b4e165586E29",
+     "decimals": "18",
+     "poolBalance": "1933906739262560459578194",
+     "usdPrice": 0.999832497672697
+    },
+    {
+     "symbol": "DUSD",
+     "address": "0x63d74d22E689C715a04F2C13962b1f77F443d35b",
+     "decimals": "18",
+     "poolBalance": "1453314295836380996610760",
+     "usdPrice": 1.000026072366953
+    }
+   ],
+   "gaugeAddress": "0xa41eb3062fd68b6fa9f11439c86503913806761d",
+   "amplificationCoefficient": "1000",
+   "virtualPrice": "1000207658424065190",
+   "totalSupply": "3386483044555679606293905",
+   "implementationAddress": "0xDCc91f930b42619377C200BA05b7513f2958b202",
+   "poolUrls": {
+    "swap": [
+     "https://www.curve.finance/dex/ethereum/pools/0x104d6a1b97A6CEf88D905d7b865A378d90be932A",
+     "https://classic.curve.finance/factory-stable-ng-838"
+    ],
+    "deposit": [
+     "https://www.curve.finance/dex/ethereum/pools/0x104d6a1b97A6CEf88D905d7b865A378d90be932A",
+     "https://classic.curve.finance/factory-stable-ng-838/deposit"
+    ],
+    "withdraw": [
+     "https://www.curve.finance/dex/ethereum/pools/0x104d6a1b97A6CEf88D905d7b865A378d90be932A",
+     "https://classic.curve.finance/factory-stable-ng-838/withdraw"
+    ]
+   },
+   "poolId": "factory-stable-ng-838"
+  },
+  {
+   "address": "0x7BA89Bc658c07569cfa6d7947adAA80181a24568",
+   "name": "USD3/frxUSD",
+   "type": "unknown",
+   "registryId": "factory-stable-ng",
+   "tvl": 1553139.3277273092,
+   "volumeUSD": 1342696.31,
+   "dailyApy": 21.72,
+   "weeklyApy": 11.83,
+   "totalApy": 17.3339,
+   "gaugeCrvApy": [
+    5.5039,
+    13.7597
+   ],
+   "priceChange24h": 0.5871,
+   "coins": [
+    "frxUSD",
+    "USD3"
+   ],
+   "coinsAddresses": [
+    "0xCAcd6fd266aF91b8AeD52aCCc382b4e165586E29",
+    "0x056B269Eb1f75477a8666ae8C7fE01b64dD55eCc"
+   ],
+   "decimals": [
+    "18",
+    "6"
+   ],
+   "coinsDetailed": [
+    {
+     "symbol": "frxUSD",
+     "address": "0xCAcd6fd266aF91b8AeD52aCCc382b4e165586E29",
+     "decimals": "18",
+     "poolBalance": "162520224829322312554849",
+     "usdPrice": 0.999832497672697
+    },
+    {
+     "symbol": "USD3",
+     "address": "0x056B269Eb1f75477a8666ae8C7fE01b64dD55eCc",
+     "decimals": "6",
+     "poolBalance": "1178297459987",
+     "usdPrice": 1.1802166877532116
+    }
+   ],
+   "gaugeAddress": "0xe73d3f4e660830e7ed4650f881fd7e55350f66f9",
+   "amplificationCoefficient": "1000",
+   "virtualPrice": "1017694864969071100",
+   "totalSupply": "1539902663488423586215613",
+   "implementationAddress": "0xDCc91f930b42619377C200BA05b7513f2958b202",
+   "poolUrls": {
+    "swap": [
+     "https://www.curve.finance/dex/ethereum/pools/0x7BA89Bc658c07569cfa6d7947adAA80181a24568",
+     "https://classic.curve.finance/factory-stable-ng-906"
+    ],
+    "deposit": [
+     "https://www.curve.finance/dex/ethereum/pools/0x7BA89Bc658c07569cfa6d7947adAA80181a24568",
+     "https://classic.curve.finance/factory-stable-ng-906/deposit"
+    ],
+    "withdraw": [
+     "https://www.curve.finance/dex/ethereum/pools/0x7BA89Bc658c07569cfa6d7947adAA80181a24568",
+     "https://classic.curve.finance/factory-stable-ng-906/withdraw"
+    ]
+   },
+   "poolId": "factory-stable-ng-906"
+  },
+  {
+   "address": "0xC6ac08424eE6D1373F03611b96f5Da849594B6D8",
+   "name": "sUSG/reUSD",
+   "type": "unknown",
+   "registryId": "factory-stable-ng",
+   "tvl": 992884.6020058568,
+   "volumeUSD": 45831.33,
+   "dailyApy": 9.27,
+   "weeklyApy": 9.07,
+   "totalApy": 11.9332,
+   "gaugeCrvApy": [
+    2.8632,
+    7.1581
+   ],
+   "priceChange24h": -0.1933,
+   "coins": [
+    "sUSG",
+    "reUSD"
+   ],
+   "coinsAddresses": [
+    "0xF17D6f98A5C6EAA99d149079984119e0A4EF6900",
+    "0x5086bf358635B81D8C47C66d1C8b9E567Db70c72"
+   ],
+   "decimals": [
+    "18",
+    "18"
+   ],
+   "coinsDetailed": [
+    {
+     "symbol": "sUSG",
+     "address": "0xF17D6f98A5C6EAA99d149079984119e0A4EF6900",
+     "decimals": "18",
+     "poolBalance": "759263697878290065957807",
+     "usdPrice": 1.0541597235614422
+    },
+    {
+     "symbol": "reUSD",
+     "address": "0x5086bf358635B81D8C47C66d1C8b9E567Db70c72",
+     "decimals": "18",
+     "poolBalance": "172127886195633961090269",
+     "usdPrice": 1.1183509912011171
+    }
+   ],
+   "gaugeAddress": "0xc58fb163359b8e53c628868ba6c9335d1a6fd16b",
+   "amplificationCoefficient": "500",
+   "virtualPrice": "1047943514047599085",
+   "totalSupply": "951365096707694701232129",
+   "implementationAddress": "0xDCc91f930b42619377C200BA05b7513f2958b202",
+   "poolUrls": {
+    "swap": [
+     "https://www.curve.finance/dex/ethereum/pools/0xC6ac08424eE6D1373F03611b96f5Da849594B6D8",
+     "https://classic.curve.finance/factory-stable-ng-909"
+    ],
+    "deposit": [
+     "https://www.curve.finance/dex/ethereum/pools/0xC6ac08424eE6D1373F03611b96f5Da849594B6D8",
+     "https://classic.curve.finance/factory-stable-ng-909/deposit"
+    ],
+    "withdraw": [
+     "https://www.curve.finance/dex/ethereum/pools/0xC6ac08424eE6D1373F03611b96f5Da849594B6D8",
+     "https://classic.curve.finance/factory-stable-ng-909/withdraw"
+    ]
+   },
+   "poolId": "factory-stable-ng-909"
+  },
+  {
+   "address": "0x6cfD300bF4e3F879ba0C33c800eaA0B54f310578",
+   "name": "sDUSDfrxUSD",
+   "type": "unknown",
+   "registryId": "factory-stable-ng",
+   "tvl": 498106.391268775,
+   "totalApy": 0.0003,
+   "gaugeCrvApy": [
+    0.0003,
+    0.0008
+   ],
+   "priceChange24h": 0,
+   "coins": [
+    "sDUSD",
+    "frxUSD"
+   ],
+   "coinsAddresses": [
+    "0x4E4B899fbc7cda4dE894873B82C0012052f0a019",
+    "0xCAcd6fd266aF91b8AeD52aCCc382b4e165586E29"
+   ],
+   "decimals": [
+    "18",
+    "18"
+   ],
+   "coinsDetailed": [
+    {
+     "symbol": "sDUSD",
+     "address": "0x4E4B899fbc7cda4dE894873B82C0012052f0a019",
+     "decimals": "18",
+     "poolBalance": "249638109077181628510506",
+     "usdPrice": 0.999371487077725
+    },
+    {
+     "symbol": "frxUSD",
+     "address": "0xCAcd6fd266aF91b8AeD52aCCc382b4e165586E29",
+     "decimals": "18",
+     "poolBalance": "248666835242666833869371",
+     "usdPrice": 0.999832497672697
+    }
+   ],
+   "gaugeAddress": "0xf56e9e4351ee8c67176e37aaf7bc4da174f8a633",
+   "amplificationCoefficient": "10",
+   "virtualPrice": "1000495577595778053",
+   "totalSupply": "498303495863685755887648",
+   "implementationAddress": "0xDCc91f930b42619377C200BA05b7513f2958b202",
+   "poolUrls": {
+    "swap": [
+     "https://www.curve.finance/dex/ethereum/pools/0x6cfD300bF4e3F879ba0C33c800eaA0B54f310578",
+     "https://classic.curve.finance/factory-stable-ng-1069"
+    ],
+    "deposit": [
+     "https://www.curve.finance/dex/ethereum/pools/0x6cfD300bF4e3F879ba0C33c800eaA0B54f310578",
+     "https://classic.curve.finance/factory-stable-ng-1069/deposit"
+    ],
+    "withdraw": [
+     "https://www.curve.finance/dex/ethereum/pools/0x6cfD300bF4e3F879ba0C33c800eaA0B54f310578",
+     "https://classic.curve.finance/factory-stable-ng-1069/withdraw"
+    ]
+   },
+   "poolId": "factory-stable-ng-1069"
+  },
+  {
+   "address": "0x123B0134930BD5cF8f26b3E3c621acbc791A294b",
+   "name": "DOLA/SwanUSD",
+   "type": "unknown",
+   "registryId": "factory-stable-ng",
+   "tvl": 2771506.2775674835,
+   "volumeUSD": 33.32,
+   "dailyApy": 0.02,
+   "weeklyApy": 0.46,
+   "totalApy": 7.0284,
+   "gaugeCrvApy": [
+    6.5684,
+    16.4209
+   ],
+   "priceChange24h": -0.0171,
+   "coins": [
+    "DOLA",
+    "SwanUSD"
+   ],
+   "coinsAddresses": [
+    "0x865377367054516e17014CcdED1e7d814EDC9ce4",
+    "0x9BF2B2F57A2968A0E81546Ed50cBbbb7C9d6e05E"
+   ],
+   "decimals": [
+    "18",
+    "18"
+   ],
+   "coinsDetailed": [
+    {
+     "symbol": "DOLA",
+     "address": "0x865377367054516e17014CcdED1e7d814EDC9ce4",
+     "decimals": "18",
+     "poolBalance": "1934512100550360546730508",
+     "usdPrice": 0.9956120123252091
+    },
+    {
+     "symbol": "SwanUSD",
+     "address": "0x9BF2B2F57A2968A0E81546Ed50cBbbb7C9d6e05E",
+     "decimals": "18",
+     "poolBalance": "846036055670690681903349",
+     "usdPrice": 0.9993460522209299
+    }
+   ],
+   "gaugeAddress": "0x9d81d64a0e17d02ea8fd962fa13f4b89146d9a43",
+   "amplificationCoefficient": "250",
+   "virtualPrice": "1000095894316725909",
+   "totalSupply": "2779280312329375853057182",
+   "implementationAddress": "0xDCc91f930b42619377C200BA05b7513f2958b202",
+   "poolUrls": {
+    "swap": [
+     "https://www.curve.finance/dex/ethereum/pools/0x123B0134930BD5cF8f26b3E3c621acbc791A294b",
+     "https://classic.curve.finance/factory-stable-ng-1083"
+    ],
+    "deposit": [
+     "https://www.curve.finance/dex/ethereum/pools/0x123B0134930BD5cF8f26b3E3c621acbc791A294b",
+     "https://classic.curve.finance/factory-stable-ng-1083/deposit"
+    ],
+    "withdraw": [
+     "https://www.curve.finance/dex/ethereum/pools/0x123B0134930BD5cF8f26b3E3c621acbc791A294b",
+     "https://classic.curve.finance/factory-stable-ng-1083/withdraw"
+    ]
+   },
+   "poolId": "factory-stable-ng-1083"
+  }
+ ]
+}

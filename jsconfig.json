@@ -1,0 +1,4 @@
+{
+  "compilerOptions": { "checkJs": true, "module": "NodeNext", "moduleResolution": "NodeNext", "target": "ES2024", "strict": false, "noEmit": true },
+  "include": ["src/**/*.js"]
+}

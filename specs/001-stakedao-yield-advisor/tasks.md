@@ -25,12 +25,12 @@ description: "Task list for StakeDao Yield Advisor"
 
 **Purpose**: инициализация проекта Node.js 26 LTS
 
-- [ ] T001 Создать `package.json` (type: module, engines node >=26, scripts: `start`, `cycle`, `test`, `test:live`, `lint`, `build:webapp`, `fixtures:record`) и структуру каталогов `src/{config,db,lib,sources,domain,chain,research,pipeline,bot,web,scheduler}`, `tests/{fixtures,unit,contract,integration,live}`, `webapp/`, `deploy/` по plan.md
-- [ ] T002 Установить зависимости: fastify, @fastify/static, grammy, viem, @ensofinance/sdk, zod, croner, pino, yaml; dev: eslint, @eslint/js, prettier, c8 — в `package.json`
-- [ ] T003 [P] Настроить ESLint (flat config) и Prettier в `eslint.config.js`, `.prettierrc`; `// @ts-check` + `jsconfig.json` для проверки JSDoc
-- [ ] T004 [P] Создать `.gitignore` (`.env`, `data/`, `node_modules/`, `web/public/`), `.env.example` со всеми переменными из contracts/config.md без значений
-- [ ] T005 [P] Создать `config.yaml` с параметрами из contracts/config.md (min_pharos_grade "C+")
-- [ ] T006 [P] Создать каркас `webapp/` (Vite, `webapp/vite.config.js` с outDir `../src/web/public`, `webapp/index.html`, `webapp/src/main.js`) и скрипт `build:webapp`
+- [X] T001 Создать `package.json` (type: module, engines node >=26, scripts: `start`, `cycle`, `test`, `test:live`, `lint`, `build:webapp`, `fixtures:record`) и структуру каталогов `src/{config,db,lib,sources,domain,chain,research,pipeline,bot,web,scheduler}`, `tests/{fixtures,unit,contract,integration,live}`, `webapp/`, `deploy/` по plan.md
+- [X] T002 Установить зависимости: fastify, @fastify/static, grammy, viem, @ensofinance/sdk, zod, croner, pino, yaml; dev: eslint, @eslint/js, prettier, c8 — в `package.json`
+- [X] T003 [P] Настроить ESLint (flat config) и Prettier в `eslint.config.js`, `.prettierrc`; `// @ts-check` + `jsconfig.json` для проверки JSDoc
+- [X] T004 [P] Создать `.gitignore` (`.env`, `data/`, `node_modules/`, `web/public/`), `.env.example` со всеми переменными из contracts/config.md без значений
+- [X] T005 [P] Создать `config.yaml` с параметрами из contracts/config.md (min_pharos_grade "C+")
+- [X] T006 [P] Создать каркас `webapp/` (Vite, `webapp/vite.config.js` с outDir `../src/web/public`, `webapp/index.html`, `webapp/src/main.js`) и скрипт `build:webapp`
 
 ---
 
@@ -42,30 +42,30 @@ description: "Task list for StakeDao Yield Advisor"
 
 ### Тесты фундамента (пишутся первыми, должны падать)
 
-- [ ] T007 [P] Юнит-тест загрузки конфига (обязательные переменные, ошибка с именем переменной без значения, zod-валидация config.yaml) в `tests/unit/config.test.js`
-- [ ] T008 [P] Юнит-тест HTTP-клиента: 4 повтора на сеть/429/5xx с паузой 2–8 с, без повтора на 4xx, таймаут — в `tests/unit/http.test.js` (undici MockAgent)
-- [ ] T009 [P] Юнит-тест шкалы оценок Pharos (A+ > … > F > NR, сравнение, «*» для partialEvidence) в `tests/unit/grades.test.js`
-- [ ] T010 [P] Тест миграций БД в памяти: все таблицы data-model.md создаются, повторный запуск идемпотентен — `tests/unit/db.test.js`
+- [X] T007 [P] Юнит-тест загрузки конфига (обязательные переменные, ошибка с именем переменной без значения, zod-валидация config.yaml) в `tests/unit/config.test.js`
+- [X] T008 [P] Юнит-тест HTTP-клиента: 4 повтора на сеть/429/5xx с паузой 2–8 с, без повтора на 4xx, таймаут — в `tests/unit/http.test.js` (undici MockAgent)
+- [X] T009 [P] Юнит-тест шкалы оценок Pharos (A+ > … > F > NR, сравнение, «*» для partialEvidence) в `tests/unit/grades.test.js`
+- [X] T010 [P] Тест миграций БД в памяти: все таблицы data-model.md создаются, повторный запуск идемпотентен — `tests/unit/db.test.js`
 
 ### Реализация фундамента
 
-- [ ] T011 Реализовать загрузку `.env` + `config.yaml` со схемой zod в `src/config/index.js` (переменные из contracts/config.md; Settings по умолчанию из data-model.md Settings)
-- [ ] T012 [P] Реализовать логгер pino с маскированием секретов в `src/lib/log.js`
-- [ ] T013 [P] Реализовать HTTP-клиент на fetch с повторами/бэкоффом/таймаутами и результатом `{data, source, fetched_at, status}` в `src/lib/http.js`
-- [ ] T014 [P] Реализовать утилиты адресов (lowercase, checksum-валидация через viem) и времени UTC/эпох Curve (четверг 00:00 UTC) в `src/lib/addresses.js`, `src/lib/time.js`
-- [ ] T015 [P] Реализовать шкалу и сравнение оценок Pharos в `src/domain/grades.js` (data-model.md RiskAssessment.worst_grade)
-- [ ] T016 Создать SQL-миграции всех сущностей data-model.md (Run, Vault, YieldSnapshot, GaugeRewards, RiskAssessment, Wallet, Position, SwapQuote, Proposal, ResearchSummary, Execution, Settings) в `src/db/migrations/001_init.sql`; типы по data-model.md (wei — TEXT, USD/доли — REAL, время — INTEGER)
-- [ ] T017 Реализовать подключение `node:sqlite`, раннер миграций и интерфейс репозиториев (с возможностью замены на better-sqlite3) в `src/db/index.js`
-- [ ] T018 [P] Реализовать репозиторий Run со статусами `running → complete | incomplete | failed` и полем `sources` (data-model.md Run.status, Run.sources) в `src/db/runs.js`
-- [ ] T019 [P] Реализовать репозиторий Settings с начальными значениями из config.yaml и валидацией диапазонов (data-model.md Settings) в `src/db/settings.js`
-- [ ] T020 Скрипт записи фикстур с живых API (обрезка до 20 записей на источник, без секретов) в `scripts/record-fixtures.js`; записать фикстуры всех источников contracts/external-sources.md в `tests/fixtures/`
-- [ ] T021 [P] Контрактный тест Pharos на фикстуре в `tests/contract/pharos.test.js`
-- [ ] T022 [P] Контрактный тест сопоставления адрес → pharos.id (llama.box ratings cache) в `tests/contract/llamabox-ratings.test.js`
-- [ ] T023 [P] Контрактный тест цен DefiLlama (ETH, CRV) в `tests/contract/defillama-prices.test.js`
-- [ ] T024 [P] Реализовать клиент Pharos (`safety-grades`, TTL 2 ч) в `src/sources/pharos.js`
-- [ ] T025 [P] Реализовать клиент сопоставления адрес → pharos.id в `src/sources/llamabox.js` (функция `loadRatingsMap`)
-- [ ] T026 [P] Реализовать клиент цен и hacks DefiLlama в `src/sources/defillama.js`
-- [ ] T027 Реализовать viem-клиент (основной + запасной RPC, multicall3) и оценку газа (`eth_feeHistory`) в `src/chain/client.js`, `src/chain/gas.js`
+- [X] T011 Реализовать загрузку `.env` + `config.yaml` со схемой zod в `src/config/index.js` (переменные из contracts/config.md; Settings по умолчанию из data-model.md Settings)
+- [X] T012 [P] Реализовать логгер pino с маскированием секретов в `src/lib/log.js`
+- [X] T013 [P] Реализовать HTTP-клиент на fetch с повторами/бэкоффом/таймаутами и результатом `{data, source, fetched_at, status}` в `src/lib/http.js`
+- [X] T014 [P] Реализовать утилиты адресов (lowercase, checksum-валидация через viem) и времени UTC/эпох Curve (четверг 00:00 UTC) в `src/lib/addresses.js`, `src/lib/time.js`
+- [X] T015 [P] Реализовать шкалу и сравнение оценок Pharos в `src/domain/grades.js` (data-model.md RiskAssessment.worst_grade)
+- [X] T016 Создать SQL-миграции всех сущностей data-model.md (Run, Vault, YieldSnapshot, GaugeRewards, RiskAssessment, Wallet, Position, SwapQuote, Proposal, ResearchSummary, Execution, Settings) в `src/db/migrations/001_init.sql`; типы по data-model.md (wei — TEXT, USD/доли — REAL, время — INTEGER)
+- [X] T017 Реализовать подключение `node:sqlite`, раннер миграций и интерфейс репозиториев (с возможностью замены на better-sqlite3) в `src/db/index.js`
+- [X] T018 [P] Реализовать репозиторий Run со статусами `running → complete | incomplete | failed` и полем `sources` (data-model.md Run.status, Run.sources) в `src/db/runs.js`
+- [X] T019 [P] Реализовать репозиторий Settings с начальными значениями из config.yaml и валидацией диапазонов (data-model.md Settings) в `src/db/settings.js`
+- [X] T020 Скрипт записи фикстур с живых API (обрезка до 20 записей на источник, без секретов) в `scripts/record-fixtures.js`; записать фикстуры всех источников contracts/external-sources.md в `tests/fixtures/`
+- [X] T021 [P] Контрактный тест Pharos на фикстуре в `tests/contract/pharos.test.js`
+- [X] T022 [P] Контрактный тест сопоставления адрес → pharos.id (llama.box ratings cache) в `tests/contract/llamabox-ratings.test.js`
+- [X] T023 [P] Контрактный тест цен DefiLlama (ETH, CRV) в `tests/contract/defillama-prices.test.js`
+- [X] T024 [P] Реализовать клиент Pharos (`safety-grades`, TTL 2 ч) в `src/sources/pharos.js`
+- [X] T025 [P] Реализовать клиент сопоставления адрес → pharos.id в `src/sources/llamabox.js` (функция `loadRatingsMap`)
+- [X] T026 [P] Реализовать клиент цен и hacks DefiLlama в `src/sources/defillama.js`
+- [X] T027 Реализовать viem-клиент (основной + запасной RPC, multicall3) и оценку газа (`eth_feeHistory`) в `src/chain/client.js`, `src/chain/gas.js`
 - [ ] T028 Реализовать точку входа: конфиг → БД → (планировщик, бот, HTTP подключаются в историях) и `GET /healthz` по contracts/http-api.md в `src/index.js`, `src/web/server.js`
 
 **Checkpoint**: фундамент готов, `npm test` зелёный

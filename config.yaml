@@ -1,0 +1,33 @@
+# Параметры приложения (не секреты). Схема — src/config/schema.js, контракт — specs/001-stakedao-yield-advisor/contracts/config.md
+schedule:
+  hourly: "5 * * * *"
+  epoch_forecast: "0 20 * * 3"   # среда 20:00 UTC
+  epoch_actual: "30 0 * * 4"
+ttl_minutes: { pharos: 120, default: 120, quote: 2 }
+universe:
+  chain_id: 1
+  min_tvl_usd: 500000
+  stable_only: true
+  position_usd: 10000            # депозит по умолчанию для APY на вход в рейтинге
+risk:
+  min_pharos_grade: "C+"
+  block_flags: [depeg, killed_gauge, paused, hack_recent]
+  source_mismatch_pp: 0.005      # 0,5 п.п. расхождения StakeDao vs llama.box
+  rewards_spike_share: 0.7       # доля временных наград, выше — флаг
+  tvl_drop_14d: -0.3
+  new_pool_days: 14
+rule:
+  max_payback_days: 2
+  apy_tolerance: 0.005
+  min_swap_profit_usd: 5
+  max_price_impact: 0.003
+  slippage_bps: 30
+  top_n_candidates: 5
+  dedupe_hours: 24
+research:
+  lookback_days: 14
+  cache_hours: 12
+  model: "openai/gpt-5-mini:online"
+sources:
+  required: [stakedao, pharos, curve_gauges, llamabox_or_curve_pools, ratings_map, prices]
+  optional: [llamabox_stakedao, votemarket, paladin, llamabox_extras, defillama_hacks]

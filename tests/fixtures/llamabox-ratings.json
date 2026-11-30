@@ -1,0 +1,2579 @@
+{
+ "generated_at": "2026-11-30T12:18:12.866054Z",
+ "tokens": {
+  "0x00000000efe302beaa2b3e6e1b18d08d69a9012a": {
+   "address": "0x00000000efe302beaa2b3e6e1b18d08d69a9012a",
+   "symbol": "AUSD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "ausd-agora",
+    "grade": "B+"
+   }
+  },
+  "0x056b269eb1f75477a8666ae8c7fe01b64dd55ecc": {
+   "address": "0x056b269eb1f75477a8666ae8c7fe01b64dd55ecc",
+   "symbol": "USD3",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "usd3-3jane",
+    "grade": "C-"
+   }
+  },
+  "0x056fd409e1d7a124bd7017459dfea2f387b6d5cd": {
+   "address": "0x056fd409e1d7a124bd7017459dfea2f387b6d5cd",
+   "symbol": "GUSD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "gusd-gemini",
+    "grade": "B+"
+   }
+  },
+  "0x0655977feb2f289a4ab78af67bab0d17aab84367": {
+   "address": "0x0655977feb2f289a4ab78af67bab0d17aab84367",
+   "symbol": "scrvUSD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "scrvusd-curve",
+    "grade": "C"
+   }
+  },
+  "0x0a1a1a107e45b7ced86833863f482bc5f4ed82ef": {
+   "address": "0x0a1a1a107e45b7ced86833863f482bc5f4ed82ef",
+   "symbol": "USDai",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "usdai-usd-ai",
+    "grade": "B"
+   }
+  },
+  "0x0b2b2b2076d95dda7817e785989fe353fe955ef9": {
+   "address": "0x0b2b2b2076d95dda7817e785989fe353fe955ef9",
+   "symbol": "sUSDai",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "susdai-usd-ai",
+    "grade": "C-"
+   }
+  },
+  "0x0b57b7333c43fe900d17a81bddc67c88c825afd6": {
+   "address": "0x0b57b7333c43fe900d17a81bddc67c88c825afd6",
+   "symbol": "SDLR",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "sdlr-doma",
+    "grade": "D"
+   }
+  },
+  "0x0cb6d03b0ac88a463f67b7ad99f9f3ec4678092e": {
+   "address": "0x0cb6d03b0ac88a463f67b7ad99f9f3ec4678092e",
+   "symbol": "SOFID",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "sofid-sofi",
+    "grade": "C+"
+   }
+  },
+  "0x0dc4f92879b7670e5f4e4e6e3c801d229129d90d": {
+   "address": "0x0dc4f92879b7670e5f4e4e6e3c801d229129d90d",
+   "symbol": "WARS",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "wars-argentine-peso",
+    "grade": "D"
+   }
+  },
+  "0x123ffe0a3c62878dcbee2742227dc8990058d9e1": {
+   "address": "0x123ffe0a3c62878dcbee2742227dc8990058d9e1",
+   "symbol": "XAGm",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "xagm-matrixdock",
+    "grade": "D"
+   }
+  },
+  "0x14913815bcfde78baead2111f463d038ac9c2949": {
+   "address": "0x14913815bcfde78baead2111f463d038ac9c2949",
+   "symbol": "eUSD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "eusd-telcoin",
+    "grade": "C"
+   }
+  },
+  "0x14dab79fd7b7b3f748d434812fd6a9aac460ea52": {
+   "address": "0x14dab79fd7b7b3f748d434812fd6a9aac460ea52",
+   "symbol": "KAU",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "kau-kinesis",
+    "grade": "D"
+   }
+  },
+  "0x18f52b3fb465118731d9e0d276d4eb3599d57596": {
+   "address": "0x18f52b3fb465118731d9e0d276d4eb3599d57596",
+   "symbol": "AID",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "aid-gaib",
+    "grade": "D"
+   }
+  },
+  "0x19ebd191f7a24ece672ba13a302212b5ef7f35cb": {
+   "address": "0x19ebd191f7a24ece672ba13a302212b5ef7f35cb",
+   "symbol": "YUSD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "yusd-yieldfi",
+    "grade": "C-"
+   }
+  },
+  "0x1cfa5641c01406ab8ac350ded7d735ec41298372": {
+   "address": "0x1cfa5641c01406ab8ac350ded7d735ec41298372",
+   "symbol": "CJPY",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "cjpy-yamato",
+    "grade": "C"
+   }
+  },
+  "0x23238f20b894f29041f48d88ee91131c395aaa71": {
+   "address": "0x23238f20b894f29041f48d88ee91131c395aaa71",
+   "symbol": "USDAT",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "usdat-saturn",
+    "grade": "B-"
+   }
+  },
+  "0x23f5e9c35820f4bab695ac1f19c203cc3f8e1e11": {
+   "address": "0x23f5e9c35820f4bab695ac1f19c203cc3f8e1e11",
+   "symbol": "skyMoneyUsdtSavings",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "skymoneyusdtsavings-sky",
+    "grade": "C+"
+   }
+  },
+  "0x273da948aca9261043fbdb2a857bc255ecc29012": {
+   "address": "0x273da948aca9261043fbdb2a857bc255ecc29012",
+   "symbol": "fLiteUSD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "fliteusd-fluid",
+    "grade": "C+"
+   }
+  },
+  "0x27f6c8289550fce67f6b50bed1f519966afe5287": {
+   "address": "0x27f6c8289550fce67f6b50bed1f519966afe5287",
+   "symbol": "tGBP",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "tgbp-tokenised",
+    "grade": "C+"
+   }
+  },
+  "0x2a8e1e676ec238d8a992307b495b45b3feaa5e86": {
+   "address": "0x2a8e1e676ec238d8a992307b495b45b3feaa5e86",
+   "symbol": "OUSD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "ousd-origin-protocol",
+    "grade": "B-"
+   }
+  },
+  "0x356b8d89c1e1239cbbb9de4815c39a1474d5ba7d": {
+   "address": "0x356b8d89c1e1239cbbb9de4815c39a1474d5ba7d",
+   "symbol": "syrupUSDT",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "syrupusdt-maple",
+    "grade": "C"
+   }
+  },
+  "0x35d8949372d46b7a3d5a56006ae77b215fc69bc0": {
+   "address": "0x35d8949372d46b7a3d5a56006ae77b215fc69bc0",
+   "symbol": "bUSD0",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "busd0-usual",
+    "grade": "D"
+   }
+  },
+  "0x38eeb52f0771140d10c4e9a9a72349a329fe8a6a": {
+   "address": "0x38eeb52f0771140d10c4e9a9a72349a329fe8a6a",
+   "symbol": "apyUSD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "apyusd-apyx",
+    "grade": "F"
+   }
+  },
+  "0x399b29975cbe313c56269cd5097f5ae097fa2741": {
+   "address": "0x399b29975cbe313c56269cd5097f5ae097fa2741",
+   "symbol": "USDSM",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "usdsm-stable-mint",
+    "grade": "C"
+   }
+  },
+  "0x3c89cd1884e7bef73ca3ef08d2ef6ec338fd8e49": {
+   "address": "0x3c89cd1884e7bef73ca3ef08d2ef6ec338fd8e49",
+   "symbol": "EUR0",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "eur0-usual",
+    "grade": "C"
+   }
+  },
+  "0x3d7d6fdf07ee548b939a80edbc9b2256d0cdc003": {
+   "address": "0x3d7d6fdf07ee548b939a80edbc9b2256d0cdc003",
+   "symbol": "srUSDe",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "srusde-strata",
+    "grade": "D"
+   }
+  },
+  "0x3fa142dd3f384414e05e71ad0939274edc82ec0a": {
+   "address": "0x3fa142dd3f384414e05e71ad0939274edc82ec0a",
+   "symbol": "QCAD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "qcad-stablecorp",
+    "grade": "C-"
+   }
+  },
+  "0x437cc33344a0b27a429f795ff6b469c72698b291": {
+   "address": "0x437cc33344a0b27a429f795ff6b469c72698b291",
+   "symbol": "wM",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "wm-m0",
+    "grade": "D"
+   }
+  },
+  "0x4933a85b5b5466fbaf179f72d3de273c287ec2c2": {
+   "address": "0x4933a85b5b5466fbaf179f72d3de273c287ec2c2",
+   "symbol": "EURAU",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "eurau-allunity",
+    "grade": "C"
+   }
+  },
+  "0x4c1b46adb8877e389171ec6ef67b385094c0afad": {
+   "address": "0x4c1b46adb8877e389171ec6ef67b385094c0afad",
+   "symbol": "tBRL",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "tbrl-tenbin",
+    "grade": "C-"
+   }
+  },
+  "0x4ce1ac8f43e0e5bd7a346a98af777bf8fbea1981": {
+   "address": "0x4ce1ac8f43e0e5bd7a346a98af777bf8fbea1981",
+   "symbol": "earnUSD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "earnusd-lido",
+    "grade": "D"
+   }
+  },
+  "0x4cf5920df52f5b1f246e2e38e1786ae1cf03ecf5": {
+   "address": "0x4cf5920df52f5b1f246e2e38e1786ae1cf03ecf5",
+   "symbol": "USDGO",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "usdgo-osl",
+    "grade": "C+"
+   }
+  },
+  "0x4ef53d2caa51c447fdfeeedee8f07fd1962c9ee6": {
+   "address": "0x4ef53d2caa51c447fdfeeedee8f07fd1962c9ee6",
+   "symbol": "KPK_USDC_Prime",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "kpkusdcprime-kpk",
+    "grade": "C+"
+   }
+  },
+  "0x4f34c8b3b5fb6d98da888f0fea543d4d9c9f2ebe": {
+   "address": "0x4f34c8b3b5fb6d98da888f0fea543d4d9c9f2ebe",
+   "symbol": "WPEN",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "wpen-ripio",
+    "grade": "D"
+   }
+  },
+  "0x4f604735c1cf31399c6e711d5962b2b3e0225ad3": {
+   "address": "0x4f604735c1cf31399c6e711d5962b2b3e0225ad3",
+   "symbol": "USDGLO",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "usdglo-glo",
+    "grade": "C"
+   }
+  },
+  "0x4f827a63755855cdf3e8f3bcd20265c833f15033": {
+   "address": "0x4f827a63755855cdf3e8f3bcd20265c833f15033",
+   "symbol": "stkGHO.v1",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "stkgho-umbrella-aave",
+    "grade": "C"
+   }
+  },
+  "0x4f8e5de400de08b164e7421b3ee387f461becd1a": {
+   "address": "0x4f8e5de400de08b164e7421b3ee387f461becd1a",
+   "symbol": "USDD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "usdd-tron-dao-reserve",
+    "grade": "C+"
+   }
+  },
+  "0x5086bf358635b81d8c47c66d1c8b9e567db70c72": {
+   "address": "0x5086bf358635b81d8c47c66d1c8b9e567db70c72",
+   "symbol": "reUSD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "reusd-re-protocol",
+    "grade": "C-"
+   }
+  },
+  "0x50bd66d59911f5e086ec87ae43c811e0d059dd11": {
+   "address": "0x50bd66d59911f5e086ec87ae43c811e0d059dd11",
+   "symbol": "sBOLD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "sbold-k3-capital",
+    "grade": "F"
+   }
+  },
+  "0x52c66b5e7f8fde20843de900c5c8b4b0f23708a0": {
+   "address": "0x52c66b5e7f8fde20843de900c5c8b4b0f23708a0",
+   "symbol": "AZND",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "aznd-mu-digital",
+    "grade": null
+   }
+  },
+  "0x530824da86689c9c17cdc2871ff29b058345b44a": {
+   "address": "0x530824da86689c9c17cdc2871ff29b058345b44a",
+   "symbol": "STBT",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "stbt-matrixdock",
+    "grade": "D"
+   }
+  },
+  "0x5377680b5986296aa4f9e684e5315a4f24832e56": {
+   "address": "0x5377680b5986296aa4f9e684e5315a4f24832e56",
+   "symbol": "invUSD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "invusd-inverse-finance",
+    "grade": "C+"
+   }
+  },
+  "0x5422374b27757da72d5265cc745ea906e0446634": {
+   "address": "0x5422374b27757da72d5265cc745ea906e0446634",
+   "symbol": "USDCV",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "usdcv-societe-generale-forge",
+    "grade": "A-"
+   }
+  },
+  "0x557ab1e003951a73c12d16f0fea8490e39c33c35": {
+   "address": "0x557ab1e003951a73c12d16f0fea8490e39c33c35",
+   "symbol": "sreUSD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "sreusd-resupply",
+    "grade": "D"
+   }
+  },
+  "0x55c1b6e461a6334b567baf0feb5d728715446f05": {
+   "address": "0x55c1b6e461a6334b567baf0feb5d728715446f05",
+   "symbol": "pendleUSDC",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "pendleusdc-pendle",
+    "grade": "C+"
+   }
+  },
+  "0x56ba8b58b7d1f6d384a1c4dd553f39ebc8741b8e": {
+   "address": "0x56ba8b58b7d1f6d384a1c4dd553f39ebc8741b8e",
+   "symbol": "KAG",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "kag-kinesis",
+    "grade": "D"
+   }
+  },
+  "0x57ab1e0003f623289cd798b1824be09a793e4bec": {
+   "address": "0x57ab1e0003f623289cd798b1824be09a793e4bec",
+   "symbol": "REUSD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "reusd-resupply",
+    "grade": "C-"
+   }
+  },
+  "0x5e817f2abccb9095585d26c2a3ce234a440574fc": {
+   "address": "0x5e817f2abccb9095585d26c2a3ce234a440574fc",
+   "symbol": "FRNT",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "frnt-wyoming",
+    "grade": "C"
+   }
+  },
+  "0x5f7827fdeb7c20b443265fc2f40845b715385ff2": {
+   "address": "0x5f7827fdeb7c20b443265fc2f40845b715385ff2",
+   "symbol": "EURCV",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "eurcv-societe-generale-forge",
+    "grade": "A-"
+   }
+  },
+  "0x5fa487bca6158c64046b2813623e20755091da0b": {
+   "address": "0x5fa487bca6158c64046b2813623e20755091da0b",
+   "symbol": "thBILL",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "thbill-theo",
+    "grade": "D"
+   }
+  },
+  "0x61d450a098b6a7f69fc4b98ce68198fe59768651": {
+   "address": "0x61d450a098b6a7f69fc4b98ce68198fe59768651",
+   "symbol": "WCLP",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "wclp-ripio",
+    "grade": "D"
+   }
+  },
+  "0x63d74d22e689c715a04f2c13962b1f77f443d35b": {
+   "address": "0x63d74d22e689c715a04f2c13962b1f77f443d35b",
+   "symbol": "DUSD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "dusd-alto",
+    "grade": "B-"
+   }
+  },
+  "0x69af64f409c08e9076bf7f3ed9db3a7409717161": {
+   "address": "0x69af64f409c08e9076bf7f3ed9db3a7409717161",
+   "symbol": "XGZ",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "xgz-goldzip",
+    "grade": "D"
+   }
+  },
+  "0x69f6d4d4813f8e2e618dae7572e04b6d5329e207": {
+   "address": "0x69f6d4d4813f8e2e618dae7572e04b6d5329e207",
+   "symbol": "DOC",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "doc-money-on-chain",
+    "grade": "B-"
+   }
+  },
+  "0x6bede1c6009a78c222d9bdb7974bb67847fdb68c": {
+   "address": "0x6bede1c6009a78c222d9bdb7974bb67847fdb68c",
+   "symbol": "USBD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "usbd-bima",
+    "grade": "C"
+   }
+  },
+  "0x6dc58a0fdfc8d694e571dc59b9a52eeea780e6bf": {
+   "address": "0x6dc58a0fdfc8d694e571dc59b9a52eeea780e6bf",
+   "symbol": "senRLUSDv2",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "senrlusdv2-sentora",
+    "grade": "B-"
+   }
+  },
+  "0x6fa0be17e4bea2fcfa22ef89bf8ac9aab0ab0fc9": {
+   "address": "0x6fa0be17e4bea2fcfa22ef89bf8ac9aab0ab0fc9",
+   "symbol": "A7A5",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "a7a5-old-vector",
+    "grade": "D"
+   }
+  },
+  "0x71ffb6a81786ec285d429d531cf655107b9d878d": {
+   "address": "0x71ffb6a81786ec285d429d531cf655107b9d878d",
+   "symbol": "gUSDTq",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "gusdtq-galaxy",
+    "grade": "C+"
+   }
+  },
+  "0x7743e50f534a7f9f1791dde7dcd89f7783eefc39": {
+   "address": "0x7743e50f534a7f9f1791dde7dcd89f7783eefc39",
+   "symbol": "fxSAVE",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "fxsave-f-x-protocol",
+    "grade": "C"
+   }
+  },
+  "0x77a31a47e8a1dce18cb1772ae1c2157fa080cfde": {
+   "address": "0x77a31a47e8a1dce18cb1772ae1c2157fa080cfde",
+   "symbol": "xGLD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "xgld-unitas",
+    "grade": "D"
+   }
+  },
+  "0x7c135549504245b5eae64fc0e99fa5ebabb8e35d": {
+   "address": "0x7c135549504245b5eae64fc0e99fa5ebabb8e35d",
+   "symbol": "FIDD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "fidd-fidelity",
+    "grade": "A"
+   }
+  },
+  "0x7cbcfc4f64be199ede6db1d916ddcdb69f666b57": {
+   "address": "0x7cbcfc4f64be199ede6db1d916ddcdb69f666b57",
+   "symbol": "senPYUSDmWIN",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "senpyusdmwin-sentora",
+    "grade": "C+"
+   }
+  },
+  "0x7e2ac793f3e692f388e66c7dc28f739d13b0b71a": {
+   "address": "0x7e2ac793f3e692f388e66c7dc28f739d13b0b71a",
+   "symbol": "GGBR",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "ggbr-goldfish-gold",
+    "grade": "D"
+   }
+  },
+  "0x80ac24aa929eaf5013f6436cda2a7ba190f5cc0b": {
+   "address": "0x80ac24aa929eaf5013f6436cda2a7ba190f5cc0b",
+   "symbol": "syrupUSDC",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "syrupusdc-maple",
+    "grade": "C"
+   }
+  },
+  "0x8381a156958711e230f325428b5eb4b6555c75d9": {
+   "address": "0x8381a156958711e230f325428b5eb4b6555c75d9",
+   "symbol": "senPYUSDPST",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "senpyusdpst-sentora",
+    "grade": "C+"
+   }
+  },
+  "0x83f20f44975d03b1b09e64809b757c47f942beea": {
+   "address": "0x83f20f44975d03b1b09e64809b757c47f942beea",
+   "symbol": "sDAI",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "sdai-sky",
+    "grade": "B-"
+   }
+  },
+  "0x866a2bf4e572cbcf37d5071a7a58503bfb36be1b": {
+   "address": "0x866a2bf4e572cbcf37d5071a7a58503bfb36be1b",
+   "symbol": "M",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "m-m0",
+    "grade": "C-"
+   }
+  },
+  "0x86856814e74456893cfc8946bedcbb472b5fa856": {
+   "address": "0x86856814e74456893cfc8946bedcbb472b5fa856",
+   "symbol": "GLDT",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "gldt-gold-dao",
+    "grade": "C+"
+   }
+  },
+  "0x88887be419578051ff9f4eb6c858a951921d8888": {
+   "address": "0x88887be419578051ff9f4eb6c858a951921d8888",
+   "symbol": "stcUSD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "stcusd-cap",
+    "grade": "C+"
+   }
+  },
+  "0x8a1d45e102e886510e891d2ec656a708991e2d76": {
+   "address": "0x8a1d45e102e886510e891d2ec656a708991e2d76",
+   "symbol": "WCOP",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "wcop-ripio",
+    "grade": "D"
+   }
+  },
+  "0x8d015afcb6f437010653352eb1e58152c4e23734": {
+   "address": "0x8d015afcb6f437010653352eb1e58152c4e23734",
+   "symbol": "tMXN",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "tmxn-tenbin",
+    "grade": "C-"
+   }
+  },
+  "0x8df723295214ea6f21026eeeb4382d475f146f9f": {
+   "address": "0x8df723295214ea6f21026eeeb4382d475f146f9f",
+   "symbol": "EURQ",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "eurq-quantoz",
+    "grade": "C+"
+   }
+  },
+  "0x91600e31fbedc72433d4a57f16639cfe661be7d8": {
+   "address": "0x91600e31fbedc72433d4a57f16639cfe661be7d8",
+   "symbol": "gUSDCq",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "gusdcq-galaxy",
+    "grade": "B-"
+   }
+  },
+  "0x98a878b1cd98131b271883b390f68d2c90674665": {
+   "address": "0x98a878b1cd98131b271883b390f68d2c90674665",
+   "symbol": "apxUSD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "apxusd-apyx",
+    "grade": "F"
+   }
+  },
+  "0x99cd4ec3f88a45940936f469e4bb72a2a701eeb9": {
+   "address": "0x99cd4ec3f88a45940936f469e4bb72a2a701eeb9",
+   "symbol": "stUSDS",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "stusds-sky",
+    "grade": "C-"
+   }
+  },
+  "0x9be9294722f8aad37b11a9792be2c782182cafa2": {
+   "address": "0x9be9294722f8aad37b11a9792be2c782182cafa2",
+   "symbol": "eEARN",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "eearn-ember",
+    "grade": "C-"
+   }
+  },
+  "0x9bf2b2f57a2968a0e81546ed50cbbbb7c9d6e05e": {
+   "address": "0x9bf2b2f57a2968a0e81546ed50cbbbb7c9d6e05e",
+   "symbol": "swanUSD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "swanusd-swan",
+    "grade": "B"
+   }
+  },
+  "0x9cf12ccd6020b6888e4d4c4e4c7aca33c1eb91f8": {
+   "address": "0x9cf12ccd6020b6888e4d4c4e4c7aca33c1eb91f8",
+   "symbol": "USDaf",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "usdaf-asymmetry",
+    "grade": "B-"
+   }
+  },
+  "0x9d1a7a3191102e9f900faa10540837ba84dcbae7": {
+   "address": "0x9d1a7a3191102e9f900faa10540837ba84dcbae7",
+   "symbol": "EURI",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "euri-banking-circle",
+    "grade": "C-"
+   }
+  },
+  "0x9d39a5de30e57443bff2a8307a4256c8797a3497": {
+   "address": "0x9d39a5de30e57443bff2a8307a4256c8797a3497",
+   "symbol": "sUSDe",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "susde-ethena",
+    "grade": "C-"
+   }
+  },
+  "0x9f13a262ac5be07a8e6eac09d01daf00be5e0fce": {
+   "address": "0x9f13a262ac5be07a8e6eac09d01daf00be5e0fce",
+   "symbol": "STT",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "stt-silvertimes",
+    "grade": "C-"
+   }
+  },
+  "0x9f4330700a36b29952869fac9b33f45eedd8a3d8": {
+   "address": "0x9f4330700a36b29952869fac9b33f45eedd8a3d8",
+   "symbol": "yBOLD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "ybold-yearn",
+    "grade": "B"
+   }
+  },
+  "0x9f6714c302ffe3c3bafaf2ccb44201ff64f6371c": {
+   "address": "0x9f6714c302ffe3c3bafaf2ccb44201ff64f6371c",
+   "symbol": "FUSD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "fusd-finchain",
+    "grade": "D"
+   }
+  },
+  "0x9f6f3991d525015a6f8caf062c83b62fd3ac4436": {
+   "address": "0x9f6f3991d525015a6f8caf062c83b62fd3ac4436",
+   "symbol": "OUSD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "ousd-open-standard",
+    "grade": "C+"
+   }
+  },
+  "0xa038a26bf960451b8ce75ec4c92013c6307f8e4e": {
+   "address": "0xa038a26bf960451b8ce75ec4c92013c6307f8e4e",
+   "symbol": "GDLR",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "gdlr-doma",
+    "grade": "D"
+   }
+  },
+  "0xa1fa7777974312f7d801a8880714a218f76233f8": {
+   "address": "0xa1fa7777974312f7d801a8880714a218f76233f8",
+   "symbol": "USDx",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "usdx-axis",
+    "grade": "D"
+   }
+  },
+  "0xa2eaad0d586cf9fd73bb2c09cf6a7e3e187d68cd": {
+   "address": "0xa2eaad0d586cf9fd73bb2c09cf6a7e3e187d68cd",
+   "symbol": "armUSDCs",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "armusdcs-wintermute",
+    "grade": "C+"
+   }
+  },
+  "0xa3931d71877c0e7a3148cb7eb4463524fec27fbd": {
+   "address": "0xa3931d71877c0e7a3148cb7eb4463524fec27fbd",
+   "symbol": "sUSDS",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "susds-sky",
+    "grade": "B-"
+   }
+  },
+  "0xa3fe5c7596024e6811e14f029937d5bd8ae485b3": {
+   "address": "0xa3fe5c7596024e6811e14f029937d5bd8ae485b3",
+   "symbol": "THUSD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "thusd-theo",
+    "grade": "C-"
+   }
+  },
+  "0xa7569a44f348d3d70d8ad5889e50f78e33d80d35": {
+   "address": "0xa7569a44f348d3d70d8ad5889e50f78e33d80d35",
+   "symbol": "autoUSD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "autousd-auto-finance",
+    "grade": "B"
+   }
+  },
+  "0xa9b17f572341219703bc951725bdb3ca756b1a65": {
+   "address": "0xa9b17f572341219703bc951725bdb3ca756b1a65",
+   "symbol": "XAUH",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "xauh-herculis",
+    "grade": "C"
+   }
+  },
+  "0xaca92e438df0b2401ff60da7e4337b687a2435da": {
+   "address": "0xaca92e438df0b2401ff60da7e4337b687a2435da",
+   "symbol": "MUSD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "musd-metamask",
+    "grade": "D"
+   }
+  },
+  "0xace8e719899f6e91831b18ae746c9a965c2119f1": {
+   "address": "0xace8e719899f6e91831b18ae746c9a965c2119f1",
+   "symbol": "USDon",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "usdon-ondo",
+    "grade": "C"
+   }
+  },
+  "0xb0c424116172b55cbb6dd3136f5989f7959e5b91": {
+   "address": "0xb0c424116172b55cbb6dd3136f5989f7959e5b91",
+   "symbol": "sparkUSDTbc",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "sparkusdtbc-spark",
+    "grade": "B-"
+   }
+  },
+  "0xb122f4a154f84708407213d6a715181180012f45": {
+   "address": "0xb122f4a154f84708407213d6a715181180012f45",
+   "symbol": "JPYdf",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "jpydf-deltaforesight",
+    "grade": "B-"
+   }
+  },
+  "0xb1c2db5d6ca03fce73dbd304d320bf76c55ae1b1": {
+   "address": "0xb1c2db5d6ca03fce73dbd304d320bf76c55ae1b1",
+   "symbol": "USG",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "usg-tangent",
+    "grade": "B-"
+   }
+  },
+  "0xb3b3c527ba57cd61648e2ec2f5e006a0b390a9f8": {
+   "address": "0xb3b3c527ba57cd61648e2ec2f5e006a0b390a9f8",
+   "symbol": "sAID",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "said-gaib",
+    "grade": "F"
+   }
+  },
+  "0xb576765fb15505433af24fee2c0325895c559fb2": {
+   "address": "0xb576765fb15505433af24fee2c0325895c559fb2",
+   "symbol": "senPYUSDmain",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "senpyusdmain-sentora",
+    "grade": "C+"
+   }
+  },
+  "0xb58e61c3098d85632df34eecfb899a1ed80921cb": {
+   "address": "0xb58e61c3098d85632df34eecfb899a1ed80921cb",
+   "symbol": "ZCHF",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "zchf-frankencoin",
+    "grade": "A"
+   }
+  },
+  "0xb755506531786c8ac63b756bab1ac387bacb0c04": {
+   "address": "0xb755506531786c8ac63b756bab1ac387bacb0c04",
+   "symbol": "ZARP",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "zarp-zarp",
+    "grade": "C"
+   }
+  },
+  "0xbe53a109b494e5c9f97b9cd39fe969be68bf6204": {
+   "address": "0xbe53a109b494e5c9f97b9cd39fe969be68bf6204",
+   "symbol": "yvUSDC-1",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "yvusdc-yearn",
+    "grade": "B"
+   }
+  },
+  "0xbeef003c68896c7d2c3c60d363e8d71a49ab2bf9": {
+   "address": "0xbeef003c68896c7d2c3c60d363e8d71a49ab2bf9",
+   "symbol": "steakUSDT",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "steakusdt-steakhouse",
+    "grade": "B-"
+   }
+  },
+  "0xbeef00a59b577423653a1526c7009bde103f542b": {
+   "address": "0xbeef00a59b577423653a1526c7009bde103f542b",
+   "symbol": "steakcUSDC",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "steakcusdc-steakhouse",
+    "grade": "B-"
+   }
+  },
+  "0xbeef088055857739c12cd3765f20b7679def0f51": {
+   "address": "0xbeef088055857739c12cd3765f20b7679def0f51",
+   "symbol": "steakUSDC",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "steakusdc-steakhouse",
+    "grade": "C+"
+   }
+  },
+  "0xbeef0c075da5d01112ae5cf34d257074fb5ddb2f": {
+   "address": "0xbeef0c075da5d01112ae5cf34d257074fb5ddb2f",
+   "symbol": "steakEURCV",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "steakeurcv-steakhouse",
+    "grade": "B-"
+   }
+  },
+  "0xbeeff2c5bf38f90e3482a8b19f12e5a6d2fca757": {
+   "address": "0xbeeff2c5bf38f90e3482a8b19f12e5a6d2fca757",
+   "symbol": "bbqUSDC",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "bbqusdc-steakhouse-v2",
+    "grade": "C+"
+   }
+  },
+  "0xbeefff209270748ddd194831b3fa287a5386f5bc": {
+   "address": "0xbeefff209270748ddd194831b3fa287a5386f5bc",
+   "symbol": "bbqUSDC",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "bbqusdc-steakhouse",
+    "grade": "C+"
+   }
+  },
+  "0xc00db6b41473d065027f5ed6fada20fde75f142e": {
+   "address": "0xc00db6b41473d065027f5ed6fada20fde75f142e",
+   "symbol": "KRWQ",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "krwq-iq",
+    "grade": "C"
+   }
+  },
+  "0xc0c17dd08263c16f6b64e772fb9b723bf1344ddf": {
+   "address": "0xc0c17dd08263c16f6b64e772fb9b723bf1344ddf",
+   "symbol": "pmUSD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "pmusd-precious-metals",
+    "grade": "F"
+   }
+  },
+  "0xc21b08c16458202593d4d9b26b9984ee67b38bbd": {
+   "address": "0xc21b08c16458202593d4d9b26b9984ee67b38bbd",
+   "symbol": "senPYUSDPRIMEv2",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "senpyusdprimev2-sentora",
+    "grade": "C+"
+   }
+  },
+  "0xc26a6fa2c37b38e549a4a1807543801db684f99c": {
+   "address": "0xc26a6fa2c37b38e549a4a1807543801db684f99c",
+   "symbol": "AA_FalconXUSDC",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "aa-falconx-mev-capital",
+    "grade": "D"
+   }
+  },
+  "0xc5d6a7b61d18afa11435a889557b068bb9f29930": {
+   "address": "0xc5d6a7b61d18afa11435a889557b068bb9f29930",
+   "symbol": "sUSDD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "susdd-tron-dao-reserve",
+    "grade": "C"
+   }
+  },
+  "0xc5f0f7b66764f6ec8c8dff7ba683102295e16409": {
+   "address": "0xc5f0f7b66764f6ec8c8dff7ba683102295e16409",
+   "symbol": "FDUSD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "fdusd-first-digital",
+    "grade": "C"
+   }
+  },
+  "0xc83e27f270cce0a3a3a29521173a83f402c1768b": {
+   "address": "0xc83e27f270cce0a3a3a29521173a83f402c1768b",
+   "symbol": "USDQ",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "usdq-quantoz",
+    "grade": "C"
+   }
+  },
+  "0xc8cf6d7991f15525488b2a83df53468d682ba4b0": {
+   "address": "0xc8cf6d7991f15525488b2a83df53468d682ba4b0",
+   "symbol": "sUSDf",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "susdf-falcon",
+    "grade": "D"
+   }
+  },
+  "0xcc07e7c4e5e35affd47b351e420a22c667d7f83d": {
+   "address": "0xcc07e7c4e5e35affd47b351e420a22c667d7f83d",
+   "symbol": "USDfr",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "usdfr-forest-road",
+    "grade": "C"
+   }
+  },
+  "0xcf62f905562626cfcdd2261162a51fd02fc9c5b6": {
+   "address": "0xcf62f905562626cfcdd2261162a51fd02fc9c5b6",
+   "symbol": "sfrxUSD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "sfrxusd-frax",
+    "grade": "C-"
+   }
+  },
+  "0xd166337499e176bbc38a1fbd113ab144e5bd2df7": {
+   "address": "0xd166337499e176bbc38a1fbd113ab144e5bd2df7",
+   "symbol": "sUSDat",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "susdat-saturn",
+    "grade": "D"
+   }
+  },
+  "0xd2a530170d71a9cfe1651fb468e2b98f7ed7456b": {
+   "address": "0xd2a530170d71a9cfe1651fb468e2b98f7ed7456b",
+   "symbol": "AUDF",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "audf-forte",
+    "grade": "C"
+   }
+  },
+  "0xd3dce716f3ef535c5ff8d041c1a41c3bd89b97ae": {
+   "address": "0xd3dce716f3ef535c5ff8d041c1a41c3bd89b97ae",
+   "symbol": "SCUSD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "scusd-rings",
+    "grade": "C-"
+   }
+  },
+  "0xd48e565561416de59da1050ed70b8d75e8ef28f9": {
+   "address": "0xd48e565561416de59da1050ed70b8d75e8ef28f9",
+   "symbol": "USDnr",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "usdnr-nerona",
+    "grade": "D"
+   }
+  },
+  "0xd687759f35bb747a29246a4b9495c8f52c49e00c": {
+   "address": "0xd687759f35bb747a29246a4b9495c8f52c49e00c",
+   "symbol": "AUDX",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "audx-aussie-dollar-token",
+    "grade": "C+"
+   }
+  },
+  "0xd76f5faf6888e24d9f04bf92a0c8b921fe4390e0": {
+   "address": "0xd76f5faf6888e24d9f04bf92a0c8b921fe4390e0",
+   "symbol": "WBRL",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "wbrl-ripio",
+    "grade": "D"
+   }
+  },
+  "0xdbdc1ef57537e34680b898e1febd3d68c7389bcb": {
+   "address": "0xdbdc1ef57537e34680b898e1febd3d68c7389bcb",
+   "symbol": "siUSD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "siusd-infinifi",
+    "grade": "D"
+   }
+  },
+  "0xdd0f28e19c1780eb6396170735d45153d261490d": {
+   "address": "0xdd0f28e19c1780eb6396170735d45153d261490d",
+   "symbol": "gtUSDC",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "gtusdc-gauntlet",
+    "grade": "B"
+   }
+  },
+  "0xdd468a1ddc392dcdbef6db6e34e89aa338f9f186": {
+   "address": "0xdd468a1ddc392dcdbef6db6e34e89aa338f9f186",
+   "symbol": "MUSD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "meusd-mezo",
+    "grade": "C-"
+   }
+  },
+  "0xdddd73f5df1f0dc31373357beac77545dc5a6f3f": {
+   "address": "0xdddd73f5df1f0dc31373357beac77545dc5a6f3f",
+   "symbol": "pUSD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "pusd-plume",
+    "grade": "C"
+   }
+  },
+  "0xdde3ec717f220fc6a29d6a4be73f91da5b718e55": {
+   "address": "0xdde3ec717f220fc6a29d6a4be73f91da5b718e55",
+   "symbol": "USDU",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "usdu-usdu-finance",
+    "grade": "D"
+   }
+  },
+  "0xde17a000ba631c5d7c2bd9fb692efea52d90dee2": {
+   "address": "0xde17a000ba631c5d7c2bd9fb692efea52d90dee2",
+   "symbol": "USDN",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "usdn-smardex",
+    "grade": "C+"
+   }
+  },
+  "0xe15fcc81118895b67b6647bbd393182df44e11e0": {
+   "address": "0xe15fcc81118895b67b6647bbd393182df44e11e0",
+   "symbol": "skyMoneyUsdsFlagship",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "skymoneyusdsflagship-sky",
+    "grade": "C+"
+   }
+  },
+  "0xe1753f2e00940cc31213dd92013cf019dfe4ca1d": {
+   "address": "0xe1753f2e00940cc31213dd92013cf019dfe4ca1d",
+   "symbol": "sGHO",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "sgho-aave",
+    "grade": "C+"
+   }
+  },
+  "0xe205b4e7ac03e3f7b2060c3edf2171aa7126c0d5": {
+   "address": "0xe205b4e7ac03e3f7b2060c3edf2171aa7126c0d5",
+   "symbol": "ZARU",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "zaru-blocktower",
+    "grade": "C-"
+   }
+  },
+  "0xe343167631d89b6ffc58b88d6b7fb0228795491d": {
+   "address": "0xe343167631d89b6ffc58b88d6b7fb0228795491d",
+   "symbol": "USDG",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "usdg-paxos",
+    "grade": "A+"
+   }
+  },
+  "0xe4ca6596d2c28014c6f89964f57838e0be9f369b": {
+   "address": "0xe4ca6596d2c28014c6f89964f57838e0be9f369b",
+   "symbol": "USDU",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "usdu-universal",
+    "grade": "B"
+   }
+  },
+  "0xe556aba6fe6036275ec1f87eda296be72c811bce": {
+   "address": "0xe556aba6fe6036275ec1f87eda296be72c811bce",
+   "symbol": "NUSD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "nusd-neutrl",
+    "grade": "F"
+   }
+  },
+  "0xe5f130253ff137f9917c0107659a4c5262abf6b0": {
+   "address": "0xe5f130253ff137f9917c0107659a4c5262abf6b0",
+   "symbol": "svZCHF",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "svzchf-frankencoin",
+    "grade": "C"
+   }
+  },
+  "0xe7c3d8c9a439fede00d2600032d5db0be71c3c29": {
+   "address": "0xe7c3d8c9a439fede00d2600032d5db0be71c3c29",
+   "symbol": "JPYC",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "jpyc-jpyc",
+    "grade": "C+"
+   }
+  },
+  "0xe9d672f89493c7286a9bafc6b763364ec0bfe4fe": {
+   "address": "0xe9d672f89493c7286a9bafc6b763364ec0bfe4fe",
+   "symbol": "ALUSD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "alusd-alchemix",
+    "grade": "F"
+   }
+  },
+  "0xeb892628d1e58bc475a6dcb7f5dbc4f591632aa4": {
+   "address": "0xeb892628d1e58bc475a6dcb7f5dbc4f591632aa4",
+   "symbol": "sUSDx",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "susdx-axis",
+    "grade": "D"
+   }
+  },
+  "0xebdb0942ce16386ab90718c7bd10c91cdb66b14d": {
+   "address": "0xebdb0942ce16386ab90718c7bd10c91cdb66b14d",
+   "symbol": "PYUSDx",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "pyusdx-moonpay",
+    "grade": "D"
+   }
+  },
+  "0xec2af1c8b110a61fd9c3fa6a554a031ca9943926": {
+   "address": "0xec2af1c8b110a61fd9c3fa6a554a031ca9943926",
+   "symbol": "USDM",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "usdm-mega",
+    "grade": "C-"
+   }
+  },
+  "0xed03ed872159e199065401b6d0d487d78d9464aa": {
+   "address": "0xed03ed872159e199065401b6d0d487d78d9464aa",
+   "symbol": "MXNT",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "mxnt-tether",
+    "grade": "C-"
+   }
+  },
+  "0xf197ffc28c23e0309b5559e7a166f2c6164c80aa": {
+   "address": "0xf197ffc28c23e0309b5559e7a166f2c6164c80aa",
+   "symbol": "MXNB",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "mxnb-juno",
+    "grade": "C+"
+   }
+  },
+  "0xf3557ad5e984211ac8a0874a670344f2c3376471": {
+   "address": "0xf3557ad5e984211ac8a0874a670344f2c3376471",
+   "symbol": "gtUSDTp",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "gtusdtp-gauntlet",
+    "grade": "C-"
+   }
+  },
+  "0xf7d85ec4e7710f71992752eac2111312e73e9c9c": {
+   "address": "0xf7d85ec4e7710f71992752eac2111312e73e9c9c",
+   "symbol": "ftUSD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "ftusd-flying-tulip",
+    "grade": "C+"
+   }
+  },
+  "0xfb0bd86210d2a10543bb40289e92d108b3a5334f": {
+   "address": "0xfb0bd86210d2a10543bb40289e92d108b3a5334f",
+   "symbol": "PGOLD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "pgold-pleasing",
+    "grade": "C-"
+   }
+  },
+  "0xfc8c624b6080a0a780583799f2a862de936f6e22": {
+   "address": "0xfc8c624b6080a0a780583799f2a862de936f6e22",
+   "symbol": "sxsRLUSD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "sxsrlusd-sentora",
+    "grade": "B-"
+   }
+  },
+  "0xdac17f958d2ee523a2206206994597c13d831ec7": {
+   "address": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+   "symbol": "USDT",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "usdt-tether",
+    "grade": "A+"
+   }
+  },
+  "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48": {
+   "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+   "symbol": "USDC",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "usdc-circle",
+    "grade": "A+"
+   }
+  },
+  "0x4c9edd5852cd905f086c759e8383e09bff1e68b3": {
+   "address": "0x4c9edd5852cd905f086c759e8383e09bff1e68b3",
+   "symbol": "USDe",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "usde-ethena",
+    "grade": "C"
+   }
+  },
+  "0x6b175474e89094c44da98b954eedeac495271d0f": {
+   "address": "0x6b175474e89094c44da98b954eedeac495271d0f",
+   "symbol": "DAI",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "dai-makerdao",
+    "grade": "B"
+   }
+  },
+  "0xdc035d45d973e3ec169d2276ddab16f1e407384f": {
+   "address": "0xdc035d45d973e3ec169d2276ddab16f1e407384f",
+   "symbol": "USDS",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "usds-sky",
+    "grade": "B"
+   }
+  },
+  "0x8292bb45bf1ee4d140127049757c2e0ff06317ed": {
+   "address": "0x8292bb45bf1ee4d140127049757c2e0ff06317ed",
+   "symbol": "RLUSD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "rlusd-ripple",
+    "grade": "A"
+   }
+  },
+  "0x8d0d000ee44948fc98c9b98a4fa4921476f08b0d": {
+   "address": "0x8d0d000ee44948fc98c9b98a4fa4921476f08b0d",
+   "symbol": "USD1",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "usd1-world-liberty-financial",
+    "grade": "C"
+   }
+  },
+  "0x6c3ea9036406852006290770bedfcaba0e23a0e8": {
+   "address": "0x6c3ea9036406852006290770bedfcaba0e23a0e8",
+   "symbol": "PYUSD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "pyusd-paypal",
+    "grade": "B+"
+   }
+  },
+  "0xfa2b947eec368f42195f24f36d2af29f7c24cec2": {
+   "address": "0xfa2b947eec368f42195f24f36d2af29f7c24cec2",
+   "symbol": "USDf",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "usdf-falcon",
+    "grade": "C-"
+   }
+  },
+  "0x73a15fed60bf67631dc6cd7bc5b6e8da8190acf5": {
+   "address": "0x73a15fed60bf67631dc6cd7bc5b6e8da8190acf5",
+   "symbol": "USD0",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "usd0-usual",
+    "grade": "C-"
+   }
+  },
+  "0xa39986f96b80d04e8d7aeaaf47175f47c23fd0f4": {
+   "address": "0xa39986f96b80d04e8d7aeaaf47175f47c23fd0f4",
+   "symbol": "rwaUSDi",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "rwausdi-multipli",
+    "grade": "D"
+   }
+  },
+  "0x0000000000085d4780b73119b644ae5ecd22b376": {
+   "address": "0x0000000000085d4780b73119b644ae5ecd22b376",
+   "symbol": "TUSD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "tusd-trueusd",
+    "grade": "C+"
+   }
+  },
+  "0xc139190f447e929f090edeb554d95abb8b18ac1c": {
+   "address": "0xc139190f447e929f090edeb554d95abb8b18ac1c",
+   "symbol": "USDTB",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "usdtb-ethena",
+    "grade": "C-"
+   }
+  },
+  "0xaf6186b3521b60e27396b5d23b48abc34bf585c5": {
+   "address": "0xaf6186b3521b60e27396b5d23b48abc34bf585c5",
+   "symbol": "GUSD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "gusd-gate",
+    "grade": "D"
+   }
+  },
+  "0x40d16fc0246ad3160ccc09b8d0d3a2cd28ae6c2f": {
+   "address": "0x40d16fc0246ad3160ccc09b8d0d3a2cd28ae6c2f",
+   "symbol": "GHO",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "gho-aave",
+    "grade": "B-"
+   }
+  },
+  "0xf939e0a03fb07f59a73314e73794be0e57ac1b4e": {
+   "address": "0xf939e0a03fb07f59a73314e73794be0e57ac1b4e",
+   "symbol": "crvUSD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "crvusd-curve",
+    "grade": "C+"
+   }
+  },
+  "0x07041776f5007aca2a54844f50503a18a72a8b68": {
+   "address": "0x07041776f5007aca2a54844f50503a18a72a8b68",
+   "symbol": "USAT",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "usat-tether",
+    "grade": "B+"
+   }
+  },
+  "0x8a60e489004ca22d775c5f2c657598278d17d9c2": {
+   "address": "0x8a60e489004ca22d775c5f2c657598278d17d9c2",
+   "symbol": "USDA",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "usda-avalon",
+    "grade": "F"
+   }
+  },
+  "0xcacd6fd266af91b8aed52accc382b4e165586e29": {
+   "address": "0xcacd6fd266af91b8aed52accc382b4e165586e29",
+   "symbol": "FRXUSD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "frxusd-frax",
+    "grade": "C"
+   }
+  },
+  "0xf4c13d631450de6b12a19829e37c8e2826891dc4": {
+   "address": "0xf4c13d631450de6b12a19829e37c8e2826891dc4",
+   "symbol": "avUSD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "avusd-avant",
+    "grade": "C-"
+   }
+  },
+  "0xd0580192e98ea6ceb9c7b6191ed2e27560911697": {
+   "address": "0xd0580192e98ea6ceb9c7b6191ed2e27560911697",
+   "symbol": "trUSD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "trusd-tori",
+    "grade": "C-"
+   }
+  },
+  "0x57ab1ec28d129707052df4df418d58a2d46d5f51": {
+   "address": "0x57ab1ec28d129707052df4df418d58a2d46d5f51",
+   "symbol": "SUSD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "susd-synthetix",
+    "grade": null
+   }
+  },
+  "0x853d955acef822db058eb8505911ed77f175b99e": {
+   "address": "0x853d955acef822db058eb8505911ed77f175b99e",
+   "symbol": "FRAX",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "frax-frax",
+    "grade": "D"
+   }
+  },
+  "0x48f9e38f3070ad8945dfeae3fa70987722e3d89c": {
+   "address": "0x48f9e38f3070ad8945dfeae3fa70987722e3d89c",
+   "symbol": "IUSD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "iusd-infinifi",
+    "grade": "C"
+   }
+  },
+  "0x865377367054516e17014ccded1e7d814edc9ce4": {
+   "address": "0x865377367054516e17014ccded1e7d814edc9ce4",
+   "symbol": "DOLA",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "dola-inverse-finance",
+    "grade": "C"
+   }
+  },
+  "0xcccc62962d17b8914c62d74ffb843d73b2a3cccc": {
+   "address": "0xcccc62962d17b8914c62d74ffb843d73b2a3cccc",
+   "symbol": "CUSD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "cusd-cap",
+    "grade": "B"
+   }
+  },
+  "0xe820c06321e60d36257c666643fa5436643445e3": {
+   "address": "0xe820c06321e60d36257c666643fa5436643445e3",
+   "symbol": "USDKG",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "usdkg-gold-dollar",
+    "grade": "D"
+   }
+  },
+  "0xab5eb14c09d416f0ac63661e57edb7aecdb9befa": {
+   "address": "0xab5eb14c09d416f0ac63661e57edb7aecdb9befa",
+   "symbol": "MSUSD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "msusd-metronome",
+    "grade": "F"
+   }
+  },
+  "0x4ba01f22827018b4772cd326c7627fb4956a7c00": {
+   "address": "0x4ba01f22827018b4772cd326c7627fb4956a7c00",
+   "symbol": "MSUSD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "msusd-main-street",
+    "grade": null
+   }
+  },
+  "0xda67b4284609d2d48e5d10cfac411572727dc1ed": {
+   "address": "0xda67b4284609d2d48e5d10cfac411572727dc1ed",
+   "symbol": "USN",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "usn-noon",
+    "grade": "C"
+   }
+  },
+  "0xc08e7e23c235073c6807c2efe7021304cb7c2815": {
+   "address": "0xc08e7e23c235073c6807c2efe7021304cb7c2815",
+   "symbol": "XUSD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "xusd-straitsx",
+    "grade": "B-"
+   }
+  },
+  "0x4274cd7277c7bb0806bd5fe84b9adae466a8da0a": {
+   "address": "0x4274cd7277c7bb0806bd5fe84b9adae466a8da0a",
+   "symbol": "YUSD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "yusd-aegis",
+    "grade": "C"
+   }
+  },
+  "0x7dc9748da8e762e569f9269f48f69a1a9f8ea761": {
+   "address": "0x7dc9748da8e762e569f9269f48f69a1a9f8ea761",
+   "symbol": "ZeUSD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "zeusd-zoth",
+    "grade": "F"
+   }
+  },
+  "0x6440f144b7e50d6a8439336510312d2f54beb01d": {
+   "address": "0x6440f144b7e50d6a8439336510312d2f54beb01d",
+   "symbol": "BOLD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "bold-liquity",
+    "grade": "A"
+   }
+  },
+  "0x5f98805a4e8be255a32880fdec7f6728c6568ba0": {
+   "address": "0x5f98805a4e8be255a32880fdec7f6728c6568ba0",
+   "symbol": "LUSD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "lusd-liquity",
+    "grade": "A"
+   }
+  },
+  "0xa0d69e286b938e21cbf7e51d71f6a4c8918f482f": {
+   "address": "0xa0d69e286b938e21cbf7e51d71f6a4c8918f482f",
+   "symbol": "EUSD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "eusd-electronic-usd",
+    "grade": "B-"
+   }
+  },
+  "0x8e870d67f660d95d5be530380d0ec0bd388289e1": {
+   "address": "0x8e870d67f660d95d5be530380d0ec0bd388289e1",
+   "symbol": "USDP",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "usdp-paxos",
+    "grade": "B+"
+   }
+  },
+  "0x0a5e677a6a24b2f1a2bf4f3bffc443231d2fdec8": {
+   "address": "0x0a5e677a6a24b2f1a2bf4f3bffc443231d2fdec8",
+   "symbol": "USX",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "usx-dforce",
+    "grade": null
+   }
+  },
+  "0x085780639cc2cacd35e474e71f4d000e2405d8f6": {
+   "address": "0x085780639cc2cacd35e474e71f4d000e2405d8f6",
+   "symbol": "fxUSD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "fxusd-f-x-protocol",
+    "grade": "B-"
+   }
+  },
+  "0x1958853a8be062dc4f401750eb233f5850f0d0d2": {
+   "address": "0x1958853a8be062dc4f401750eb233f5850f0d0d2",
+   "symbol": "satUSD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "satusd-river",
+    "grade": "C-"
+   }
+  },
+  "0x9b9e2de4cb4ca479943f36dffc72c7253bb1f66a": {
+   "address": "0x9b9e2de4cb4ca479943f36dffc72c7253bb1f66a",
+   "symbol": "USDm",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "cusd-celo",
+    "grade": "C+"
+   }
+  },
+  "0xf8750b54d86be7ae9e32b4a0c826811198d63313": {
+   "address": "0xf8750b54d86be7ae9e32b4a0c826811198d63313",
+   "symbol": "USDX",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "usdx-hex-trust",
+    "grade": "D"
+   }
+  },
+  "0x8238884ec9668ef77b90c6dff4d1a9f4f4823bfe": {
+   "address": "0x8238884ec9668ef77b90c6dff4d1a9f4f4823bfe",
+   "symbol": "USDO",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "usdo-openeden",
+    "grade": "D"
+   }
+  },
+  "0x44bb433d29fe966992a9c812da7f252c9c53f285": {
+   "address": "0x44bb433d29fe966992a9c812da7f252c9c53f285",
+   "symbol": "RUSD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "rusd-royal-dollar",
+    "grade": null
+   }
+  },
+  "0xf9fb20b8e097904f0ab7d12e9dbee88f2dcd0f16": {
+   "address": "0xf9fb20b8e097904f0ab7d12e9dbee88f2dcd0f16",
+   "symbol": "SBC",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "sbc-brale",
+    "grade": "C"
+   }
+  },
+  "0xa469b7ee9ee773642b3e93e842e5d9b5baa10067": {
+   "address": "0xa469b7ee9ee773642b3e93e842e5d9b5baa10067",
+   "symbol": "USDz",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "usdz-anzen",
+    "grade": "F"
+   }
+  },
+  "0xbc6da0fe9ad5f3b0d58160288917aa56653660e9": {
+   "address": "0xbc6da0fe9ad5f3b0d58160288917aa56653660e9",
+   "symbol": "ALUSD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "alusd-alchemix",
+    "grade": "F"
+   }
+  },
+  "0x7b43e3875440b44613dc3bc08e7763e6da63c8f8": {
+   "address": "0x7b43e3875440b44613dc3bc08e7763e6da63c8f8",
+   "symbol": "USDR",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "usdr-stablr",
+    "grade": null
+   }
+  },
+  "0xb8919522331c59f5c16bdfaa6a121a6e03a91f62": {
+   "address": "0xb8919522331c59f5c16bdfaa6a121a6e03a91f62",
+   "symbol": "HOME",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "home-homecoin",
+    "grade": "D"
+   }
+  },
+  "0xc9e3df3d230980b45adc623c81c3df4a73a5350f": {
+   "address": "0xc9e3df3d230980b45adc623c81c3df4a73a5350f",
+   "symbol": "USD+",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "usd-dinari",
+    "grade": null
+   }
+  },
+  "0x1b84765de8b7566e4ceaf4d0fd3c5af52d3dde4f": {
+   "address": "0x1b84765de8b7566e4ceaf4d0fd3c5af52d3dde4f",
+   "symbol": "NUSD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "nusd-nexus",
+    "grade": "C"
+   }
+  },
+  "0x9b3a8f7cec208e247d97dee13313690977e24459": {
+   "address": "0x9b3a8f7cec208e247d97dee13313690977e24459",
+   "symbol": "USDp",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "usdp-parallel",
+    "grade": "C+"
+   }
+  },
+  "0x7cd017ca5ddb86861fa983a34b5f495c6f898c41": {
+   "address": "0x7cd017ca5ddb86861fa983a34b5f495c6f898c41",
+   "symbol": "WUSD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "wusd-worldwide",
+    "grade": "D"
+   }
+  },
+  "0x99d8a9c45b2eca8864373a26d1459e3dff1e17f3": {
+   "address": "0x99d8a9c45b2eca8864373a26d1459e3dff1e17f3",
+   "symbol": "MIM",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "mim-abracadabra",
+    "grade": null
+   }
+  },
+  "0x07fff99e1664d9b116fbc158c0e99785f81ca236": {
+   "address": "0x07fff99e1664d9b116fbc158c0e99785f81ca236",
+   "symbol": "dUSD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "dusd-dtrinity",
+    "grade": "D"
+   }
+  },
+  "0x09d4214c03d01f49544c0448dbe3a27f768f2b34": {
+   "address": "0x09d4214c03d01f49544c0448dbe3a27f768f2b34",
+   "symbol": "rUSD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "rusd-reservoir",
+    "grade": "C+"
+   }
+  },
+  "0x66a1e37c9b0eaddca17d3662d6c05f4decf3e110": {
+   "address": "0x66a1e37c9b0eaddca17d3662d6c05f4decf3e110",
+   "symbol": "USR",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "usr-resolv",
+    "grade": null
+   }
+  },
+  "0x09fd37d9aa613789c517e76df1c53aece2b60df4": {
+   "address": "0x09fd37d9aa613789c517e76df1c53aece2b60df4",
+   "symbol": "EBUSD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "ebusd-ebisu",
+    "grade": null
+   }
+  },
+  "0x1676b80edd36b18a3c3432c11ed25d37fde9c92a": {
+   "address": "0x1676b80edd36b18a3c3432c11ed25d37fde9c92a",
+   "symbol": "FUSD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "fusd-falcon",
+    "grade": null
+   }
+  },
+  "0xdb25f211ab05b1c97d595516f45794528a807ad8": {
+   "address": "0xdb25f211ab05b1c97d595516f45794528a807ad8",
+   "symbol": "EURS",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "eurs-stasis",
+    "grade": "C"
+   }
+  },
+  "0x977453366b8d205f5c9266b6ba271e850a814a50": {
+   "address": "0x977453366b8d205f5c9266b6ba271e850a814a50",
+   "symbol": "EURm",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "ceur-celo",
+    "grade": "C-"
+   }
+  },
+  "0x5ca135cb8527d76e932f34b5145575f9d8cbe08e": {
+   "address": "0x5ca135cb8527d76e932f34b5145575f9d8cbe08e",
+   "symbol": "FPI",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "fpi-frax",
+    "grade": "C+"
+   }
+  },
+  "0x820802fa8a99901f52e39acd21177b0be6ee2974": {
+   "address": "0x820802fa8a99901f52e39acd21177b0be6ee2974",
+   "symbol": "EUROe",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "euroe-membrane",
+    "grade": null
+   }
+  },
+  "0x39b8b6385416f4ca36a20319f70d28621895279d": {
+   "address": "0x39b8b6385416f4ca36a20319f70d28621895279d",
+   "symbol": "EURE",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "eure-monerium",
+    "grade": "C"
+   }
+  },
+  "0xc08512927d12348f6620a698105e1baac6ecd911": {
+   "address": "0xc08512927d12348f6620a698105e1baac6ecd911",
+   "symbol": "GYEN",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "gyen-gyen",
+    "grade": null
+   }
+  },
+  "0xa40640458fbc27b6eefedea1e9c9e17d4cee7a21": {
+   "address": "0xa40640458fbc27b6eefedea1e9c9e17d4cee7a21",
+   "symbol": "AEUR",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "aeur-anchored-coins",
+    "grade": null
+   }
+  },
+  "0x79d4f0232a66c4c91b89c76362016a1707cfbf4f": {
+   "address": "0x79d4f0232a66c4c91b89c76362016a1707cfbf4f",
+   "symbol": "VCHF",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "vchf-vnx",
+    "grade": "D"
+   }
+  },
+  "0x4cce605ed955295432958d8951d0b176c10720d5": {
+   "address": "0x4cce605ed955295432958d8951d0b176c10720d5",
+   "symbol": "AUDD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "audd-novatti",
+    "grade": "C+"
+   }
+  },
+  "0x50753cfaf86c094925bf976f218d043f8791e408": {
+   "address": "0x50753cfaf86c094925bf976f218d043f8791e408",
+   "symbol": "EURR",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "eurr-stablr",
+    "grade": null
+   }
+  },
+  "0x888883b5f5d21fb10dfeb70e8f9722b9fb0e5e51": {
+   "address": "0x888883b5f5d21fb10dfeb70e8f9722b9fb0e5e51",
+   "symbol": "EUROP",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "europ-schuman",
+    "grade": "C+"
+   }
+  },
+  "0x70e8de73ce538da2beed35d14187f6959a8eca96": {
+   "address": "0x70e8de73ce538da2beed35d14187f6959a8eca96",
+   "symbol": "XSGD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "xsgd-straitsx",
+    "grade": "B+"
+   }
+  },
+  "0xbe370ad45d44eb45174c4ec60b88839fef32c077": {
+   "address": "0xbe370ad45d44eb45174c4ec60b88839fef32c077",
+   "symbol": "PHT",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "pht-pht",
+    "grade": "C-"
+   }
+  },
+  "0x2c537e5624e4af88a7ae4060c022609376c8d0eb": {
+   "address": "0x2c537e5624e4af88a7ae4060c022609376c8d0eb",
+   "symbol": "TRYB",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "tryb-bilira",
+    "grade": "C"
+   }
+  },
+  "0x081599e4936d12c46bd48913b2329115cd26cbdd": {
+   "address": "0x081599e4936d12c46bd48913b2329115cd26cbdd",
+   "symbol": "AUDM",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "audm-macropod",
+    "grade": "B+"
+   }
+  },
+  "0x337e7456b420bd3481e7fa61fa9850343d610d34": {
+   "address": "0x337e7456b420bd3481e7fa61fa9850343d610d34",
+   "symbol": "WMXN",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "wmxn-ripio",
+    "grade": "D"
+   }
+  },
+  "0xbbe6aab0ed76e90aea0d1cd978ec231c8adcdf8b": {
+   "address": "0xbbe6aab0ed76e90aea0d1cd978ec231c8adcdf8b",
+   "symbol": "GBPA",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "gbpa-agant",
+    "grade": "C"
+   }
+  },
+  "0x3ed0b3c4c0168a560d34e361b8130dcca4677736": {
+   "address": "0x3ed0b3c4c0168a560d34e361b8130dcca4677736",
+   "symbol": "REUR",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "reur-royal-euro",
+    "grade": null
+   }
+  },
+  "0xba3f535bbcccca2a154b573ca6c5a49baae0a3ea": {
+   "address": "0xba3f535bbcccca2a154b573ca6c5a49baae0a3ea",
+   "symbol": "dEURO",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "deuro-deuro",
+    "grade": "C+"
+   }
+  },
+  "0x6781d5631bfe47432b089e64e3eab3b6edd26177": {
+   "address": "0x6781d5631bfe47432b089e64e3eab3b6edd26177",
+   "symbol": "JPYSC",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "jpysc-sbi-startale",
+    "grade": "C"
+   }
+  },
+  "0xb83fc84df7028251066c25f5d61d12fd9d9c8be4": {
+   "address": "0xb83fc84df7028251066c25f5d61d12fd9d9c8be4",
+   "symbol": "KRW1",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "krw1-bdacs",
+    "grade": null
+   }
+  },
+  "0x7ba92741bf2a568abc6f1d3413c58c6e0244f8fd": {
+   "address": "0x7ba92741bf2a568abc6f1d3413c58c6e0244f8fd",
+   "symbol": "GBPE",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "gbpe-monerium",
+    "grade": "C"
+   }
+  },
+  "0xb492b4afd9658093694cf9452d5c272e8230f3b0": {
+   "address": "0xb492b4afd9658093694cf9452d5c272e8230f3b0",
+   "symbol": "iTRY",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "itry-brix",
+    "grade": "D"
+   }
+  },
+  "0xdb13997f4d83ef343845d0baeb27d1173df8c224": {
+   "address": "0xdb13997f4d83ef343845d0baeb27d1173df8c224",
+   "symbol": "BUCK",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "buck-buck-assets",
+    "grade": null
+   }
+  },
+  "0x890a5122aa1da30fec4286de7904ff808f0bd74a": {
+   "address": "0x890a5122aa1da30fec4286de7904ff808f0bd74a",
+   "symbol": "msY",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "msy-main-street",
+    "grade": null
+   }
+  },
+  "0x9eead9ce15383caeed975427340b3a369410cfbf": {
+   "address": "0x9eead9ce15383caeed975427340b3a369410cfbf",
+   "symbol": "aUSD₮",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "ausdt-tether-alloy",
+    "grade": null
+   }
+  },
+  "0x2370f9d504c7a6e775bf6e14b3f12846b594cd53": {
+   "address": "0x2370f9d504c7a6e775bf6e14b3f12846b594cd53",
+   "symbol": "JPYC",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "jpyc-jpyc-v1",
+    "grade": null
+   }
+  },
+  "0x7cb20517776636ed76b68edb3d99dcce356abf02": {
+   "address": "0x7cb20517776636ed76b68edb3d99dcce356abf02",
+   "symbol": "sdUSD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "sdusd-dtrinity",
+    "grade": "F"
+   }
+  },
+  "0x722a89f1b925fe41883978219c2176aecc7d6699": {
+   "address": "0x722a89f1b925fe41883978219c2176aecc7d6699",
+   "symbol": "XNK",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "xnk-kinka",
+    "grade": null
+   }
+  },
+  "0xca30c93b02514f86d5c86a6e375e3a330b435fb5": {
+   "address": "0xca30c93b02514f86d5c86a6e375e3a330b435fb5",
+   "symbol": "bIB01",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "bib01-backed",
+    "grade": null
+   }
+  },
+  "0x1f3f677ecc58f6a1f9e2cf410df4776a8546b5de": {
+   "address": "0x1f3f677ecc58f6a1f9e2cf410df4776a8546b5de",
+   "symbol": "VNDC",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "vndc-jade-labs",
+    "grade": null
+   }
+  },
+  "0x68749665ff8d2d112fa859aa293f07a622782f38": {
+   "address": "0x68749665ff8d2d112fa859aa293f07a622782f38",
+   "symbol": "XAUT",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "xaut-tether",
+    "grade": "A-"
+   }
+  },
+  "0x45804880de22913dafe09f4980848ece6ecbaf78": {
+   "address": "0x45804880de22913dafe09f4980848ece6ecbaf78",
+   "symbol": "PAXG",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "paxg-paxos",
+    "grade": "A-"
+   }
+  },
+  "0x2103e845c5e135493bb6c2a4f0b8651956ea8682": {
+   "address": "0x2103e845c5e135493bb6c2a4f0b8651956ea8682",
+   "symbol": "XAUm",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "xaum-matrixdock",
+    "grade": "C-"
+   }
+  },
+  "0x6d57b2e05f26c26b549231c866bdd39779e4a488": {
+   "address": "0x6d57b2e05f26c26b549231c866bdd39779e4a488",
+   "symbol": "VNXAU",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "vnxau-vnx",
+    "grade": "C"
+   }
+  },
+  "0xa9299c296d7830a99414d1e5546f5171fa01e9c8": {
+   "address": "0xa9299c296d7830a99414d1e5546f5171fa01e9c8",
+   "symbol": "DGLD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "dgld-gold-token-sa",
+    "grade": "C"
+   }
+  },
+  "0xe2e7a17dff93280dec073c995595155283e3c372": {
+   "address": "0xe2e7a17dff93280dec073c995595155283e3c372",
+   "symbol": "spUSDT",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "susdt-spark",
+    "grade": "B-"
+   }
+  },
+  "0x28b3a8fb53b741a8fd78c0fb9a6b2393d896a43d": {
+   "address": "0x28b3a8fb53b741a8fd78c0fb9a6b2393d896a43d",
+   "symbol": "spUSDC",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "susdc-spark",
+    "grade": "B-"
+   }
+  },
+  "0x8c106eedad96553e64287a5a6839c3cc78afa3d0": {
+   "address": "0x8c106eedad96553e64287a5a6839c3cc78afa3d0",
+   "symbol": "gtUSDCp",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "gtusdcp-gauntlet",
+    "grade": "B-"
+   }
+  },
+  "0xbc65ad17c5c0a2a4d159fa5a503f4992c7b545fe": {
+   "address": "0xbc65ad17c5c0a2a4d159fa5a503f4992c7b545fe",
+   "symbol": "sUSDC",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "susdc-spark-v1",
+    "grade": "C+"
+   }
+  },
+  "0x136471a34f6ef19fe571effc1ca711fdb8e49f2b": {
+   "address": "0x136471a34f6ef19fe571effc1ca711fdb8e49f2b",
+   "symbol": "USYC",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "usyc-hashnote",
+    "grade": "C-"
+   }
+  },
+  "0x87b65c4aaffa76881f9e96f3e7ed945ddfc3cd7a": {
+   "address": "0x87b65c4aaffa76881f9e96f3e7ed945ddfc3cd7a",
+   "symbol": "syrupUSDG",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "syrupusdg-maple",
+    "grade": "D"
+   }
+  },
+  "0x7712c34205737192402172409a8f7ccef8aa2aec": {
+   "address": "0x7712c34205737192402172409a8f7ccef8aa2aec",
+   "symbol": "BUIDL",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "buidl-blackrock",
+    "grade": "C"
+   }
+  },
+  "0x6a9da2d710bb9b700acde7cb81f10f1ff8c89041": {
+   "address": "0x6a9da2d710bb9b700acde7cb81f10f1ff8c89041",
+   "symbol": "BUIDL",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "buidl-blackrock",
+    "grade": "C"
+   }
+  },
+  "0x1fecf3d9d4fee7f2c02917a66028a48c6706c179": {
+   "address": "0x1fecf3d9d4fee7f2c02917a66028a48c6706c179",
+   "symbol": "WTGXX",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "wtgxx-wisdomtree",
+    "grade": null
+   }
+  },
+  "0x2255718832bc9fd3be1caf75084f4803da14ff01": {
+   "address": "0x2255718832bc9fd3be1caf75084f4803da14ff01",
+   "symbol": "VBILL",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "vbill-vaneck",
+    "grade": "C-"
+   }
+  },
+  "0x5a0f93d040de44e78f251b03c43be9cf317dcf64": {
+   "address": "0x5a0f93d040de44e78f251b03c43be9cf317dcf64",
+   "symbol": "JAAA",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "jaaa-janus-henderson-anemoy",
+    "grade": "C"
+   }
+  },
+  "0x09864f52b035ae22ee739dfa5c748fa080d07bd8": {
+   "address": "0x09864f52b035ae22ee739dfa5c748fa080d07bd8",
+   "symbol": "JLTXX",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "jltxx-jpmorgan",
+    "grade": null
+   }
+  },
+  "0x1abaea1f7c830bd89acc67ec4af516284b1bc33c": {
+   "address": "0x1abaea1f7c830bd89acc67ec4af516284b1bc33c",
+   "symbol": "EURC",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "eurc-circle",
+    "grade": "A"
+   }
+  },
+  "0xa663b02cf0a4b149d2ad41910cb81e23e1c41c32": {
+   "address": "0xa663b02cf0a4b149d2ad41910cb81e23e1c41c32",
+   "symbol": "sFRAX",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "sfrax-frax",
+    "grade": "D"
+   }
+  },
+  "0xb45ad160634c528cc3d2926d9807104fa3157305": {
+   "address": "0xb45ad160634c528cc3d2926d9807104fa3157305",
+   "symbol": "sDOLA",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "sdola-inverse-finance",
+    "grade": "C-"
+   }
+  },
+  "0x01d33fd36ec67c6ada32cf36b31e88ee190b1839": {
+   "address": "0x01d33fd36ec67c6ada32cf36b31e88ee190b1839",
+   "symbol": "BRZ",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "brz-transfero",
+    "grade": "F"
+   }
+  },
+  "0xb8d89678e75a973e74698c976716308abb8a46a4": {
+   "address": "0xb8d89678e75a973e74698c976716308abb8a46a4",
+   "symbol": "savUSD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "savusd-avant",
+    "grade": "D"
+   }
+  },
+  "0xdd50c053c096cb04a3e3362e2b622529ec5f2e8a": {
+   "address": "0xdd50c053c096cb04a3e3362e2b622529ec5f2e8a",
+   "symbol": "TBILL",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "tbill-openeden",
+    "grade": null
+   }
+  },
+  "0xd7ca0e2c36d647446b782d1b72308e598373e2f5": {
+   "address": "0xd7ca0e2c36d647446b782d1b72308e598373e2f5",
+   "symbol": "BRLV",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "brlv-crown",
+    "grade": "C-"
+   }
+  },
+  "0xfe0ccc9942e98c963fe6b4e5194eb6e3baa4cb64": {
+   "address": "0xfe0ccc9942e98c963fe6b4e5194eb6e3baa4cb64",
+   "symbol": "sYUSD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "syusd-aegis",
+    "grade": "C-"
+   }
+  },
+  "0xe24a3dc889621612422a64e6388927901608b91d": {
+   "address": "0xe24a3dc889621612422a64e6388927901608b91d",
+   "symbol": "sUSN",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "susn-noon",
+    "grade": "C-"
+   }
+  },
+  "0x8d6cebd76f18e1558d4db88138e2defb3909fad6": {
+   "address": "0x8d6cebd76f18e1558d4db88138e2defb3909fad6",
+   "symbol": "MAI",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "mai-qidao",
+    "grade": "F"
+   }
+  },
+  "0x6dff69eb720986e98bb3e8b26cb9e02ec1a35d12": {
+   "address": "0x6dff69eb720986e98bb3e8b26cb9e02ec1a35d12",
+   "symbol": "syzUSD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "syzusd-yuzu",
+    "grade": "D"
+   }
+  },
+  "0x43415eb6ff9db7e26a15b704e7a3edce97d31c4e": {
+   "address": "0x43415eb6ff9db7e26a15b704e7a3edce97d31c4e",
+   "symbol": "USTB",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "ustb-superstate",
+    "grade": "C+"
+   }
+  },
+  "0x238a700ed6165261cf8b2e544ba797bc11e466ba": {
+   "address": "0x238a700ed6165261cf8b2e544ba797bc11e466ba",
+   "symbol": "mF-ONE",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "mf-one-midas",
+    "grade": "D"
+   }
+  },
+  "0x7433806912eae67919e66aea853d46fa0aef98a8": {
+   "address": "0x7433806912eae67919e66aea853d46fa0aef98a8",
+   "symbol": "mGLOBAL",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "mglobal-midas-fasanara",
+    "grade": "C-"
+   }
+  },
+  "0x8c213ee79581ff4984583c6a801e5263418c4b86": {
+   "address": "0x8c213ee79581ff4984583c6a801e5263418c4b86",
+   "symbol": "JTRSY",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "jtrsy-anemoy",
+    "grade": "C-"
+   }
+  },
+  "0xe4880249745eac5f1ed9d8f7df844792d560e750": {
+   "address": "0xe4880249745eac5f1ed9d8f7df844792d560e750",
+   "symbol": "USTBL",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "ustbl-spiko",
+    "grade": "C+"
+   }
+  },
+  "0xd3fd63209fa2d55b07a0f6db36c2f43900be3094": {
+   "address": "0xd3fd63209fa2d55b07a0f6db36c2f43900be3094",
+   "symbol": "wsrUSD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "wsrusd-reservoir",
+    "grade": "C"
+   }
+  },
+  "0x738d1115b90efa71ae468f1287fc864775e23a31": {
+   "address": "0x738d1115b90efa71ae468f1287fc864775e23a31",
+   "symbol": "srUSD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "srusd-reservoir",
+    "grade": "C"
+   }
+  },
+  "0x2925ac3be7d585874b88ea51ed50add376ad8239": {
+   "address": "0x2925ac3be7d585874b88ea51ed50add376ad8239",
+   "symbol": "AxCNH",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "axcnh-anchorx",
+    "grade": "C-"
+   }
+  },
+  "0x998ffe1e43facffb941dc337dd0468d52ba5b48a": {
+   "address": "0x998ffe1e43facffb941dc337dd0468d52ba5b48a",
+   "symbol": "IDRT",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "idrt-rupiah-token",
+    "grade": "C"
+   }
+  },
+  "0xa0769f7a8fc65e47de93797b4e21c073c117fc80": {
+   "address": "0xa0769f7a8fc65e47de93797b4e21c073c117fc80",
+   "symbol": "EUTBL",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "eutbl-spiko",
+    "grade": "C+"
+   }
+  },
+  "0xbd4dfc058eb95b8de5ceaf39966a1a70f5556f78": {
+   "address": "0xbd4dfc058eb95b8de5ceaf39966a1a70f5556f78",
+   "symbol": "CHFAU",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "chfau-allunity",
+    "grade": "C-"
+   }
+  },
+  "0xcadc0acd4b445166f12d2c07eac6e2544fbe2eef": {
+   "address": "0xcadc0acd4b445166f12d2c07eac6e2544fbe2eef",
+   "symbol": "CADC",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "cadc-cad-coin",
+    "grade": "C"
+   }
+  },
+  "0x49a6f6aeab68ea001beaa4815186eb22fbdccf2a": {
+   "address": "0x49a6f6aeab68ea001beaa4815186eb22fbdccf2a",
+   "symbol": "CADC",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "cadc-cad-coin",
+    "grade": "C"
+   }
+  },
+  "0x16f93ebc5320c89efc8701577efe49d14a276a06": {
+   "address": "0x16f93ebc5320c89efc8701577efe49d14a276a06",
+   "symbol": "CADD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "cadd-cad-digital",
+    "grade": "A-"
+   }
+  },
+  "0x1e33e98af620f1d563fcd3cfd3c75ace841204ef": {
+   "address": "0x1e33e98af620f1d563fcd3cfd3c75ace841204ef",
+   "symbol": "DUSD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "dusd-dialectic",
+    "grade": "C-"
+   }
+  },
+  "0xd5cce260e7a755ddf0fb9cdf06443d593aaeaa13": {
+   "address": "0xd5cce260e7a755ddf0fb9cdf06443d593aaeaa13",
+   "symbol": "KPK_USDC_Yield",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "kpkusdcyield-kpk",
+    "grade": "C+"
+   }
+  },
+  "0x17cdb2a01e7a34cbb3dd4b83260b05d0274c8dab": {
+   "address": "0x17cdb2a01e7a34cbb3dd4b83260b05d0274c8dab",
+   "symbol": "cNGN",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "cngn-compliant-naira",
+    "grade": "D"
+   }
+  },
+  "0x280839980a7ed0d7717f64125fe241012e5f5815": {
+   "address": "0x280839980a7ed0d7717f64125fe241012e5f5815",
+   "symbol": "strUSD",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "strusd-tori",
+    "grade": "D"
+   }
+  },
+  "0xbed7d999f1d71ac70c263f64c7c7e009d691be2e": {
+   "address": "0xbed7d999f1d71ac70c263f64c7c7e009d691be2e",
+   "symbol": "MYRC",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "myrc-blox",
+    "grade": "B+"
+   }
+  },
+  "0xe346c29b5b60ef870b9724c57ccfbbc631e47dee": {
+   "address": "0xe346c29b5b60ef870b9724c57ccfbbc631e47dee",
+   "symbol": "wiTRY",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "witry-brix",
+    "grade": "D"
+   }
+  },
+  "0x1dd91a111606382b77a917633ed90feaf25e0f76": {
+   "address": "0x1dd91a111606382b77a917633ed90feaf25e0f76",
+   "symbol": "mGLO",
+   "chain": "ethereum",
+   "pharos": {
+    "id": "mglo-midas-fasanara",
+    "grade": null
+   }
+  }
+ }
+}
