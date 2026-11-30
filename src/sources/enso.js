@@ -64,7 +64,15 @@ export function parseBundle(raw, tokenOut) {
 }
 
 /** URL Route GET: массивы — повторяющимися параметрами, slippage — bps. */
-export function buildRouteUrl({ fromAddress, tokenIn, tokenOut, amountIn, slippageBps, chainId = 1 }) {
+export function buildRouteUrl({
+  fromAddress,
+  tokenIn,
+  tokenOut,
+  amountIn,
+  slippageBps,
+  chainId = 1,
+  effort,
+}) {
   const u = new URL('/api/v1/shortcuts/route', ENSO_BASE);
   u.searchParams.set('chainId', String(chainId));
   u.searchParams.set('fromAddress', fromAddress);
@@ -74,6 +82,8 @@ export function buildRouteUrl({ fromAddress, tokenIn, tokenOut, amountIn, slippa
   u.searchParams.append('amountIn', String(amountIn));
   u.searchParams.set('slippage', String(slippageBps));
   u.searchParams.set('routingStrategy', 'router');
+  // effort=light — дешевле (220 против 309 кредитов, 2026-12-01) при том же маршруте стейбл-пулов
+  if (effort) u.searchParams.set('effort', effort);
   return u.toString();
 }
 
@@ -113,6 +123,16 @@ export function buildBundle({ wallet, vaultIn, lpIn, lpOut, vaultOut, shares, sl
   return actions;
 }
 
+/** Остаток и цена запроса в кредитах Enso — из заголовков ответа (x-enso-credits-*). */
+function credits(r) {
+  const h = r?.headers;
+  const num = (k) => {
+    const v = h?.get?.(k);
+    return v === null || v === undefined || v === '' ? null : Number(v);
+  };
+  return { creditsRemaining: num('x-enso-credits-remaining'), creditsCost: num('x-enso-credits-request') };
+}
+
 const auth = (key) => ({ authorization: `Bearer ${key}` });
 const isNoRoute = (e) =>
   e instanceof NoRouteError ||
@@ -136,10 +156,11 @@ export async function quoteSwitch(http, key, p) {
         tokenOut: p.vaultOut,
         amountIn: p.shares,
         slippageBps: p.slippageBps,
+        effort: p.effort,
       }),
       { source: 'enso', timeoutMs: 30_000, headers: auth(key) },
     );
-    return { routeKind: 'route', ...parseRoute(r.data), fetchedAt: r.fetched_at };
+    return { routeKind: 'route', ...parseRoute(r.data), fetchedAt: r.fetched_at, ...credits(r) };
   } catch (e) {
     if (!isNoRoute(e)) throw e;
     routeErr = e;
@@ -157,7 +178,12 @@ export async function quoteSwitch(http, key, p) {
       timeoutMs: 45_000,
       headers: auth(key),
     });
-    return { routeKind: 'bundle', ...parseBundle(r.data, p.vaultOut), fetchedAt: r.fetched_at };
+    return {
+      routeKind: 'bundle',
+      ...parseBundle(r.data, p.vaultOut),
+      fetchedAt: r.fetched_at,
+      ...credits(r),
+    };
   } catch (e) {
     if (!isNoRoute(e)) throw e;
     bundleErr = e;

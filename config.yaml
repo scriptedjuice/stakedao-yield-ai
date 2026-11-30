@@ -24,6 +24,7 @@ rule:
   slippage_bps: 30
   top_n_candidates: 5
   dedupe_hours: 24
+  enso_min_credits: 10000       # ниже — автоматические котировки Enso выключаются (кнопка 🔄 работает)
   risk_premium_per_step: 0.015  # +1,5 п.п. эфф. APY за каждую ступень Pharos вниз (A→B- = 4 ступени = +6 п.п.)
 research:
   lookback_days: 14

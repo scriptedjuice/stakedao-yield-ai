@@ -32,6 +32,17 @@ export function quotesRepo(db) {
       const r = db.prepare('SELECT * FROM swap_quotes WHERE id = ?').get(id);
       return r ? { ...r, tx: fromJson(r.tx, null) } : null;
     },
+    /** Последняя котировка пары (кошелёк, из волта, в волт) — для паузы между котировками (экономия кредитов Enso). */
+    lastForPair(wallet, fromVault, toVault) {
+      return (
+        db
+          .prepare(
+            `SELECT q.* FROM swap_quotes q JOIN positions p ON p.id = q.position_id
+              WHERE p.wallet = ? AND p.vault = ? AND q.to_vault = ? ORDER BY q.fetched_at DESC, q.id DESC LIMIT 1`,
+          )
+          .get(wallet, fromVault, toVault) ?? null
+      );
+    },
     /** Старые calldata не храним (храним только для текущей котировки). */
     dropTxOlderThan(ts) {
       db.prepare('UPDATE swap_quotes SET tx = NULL WHERE tx IS NOT NULL AND fetched_at < ?').run(ts);

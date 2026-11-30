@@ -116,21 +116,8 @@ test('candidates are pre-filtered by effective APY: expiring rewards do not hide
   db.close();
 });
 
-test('worse-grade candidates are quoted only when their APY premium covers the risk steps', async () => {
-  // позиция USDT/crvUSD (C+); frxUSD/USG и др. с оценкой C — на ступень хуже
-  const grades = (qs, cycle) =>
-    qs.map((q) => cycle.rows.find((r) => r.vault.address === q.vaultOut).risk.worstGrade);
-  const a = await setup();
-  await runProposals({
-    db: a.db,
-    cfg,
-    settings: { ...settings, risk_premium_per_step: 0.015 },
-    cycle: a.cycle,
-    deps: a.deps,
-  });
-  assert.ok(grades(a.quotes, a.cycle).includes('C'), 'C-grade candidate with big premium is quoted');
-  a.db.close();
-
+test('huge risk premium = never quote a worse-grade vault (premium logic: unit tests select-candidates)', async () => {
+  // позиция USDT/crvUSD (C+); с премией 1 (100 п.п. за ступень) кандидаты C/C- не котируются
   const b = await setup();
   await runProposals({
     db: b.db,
@@ -139,8 +126,49 @@ test('worse-grade candidates are quoted only when their APY premium covers the r
     cycle: b.cycle,
     deps: b.deps,
   });
-  assert.ok(!grades(b.quotes, b.cycle).includes('C'), 'huge premium = never worse risk');
+  const grades = b.quotes.map(
+    (q) => b.cycle.rows.find((r) => r.vault.address === q.vaultOut).risk.worstGrade,
+  );
+  assert.ok(!grades.some((g) => g === 'C' || g === 'C-'), grades.join(','));
   b.db.close();
+});
+
+test('Enso credits: at most one quote per position per cycle', async () => {
+  const { db, cycle, deps, quotes } = await setup();
+  await runProposals({ db, cfg, settings: { ...settings, top_n_candidates: 5 }, cycle, deps });
+  assert.equal(quotes.length, 1);
+  db.close();
+});
+
+test('Enso credits: active proposal for the position → no new quotes', async () => {
+  const { db, cycle, deps, quotes } = await setup();
+  await runProposals({ db, cfg, settings, cycle, deps }); // предложение отправлено
+  const n = quotes.length;
+  await runProposals({ db, cfg, settings, cycle, deps });
+  assert.equal(quotes.length, n);
+  db.close();
+});
+
+test('Enso credits: the same pair is not re-quoted within 6 h when the position barely changed', async () => {
+  const { db, cycle, deps, quotes } = await setup();
+  const base = deps.quote;
+  deps.quote = async (p) => ({ ...(await base(p)), amountOut: '1' }); // невыгодно → предложения нет
+  await runProposals({ db, cfg, settings, cycle, deps });
+  assert.equal(quotes.length, 1);
+  await runProposals({ db, cfg, settings, cycle, deps }); // через «час» — та же пара в кэше
+  assert.equal(quotes.length, 1, 'cached pair skipped');
+  const t = deps.now();
+  deps.now = () => t + 7 * 3600; // прошло 7 ч
+  await runProposals({ db, cfg, settings, cycle, deps });
+  assert.equal(quotes.length, 2);
+  db.close();
+});
+
+test('Enso credits: hourly cycle asks Enso for a light quote', async () => {
+  const { db, cycle, deps, quotes } = await setup();
+  await runProposals({ db, cfg, settings, cycle, deps });
+  assert.equal(quotes[0].effort, 'light');
+  db.close();
 });
 
 test('no wallets → nothing scanned', async () => {

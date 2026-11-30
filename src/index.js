@@ -22,6 +22,7 @@ import { createChainClient } from './chain/client.js';
 import { scanPositions, sharesToAssets } from './chain/positions.js';
 import { currentGasPrice } from './chain/gas.js';
 import { quoteSwitch } from './sources/enso.js';
+import { createEnsoBudget } from './sources/enso-budget.js';
 
 async function main() {
   loadDotEnv();
@@ -40,14 +41,22 @@ async function main() {
   if (!env.ETH_RPC_URL) log.warn('ETH_RPC_URL не задан: используется публичный RPC');
 
   let notifier;
+  const budget = createEnsoBudget({ settingsRepo: settings, floor: cfg.rule.enso_min_credits });
   let lastCycle = null; // последний полный цикл в памяти — для пересчёта предложений по кнопке
   const chainDeps = () => ({
     log,
     scanPositions: (wallets, vaults) => scanPositions(chain, wallets, vaults),
     sharesToAssets: (vault, shares) => sharesToAssets(chain, vault, shares),
     gasPriceWei: () => currentGasPrice(chain),
+    // каждая котировка обновляет остаток кредитов; при пересечении порога — одно предупреждение
     quote: env.ENSO_API_KEY
-      ? (q) => quoteSwitch(http, /** @type {string} */ (env.ENSO_API_KEY), q)
+      ? async (q) => {
+          const r = await quoteSwitch(http, /** @type {string} */ (env.ENSO_API_KEY), q);
+          const warn = budget.record(r.creditsRemaining);
+          log.info({ credits: r.creditsRemaining, cost: r.creditsCost }, 'котировка Enso');
+          if (warn) await notifier?.alert({ kind: 'enso_credits', text: warn }).catch(() => {});
+          return r;
+        }
       : undefined,
   });
   const cycleAndProposals = async (kind) => {
@@ -66,8 +75,8 @@ async function main() {
       cycle,
       deps: {
         ...chainDeps(),
-        // на паузе и без ключа Enso — только позиции и срочные предупреждения
-        quote: paused ? undefined : chainDeps().quote,
+        // на паузе, без ключа Enso или ниже порога кредитов — только позиции и срочные предупреждения
+        quote: paused || !budget.allowAuto() ? undefined : chainDeps().quote,
         notify: (pr, ctx) => notifier.notify(pr, ctx),
         alert: (a) => notifier.alert(a),
       },
@@ -107,7 +116,7 @@ async function main() {
         settings: settings.all(),
         cycle: lastCycle,
         proposalId: id,
-        deps: chainDeps(),
+        deps: { ...chainDeps(), quote: budget.allowManual() ? chainDeps().quote : undefined },
       });
     },
   });

@@ -108,3 +108,35 @@ test('quoteSwitch tries route, falls back to bundle on no-route, then manual', a
   assert.equal(m.routeKind, 'manual');
   assert.equal(m.amountOut, null);
 });
+
+test('effort=light goes into the route URL; default effort is omitted', () => {
+  const base = { fromAddress: W, tokenIn: A, tokenOut: B, amountIn: '1', slippageBps: 30 };
+  assert.equal(new URL(buildRouteUrl({ ...base, effort: 'light' })).searchParams.get('effort'), 'light');
+  assert.equal(new URL(buildRouteUrl(base)).searchParams.get('effort'), null);
+});
+
+test('quoteSwitch reports remaining Enso credits from response headers', async () => {
+  const http = {
+    now: () => 1,
+    async json(url) {
+      assert.match(url, /effort=light/);
+      const r = { data: fixture('enso-route.json'), source: 'enso', fetched_at: 1 };
+      Object.defineProperty(r, 'headers', {
+        value: new Headers({ 'x-enso-credits-remaining': '93352', 'x-enso-credits-request': '220' }),
+      });
+      return r;
+    },
+  };
+  const q = await quoteSwitch(http, 'KEY', {
+    wallet: W,
+    vaultIn: A,
+    lpIn: '0xaa',
+    lpOut: '0xbb',
+    vaultOut: B,
+    shares: '5',
+    slippageBps: 30,
+    effort: 'light',
+  });
+  assert.equal(q.creditsRemaining, 93352);
+  assert.equal(q.creditsCost, 220);
+});

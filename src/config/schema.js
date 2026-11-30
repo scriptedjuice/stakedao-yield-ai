@@ -35,6 +35,7 @@ export const configSchema = z.object({
     top_n_candidates: z.number().int().min(1).max(20),
     dedupe_hours: z.number().positive(),
     risk_premium_per_step: frac.default(0.015),
+    enso_min_credits: z.number().int().min(0).default(10_000),
   }),
   research: z.object({
     lookback_days: z.number().int().positive(),

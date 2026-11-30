@@ -26,6 +26,61 @@ export function yieldProfile(row, deposit, now) {
   };
 }
 
+// ── Экономия кредитов Enso (2026-12-01): котировка стоит ~220 (light) – 309 кредитов, лимит 100 тыс. навсегда ──
+/** Газ перехода волт→волт по живым котировкам Enso (1,84 млн, 2026-12-01) с запасом. */
+export const EST_GAS_UNITS = 1_900_000n;
+/** Оценка потерь свопа до котировки: живые 2–5 bps для стейбл-пулов. */
+export const EST_SLIPPAGE = 0.0005;
+/** Ту же пару не котируем повторно в течение 6 ч, если сумма позиции изменилась меньше чем на 10 %. */
+export const QUOTE_COOLDOWN_SEC = 6 * 3600;
+const QUOTE_COOLDOWN_VALUE_CHANGE = 0.1;
+/** Котировок на позицию за часовой цикл. */
+export const MAX_QUOTES_PER_POSITION = 1;
+
+/** Оценка издержек перехода без Enso. */
+export function estimateCostUsd({ valueUsd, gasPriceWei, ethUsd }) {
+  const gasUsd = (Number(EST_GAS_UNITS * BigInt(gasPriceWei ?? 0n)) / 1e18) * (ethUsd ?? 0);
+  return { gasUsd, slippageUsd: valueUsd * EST_SLIPPAGE };
+}
+
+/**
+ * Отбор кандидатов до котировки (чистая функция). Порядок:
+ * 1) a_estimated — эфф. APY выше на премию за риск и оценочная окупаемость (газ ~1,9 млн + 5 bps) укладывается в лимит;
+ *    по убыванию оценочной выгоды за 30 дн.;
+ * 2) b_comparable — APY в пределах допуска и риск не хуже: прибыль свопа видна только из котировки (правило б).
+ * @param {{ candidates:{row:any, profile:any}[], fromProfile:any, valueUsd:number, gasPriceWei:bigint, ethUsd:number, settings:any }} p
+ */
+export function selectCandidates({ candidates, fromProfile, valueUsd, gasPriceWei, ethUsd, settings }) {
+  const fromEff = effectiveApy(fromProfile);
+  const est = estimateCostUsd({ valueUsd, gasPriceWei, ethUsd });
+  const estQuote = {
+    valueInUsd: valueUsd,
+    valueOutUsd: valueUsd - est.slippageUsd,
+    gasUsd: est.gasUsd,
+    priceImpact: 0,
+  };
+  const a = [];
+  const b = [];
+  for (const c of candidates) {
+    const eff = effectiveApy(c.profile);
+    if (eff < fromEff - settings.apy_tolerance) continue;
+    const premium = riskPremiumRequired(
+      fromProfile.grade,
+      c.row.risk.worstGrade,
+      settings.risk_premium_per_step,
+    );
+    if (!settings.allow_worse_risk && eff - fromEff < premium) continue;
+    const ev = evaluateSwitch({ from: fromProfile, to: c.profile, quote: estQuote, settings });
+    if (ev.pass && ev.rule === 'a_yield')
+      a.push({ ...c, eff, kind: 'a_estimated', estGain30dUsd: ev.gain30dUsd });
+    else if (Math.abs(eff - fromEff) <= settings.apy_tolerance && premium === 0)
+      b.push({ ...c, eff, kind: 'b_comparable' });
+  }
+  a.sort((x, y) => y.estGain30dUsd - x.estGain30dUsd);
+  b.sort((x, y) => y.eff - x.eff);
+  return [...a, ...b];
+}
+
 /**
  * Котировка Enso для пары (позиция → волт) и проверка правила; котировка сохраняется (SwapQuote).
  * Общая для часового цикла и ручного обновления предложения. Ошибки Enso (сеть/лимиты/ключ) пробрасываются.
@@ -44,9 +99,11 @@ export async function quoteAndEvaluate({
   gasPrice,
   ethUsd,
   now,
+  effort,
 }) {
   const qRepo = quotesRepo(db);
   const q = await deps.quote({
+    ...(effort ? { effort } : {}),
     wallet: pos.wallet,
     tokenIn: pos.tokenIn,
     vaultIn: pos.vault,
@@ -141,30 +198,44 @@ export async function runProposals({ db, cfg, settings, cycle, deps }) {
     }
     if (!deps.quote) continue;
 
-    // кандидаты: допущенные волты, APY на вход с суммой позиции, не ниже текущего минус допуск
-    // Сравнение — по эффективному APY на 30 дней (временные награды только на оплаченный срок, FR-012), иначе
-    // истекающие награды текущего волта прячут кандидатов с лучшей органикой (BOLD/USDC 01.12.2026: 21 % ном., 3,8 % эфф.).
-    // Кандидаты с худшей оценкой Pharos без достаточной премии за риск (risk_premium_per_step за ступень) отсекаются
-    // до котировки — правило всё равно их отклонит; экономия кредитов Enso.
-    const fromEff = effectiveApy(fromProfile);
-    const candidates = cycle.ranking.top
-      .filter((r) => r.vault.address !== pos.vault)
-      .map((r) => {
-        const profile = yieldProfile(r, pos.valueUsd, now());
-        return { row: r, profile, eff: effectiveApy(profile) };
-      })
-      .filter((c) => c.eff >= fromEff - settings.apy_tolerance)
-      .filter(
-        (c) =>
-          settings.allow_worse_risk ||
-          c.eff - fromEff >=
-            riskPremiumRequired(fromProfile.grade, c.row.risk.worstGrade, settings.risk_premium_per_step),
-      )
-      .sort((a, b) => b.eff - a.eff)
-      .slice(0, settings.top_n_candidates);
+    // Активное предложение по позиции уже есть → новых котировок не берём (обновить можно кнопкой 🔄).
+    if (prRepo.activeFor(pos.wallet, pos.vault).length) {
+      result.skipped.push({ position: positionId, reason: 'active_proposal' });
+      continue;
+    }
+
+    // Кандидаты сравниваются по эффективному APY на 30 дней (временные награды — только на оплаченный срок, FR-012:
+    // BOLD/USDC 01.12.2026 — 21 % ном., 3,8 % эфф.), с премией за риск и оценкой издержек до котировки
+    // (selectCandidates). Котируем не больше MAX_QUOTES_PER_POSITION пар, пропуская недавно котированные.
+    const ranked = selectCandidates({
+      candidates: cycle.ranking.top
+        .filter((r) => r.vault.address !== pos.vault)
+        .map((r) => ({ row: r, profile: yieldProfile(r, pos.valueUsd, now()) }))
+        .sort((a, b) => effectiveApy(b.profile) - effectiveApy(a.profile))
+        .slice(0, settings.top_n_candidates),
+      fromProfile,
+      valueUsd: pos.valueUsd,
+      gasPriceWei: gasPrice,
+      ethUsd,
+      settings,
+    });
+    const toQuote = [];
+    for (const c of ranked) {
+      if (toQuote.length >= MAX_QUOTES_PER_POSITION) break;
+      const last = qRepo.lastForPair(pos.wallet, pos.vault, c.row.vault.address);
+      const fresh = last && now() - last.fetched_at < QUOTE_COOLDOWN_SEC;
+      const sameSize =
+        last &&
+        Math.abs(pos.valueUsd - (last.value_in_usd ?? 0)) <= QUOTE_COOLDOWN_VALUE_CHANGE * pos.valueUsd;
+      if (fresh && sameSize) {
+        result.skipped.push({ position: positionId, to: c.row.vault.address, reason: 'quote_cooldown' });
+        continue;
+      }
+      toQuote.push(c);
+    }
 
     let best = null;
-    for (const c of candidates) {
+    for (const c of toQuote) {
       let r;
       try {
         r = await quoteAndEvaluate({
@@ -180,6 +251,7 @@ export async function runProposals({ db, cfg, settings, cycle, deps }) {
           gasPrice,
           ethUsd,
           now,
+          effort: 'light', // −30 % кредитов; кнопка 🔄 и подпись — обычная котировка
         });
       } catch (e) {
         result.errors.push({ position: positionId, to: c.row.vault.address, error: String(e?.message ?? e) });
