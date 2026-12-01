@@ -108,7 +108,7 @@ test('/top: recurring weekly reward is shown as such, not as "ends on …"', () 
     .find((l) => /BOLD/.test(l));
   assert.match(line, /<b>21\.14%<\/b>/);
   // решение 2026-12-01: сумму следующего пополнения не угадываем — без ⌛ и «дальше ~X%»
-  assert.match(line, /🔁 пополняется еженедельно, сумма заранее неизвестна/);
+  assert.match(line, /🔁 89% — награду докидывают вручную раз в неделю, сумма каждый раз разная/);
   assert.doesNotMatch(line, /⌛|дальше/);
   assert.doesNotMatch(line, /эфф/);
 });
