@@ -39,3 +39,6 @@ export const ALL_ROUTES = {
   'safety-grades': 'pharos-grades.json',
   'coins.llama.fi/prices': 'defillama-prices.json',
 };
+
+/** Маршрут Merkl (необязательный источник): без него ставки Merkl берутся из StakeDao как есть. */
+export const MERKL_ROUTE = { 'api.merkl.xyz/v4/opportunities': 'merkl-stakedao.json' };

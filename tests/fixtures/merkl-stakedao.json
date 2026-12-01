@@ -1,0 +1,98 @@
+[
+ {
+  "chainId": 1,
+  "type": "ERC20LOGPROCESSOR",
+  "identifier": "0x0F67C05A034fEC0183ad74d3be42c8Ba27F6c4c4",
+  "name": "Stake pyUSD/crvUSD in Stake DAO Gauge",
+  "status": "LIVE",
+  "tvl": 19557105.004948862,
+  "apr": 1.586715821393175,
+  "dailyRewards": 850.1799433424659,
+  "liveCampaigns": 1,
+  "latestCampaignEnd": "1816459079",
+  "id": "8633755326171014660",
+  "protocol": {
+   "id": "Stake DAO"
+  }
+ },
+ {
+  "chainId": 1,
+  "type": "MORPHOSUPPLY",
+  "identifier": "0xeB94EB6BefBca98a0A1268E96F9690DB0fD2A8b4",
+  "name": "Supply frxUSD on stakedao-frxSVUSD/frxUSD 86%",
+  "status": "LIVE",
+  "tvl": 155058.28115880495,
+  "apr": 6,
+  "dailyRewards": 25.48903251925561,
+  "liveCampaigns": 1,
+  "latestCampaignEnd": "1796774400",
+  "id": "5584048583234271964",
+  "protocol": {
+   "id": "morpho"
+  }
+ },
+ {
+  "chainId": 1,
+  "type": "ERC20LOGPROCESSOR",
+  "identifier": "0x912Ad922be2899c5160bF2cd1Ea62071F387F608",
+  "name": "Stake MUSD/USDC/USDT in Stake DAO Gauge",
+  "status": "LIVE",
+  "tvl": 636853.3988465379,
+  "apr": 1.1558244536795028,
+  "dailyRewards": 20.16686936426669,
+  "liveCampaigns": 1,
+  "latestCampaignEnd": "1796378400",
+  "id": "5980435634442300244",
+  "protocol": {
+   "id": "Stake DAO"
+  }
+ },
+ {
+  "chainId": 1,
+  "type": "ERC20LOGPROCESSOR",
+  "identifier": "0xCE13e39534082FCF8f13F6D84e6D95414D14271e",
+  "name": "Supply to Stake DAO frxUSD v2 vault on Morpho on Ethereum",
+  "status": "LIVE",
+  "tvl": 389337.4510009533,
+  "apr": 1.7152879263244198,
+  "dailyRewards": 18.29659798856029,
+  "liveCampaigns": 2,
+  "latestCampaignEnd": "1798639200",
+  "id": "16699555744107782518",
+  "protocol": {
+   "id": "morpho"
+  }
+ },
+ {
+  "chainId": 1,
+  "type": "MORPHOSUPPLY",
+  "identifier": "0x4fbDeB7979204a25B8Dec7e4ED65998D358D32de",
+  "name": "Supply frxUSD on stakedao-frxUsDOLA/frxUSD 91.5%",
+  "status": "LIVE",
+  "tvl": 198455.4471094439,
+  "apr": 2,
+  "dailyRewards": 10.874271074490077,
+  "liveCampaigns": 1,
+  "latestCampaignEnd": "1796860800",
+  "id": "5165773022894903778",
+  "protocol": {
+   "id": "morpho"
+  }
+ },
+ {
+  "chainId": 1,
+  "type": "ERC20LOGPROCESSOR",
+  "identifier": "0x4ab25441479eb2C7413D01Ae736E9282094ca243",
+  "name": "Stake frxUSD/sUSDat in Stake DAO Gauge",
+  "status": "LIVE",
+  "tvl": 14207.13853238775,
+  "apr": 0,
+  "dailyRewards": 0,
+  "liveCampaigns": 1,
+  "latestCampaignEnd": "1796169599",
+  "id": "2928388344063530662",
+  "protocol": {
+   "id": "Stake DAO"
+  }
+ }
+]

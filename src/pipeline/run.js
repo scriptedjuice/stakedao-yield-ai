@@ -13,6 +13,7 @@ import { scrub } from '../lib/log.js';
 import { effectiveApy } from '../domain/switch-rule.js';
 import { yieldProfile } from './proposals.js';
 import { collectRecurring } from './recurring.js';
+import { capMerkl } from '../sources/merkl.js';
 
 /** Устойчивый APR регулярных наград (сумма по токенам) или null, если регулярных нет. */
 const sustainedOf = (p) => {
@@ -40,8 +41,9 @@ export function buildRows(data, sources, cfg, settings = {}, opts = {}) {
     // Цена LP для оценки позиций и свопов — из одного источника (Curve getAllGauges lpTokenPrice) для всех волтов:
     // StakeDao lpPriceInUsd считается по своим ценам монет, и при оценке свопа A→B разные источники давали ошибку
     // в ~$1–2 на $8K (PYUSD/crvUSD 1,00648 у StakeDao против 1,00634 у Curve, 2026-12-01).
+    // ставка Merkl — не выше, чем у самого Merkl (PYUSD/crvUSD 30.11.2026: 34 % у StakeDao, ~6 % у Merkl)
     const v = {
-      ...sd,
+      ...capMerkl(sd, data.merkl?.get(sd.address)),
       lpPriceStakedao: sd.lpPrice,
       lpPrice: gauge?.lpPrice > 0 ? gauge.lpPrice : sd.lpPrice,
     };

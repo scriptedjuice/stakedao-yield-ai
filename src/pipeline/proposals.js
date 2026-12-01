@@ -12,6 +12,10 @@ import { dedupeDecision } from '../domain/dedupe.js';
 import { flagsRu } from '../bot/format.js';
 import { explainAlternatives } from '../research/explain.js';
 import { reconcileProposals } from './reconcile.js';
+import { apyDrop } from '../domain/apy-drop.js';
+
+const APY_DROP_REPEAT_SEC = 12 * 3600;
+const pct = (x) => `${(x * 100).toFixed(2)}%`;
 
 const QUOTE_TTL_SEC = 15 * 60; // котировка в БД; на странице подписи — свежая (TTL 2 мин)
 const PROPOSAL_TTL_SEC = 24 * 3600;
@@ -214,7 +218,34 @@ export async function runProposals({ db, cfg, settings, cycle, deps }) {
     const fromRow = rowsByVault.get(pos.vault);
     if (!fromRow) continue;
     const fromProfile = yieldProfile(fromRow, pos.valueUsd, now());
+    // пик APY позиции за сутки — до записи текущего скана
+    const peak = db
+      .prepare(
+        `SELECT max(p.apy_current) AS m FROM positions p JOIN runs r ON r.id = p.run_id
+         WHERE p.wallet = ? AND p.vault = ? AND p.run_id != ? AND r.started_at >= ?`,
+      )
+      .get(pos.wallet, pos.vault, cycle.runId, now() - 86_400)?.m;
     const positionId = pRepo.save(cycle.runId, { ...pos, apyCurrent: fromProfile.apy });
+    const d = apyDrop(peak, fromProfile.apy);
+    const dropKey = `_apy_drop:${pos.wallet}:${pos.vault}`;
+    const lastDrop = Number(db.prepare('SELECT value FROM settings WHERE key = ?').get(dropKey)?.value ?? 0);
+    if (d.drop && now() - lastDrop >= APY_DROP_REPEAT_SEC) {
+      db.prepare(
+        'INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value',
+      ).run(dropKey, String(now()));
+      const cap = fromRow.vault.merklCap;
+      await deps.alert({
+        kind: 'apy_drop',
+        chatId: chatOf.get(pos.wallet),
+        text: [
+          `📉 Доходность позиции ${fromRow.vault.name} ($${pos.valueUsd.toFixed(0)}) упала: ${pct(d.peak)} → ${pct(d.current)} за сутки.`,
+          cap ? `Награда Merkl по данным Merkl ${pct(cap.merkl)} (StakeDao показывает ${pct(cap.stakedao)}).` : '',
+          'Лучшие варианты — /top.',
+        ]
+          .filter(Boolean)
+          .join('\n'),
+      });
+    }
     result.positions.push({ ...pos, id: positionId, apy: fromProfile.apy });
 
     // срочное уведомление: позиция в волте с блокирующими флагами (T063)

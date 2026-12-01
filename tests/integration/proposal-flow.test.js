@@ -267,3 +267,26 @@ test('position gone and not in the target vault → proposal expires quietly', a
   assert.equal(proposalsRepo(db).get(notified[0].id).status, 'expired');
   db.close();
 });
+
+test('held position APY drops sharply vs the last 24 h → alert once (not every cycle)', async () => {
+  // Живой случай 2026-12-01: PYUSD/crvUSD 34 % → 10,8 % за ночь, уведомления не было
+  const { db, cycle, deps } = await setup();
+  const alerts = [];
+  deps.alert = async (a) => alerts.push(a);
+  delete deps.quote; // только скан позиций
+  await runProposals({ db, cfg, settings, cycle, deps });
+  const cut = async () => {
+    const c = await runCycle({ db, http: fixtureHttp(ALL_ROUTES), cfg, settings, kind: 'manual' });
+    const r = c.rows.find((x) => x.vault.name === 'USDT/crvUSD');
+    r.vault = { ...r.vault, apr: { ...r.vault.apr, fees: 0.001, crv: 0.001, extras: 0, total: 0.002 } };
+    return c;
+  };
+  await runProposals({ db, cfg, settings, cycle: await cut(), deps });
+  const drop = alerts.filter((a) => a.kind === 'apy_drop');
+  assert.equal(drop.length, 1);
+  assert.match(drop[0].text, /USDT\/crvUSD/);
+  assert.match(drop[0].text, /→ 0\.\d\d%/);
+  await runProposals({ db, cfg, settings, cycle: await cut(), deps });
+  assert.equal(alerts.filter((a) => a.kind === 'apy_drop').length, 1, 'deduped');
+  db.close();
+});
