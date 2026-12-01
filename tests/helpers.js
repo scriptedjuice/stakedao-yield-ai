@@ -42,3 +42,6 @@ export const ALL_ROUTES = {
 
 /** Маршрут Merkl (необязательный источник): без него ставки Merkl берутся из StakeDao как есть. */
 export const MERKL_ROUTE = { 'api.merkl.xyz/v4/opportunities': 'merkl-stakedao.json' };
+
+/** Маршрут Votemarket (необязательный источник): брайбы за голоса по гейджам. */
+export const VOTEMARKET_ROUTE = { 'hub.stakedao.org/v1/votemarket': 'votemarket-campaigns.json' };

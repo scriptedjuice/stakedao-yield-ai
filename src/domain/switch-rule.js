@@ -1,4 +1,5 @@
 // @ts-check
+import { crvOverHorizon } from './epoch.js';
 // Экономика и правило перехода (research R7, FR-011, FR-012). Детерминированно, без LLM (конституция IV).
 import { gradeRank } from './grades.js';
 
@@ -8,9 +9,12 @@ const UNKNOWN_RUNWAY_DAYS = 7; // срок наград неизвестен →
 
 /** APY на горизонте: временные награды — только на оплаченный срок (FR-012). */
 export function effectiveApy(
-  { organicApy, temporaryApy, runwayDays, temporaryParts },
+  { organicApy: organicNow, temporaryApy, runwayDays, temporaryParts, crv, crvK, at },
   horizonDays = DEFAULT_HORIZON_DAYS,
 ) {
+  // CRV: текущий вес гейджа до четверга, вес следующей эпохи — после (US5)
+  const organicApy =
+    crv !== undefined && at !== undefined ? organicNow - crv + crvOverHorizon(crv, crvK, at, horizonDays) : organicNow;
   const part = (apy, rd, sustained = 0) => {
     const days = rd === null || rd === undefined ? UNKNOWN_RUNWAY_DAYS : Math.max(rd, 0);
     const paid = Math.min(1, days / horizonDays);

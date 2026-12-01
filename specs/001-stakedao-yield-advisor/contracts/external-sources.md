@@ -31,3 +31,10 @@
 Берутся возможности `protocol.id = "Stake DAO"`; `identifier` = адрес волта StakeDao, `apr` — в процентах, `dailyRewards` — USD/день.
 Ставка Merkl волта = min(ставка StakeDao, ставка Merkl): 30.11.2026 StakeDao показывал ybwcrvUSD на PYUSD/crvUSD 24–34 %,
 Merkl — 1,6–6 % (кампания «голландский аукцион», ставка плавает). Отказ источника → ставка StakeDao без поправки.
+
+## Votemarket v2 (необязательный, US5, 2026-12-01)
+
+`GET https://hub.stakedao.org/v1/votemarket/curve/campaigns` — без ключа, ~5 МБ. Кампании на Arbitrum (`chainId` 42161),
+гейджи — на Ethereum (`gaugeChainId` 1); фильтр — `gaugeChainId = 1`, не `chainId`. Активные: не `isClosed`/`isCanceled`,
+`endTimestamp > now`; неделя = период, покрывающий now; USD = `rewardPerPeriod × rewardTokenPrice`. Брайбы платятся
+голосующим veCRV, LP получают их косвенно — через вес гейджа (CRV-доход следующих эпох).

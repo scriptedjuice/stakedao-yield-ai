@@ -77,6 +77,8 @@ export function buildRows(data, sources, cfg, settings = {}, opts = {}) {
       pool,
       tvl: v.tvl,
       recurring: v.gauge ? (data.recurring?.get(v.gauge) ?? null) : null,
+      // брайбы Votemarket за голоса по гейджу (US5): идут голосующим, поддерживают вес гейджа
+      bribes: v.gauge ? (data.votemarket?.get(v.gauge) ?? null) : null,
       yield: y,
       risk,
       lbTotal: lb?.total ?? null,
@@ -113,8 +115,10 @@ export async function runCycle({ db, http, cfg, settings = {}, kind = 'hourly', 
       () => new Map(),
     );
     const rows = buildRows(data, sources, cfg, settings);
-    const nextRows =
-      kind === 'epoch_forecast' ? buildRows(data, sources, cfg, settings, { epoch: 'next' }) : null;
+    // прогноз на следующую эпоху (вес гейджа gauge_future_relative_weight) — в каждом цикле: дёшево, нужен в /top
+    const nextRows = buildRows(data, sources, cfg, settings, { epoch: 'next' });
+    const nextApy = new Map(nextRows.map((r) => [r.vault.address, r.yield.total]));
+    for (const r of rows) r.apyNextEpoch = nextApy.get(r.vault.address) ?? null;
     persist(
       db,
       runId,
@@ -181,6 +185,8 @@ function persist(db, runId, rows, nextRows, now, depositUsd, horizonDays) {
         apy_effective: effectiveApy(yieldProfile(r, depositUsd, now), horizonDays),
         rewards_sustained_apy: sustainedOf(yieldProfile(r, depositUsd, now)),
         rewards_end: v.rewardsEnd ?? null,
+        bribes_weekly_usd: r.bribes?.weeklyUsd ?? null,
+        bribes_end: r.bribes?.end ?? null,
         sources: r.sources,
       });
       risk.save(runId, v.address, r.risk);

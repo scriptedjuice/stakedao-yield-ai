@@ -40,7 +40,11 @@ export function createScheduler({ cfg, runCycle, log }) {
     start() {
       const opts = { timezone: 'UTC', protect: true, catch: (e) => log?.error({ err: e }, 'ошибка задачи') };
       jobs.push(new Cron(cfg.schedule.hourly, opts, () => trigger('hourly')));
-      // epoch_forecast / epoch_actual — US5 (T086)
+      // US5: прогноз эпохи (ср 20:00 UTC) и факт после смены весов (чт 00:30 UTC) — с отчётом в бот
+      if (cfg.schedule.epoch_forecast)
+        jobs.push(new Cron(cfg.schedule.epoch_forecast, opts, () => trigger('epoch_forecast')));
+      if (cfg.schedule.epoch_actual)
+        jobs.push(new Cron(cfg.schedule.epoch_actual, opts, () => trigger('epoch_actual')));
       return this;
     },
     /** Ежедневная служебная задача (резервная копия и т.п.). */

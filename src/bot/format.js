@@ -76,7 +76,13 @@ function topLine(x, i, held, now, horizonDays) {
     .map((f) => FLAG_ICON[f])
     .filter(Boolean)
     .join('');
-  return `${i + 1}. ${held?.has(x.name) ? '★ ' : ''}<a href="https://app.stakedao.org/strategies/curve/1/${x.address}">${esc(x.name)}</a> ${apy} · ${esc(x.worst_grade)} · ${usd(x.pool_tvl_usd ?? x.tvl_usd)}${gift}${icons ? ` ${icons}` : ''}`;
+  // US5: прогноз на новую эпоху (чт 00:00 UTC), если вес гейджа заметно меняет APY; брайбы за голоса в неделю
+  const next =
+    x.apy_next_epoch !== null && x.apy_next_epoch !== undefined && Math.abs(x.apy_next_epoch - x.apy_entry) >= 0.005
+      ? ` · 🗓 чт ~${pct(x.apy_next_epoch)}`
+      : '';
+  const bribes = x.bribes_weekly_usd > 0 ? ` · 🗳${usd(x.bribes_weekly_usd)}/нед` : '';
+  return `${i + 1}. ${held?.has(x.name) ? '★ ' : ''}<a href="https://app.stakedao.org/strategies/curve/1/${x.address}">${esc(x.name)}</a> ${apy} · ${esc(x.worst_grade)} · ${usd(x.pool_tvl_usd ?? x.tvl_usd)}${gift}${next}${bribes}${icons ? ` ${icons}` : ''}`;
 }
 
 /**
@@ -104,7 +110,7 @@ export function formatTop(view, opts = {}) {
     );
   lines.push(
     '',
-    `<i>⌛ ставка изменится в ближайшие ${opts.horizonDays ?? 7} дн. · 🎁 доля временных наград · 🔁 награда пополняется еженедельно · 📉 TVL падает · 🆕 новый · ◐ неполная оценка · ★ ваша позиция</i>`,
+    `<i>⌛ ставка изменится в ближайшие ${opts.horizonDays ?? 7} дн. · 🎁 доля временных наград · 🔁 награда пополняется еженедельно · 🗓 APY после смены весов в чт · 🗳 брайбы за голоса (держат вес гейджа) · 📉 TVL падает · 🆕 новый · ◐ неполная оценка · ★ ваша позиция</i>`,
     `Отсеяно: ${view.excluded.length}. Данные: ${isoUtc(view.run.finished_at)} (${ageMinutes(view.run.finished_at, opts.now)} мин назад). ${DISCLAIMER}`,
   );
   return lines.join('\n');
@@ -226,8 +232,21 @@ export function formatProposal(p, ctx) {
     `Издержки: газ до $${gasUsd.toFixed(2)} + потери свопа $${loss.toFixed(2)}  | окупаемость ${p.payback_days === null ? '—' : `${p.payback_days.toFixed(1)} дн.`}`,
     `Выгода: ${signed(p.gain_30d_usd)} за ${ctx.horizonDays ?? 7} дн.  | своп: ${signed(p.swap_pnl_usd)}`,
     `Риск: Pharos ${esc(p.risk_from)} → ${esc(p.risk_to)}${ctx.evaluation?.riskStepsDown ? ` (на ${ctx.evaluation.riskStepsDown} ступ. хуже; премия ${pct(p.apy_to - p.apy_from)} ≥ нужных ${pct(ctx.evaluation.riskPremiumRequired)})` : ''}  Флаги: ${esc(flagsRu(flags))}`,
+    // US5: APY обоих волтов после смены весов в четверг и брайбы целевого гейджа
+    (() => {
+      const nf = ctx.fromRow?.apyNextEpoch;
+      const nt = ctx.toRow?.apyNextEpoch;
+      const b = ctx.toRow?.bribes;
+      const parts = [];
+      if (Number.isFinite(nf) && Number.isFinite(nt)) parts.push(`🗓 после смены весов в чт: ${pct(nf)} → ${pct(nt)}`);
+      if (b?.weeklyUsd > 0) parts.push(`🗳 брайбы гейджа ${usd(b.weeklyUsd)}/нед до ${ddmm(b.end)}`);
+      return parts.join(' | ');
+    })(),
     `Маршрут Enso: ${esc(ctx.quote?.route_kind ?? '—')}${ctx.quote?.price_impact !== null && ctx.quote?.price_impact !== undefined ? `, price impact ${pct(ctx.quote.price_impact)}` : ''}`,
   ];
+  // пустая строка US5 (нет прогноза и брайбов) не нужна
+  const epochIdx = lines.indexOf('');
+  if (epochIdx >= 0) lines.splice(epochIdx, 1);
   if (ctx.rationale) {
     lines.push('', '<b>🤖 Почему этот вариант</b>', esc(ctx.rationale.text));
     const alts = (ctx.rationale.alternatives ?? []).filter((a) => a.status !== 'chosen');

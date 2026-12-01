@@ -13,6 +13,7 @@ import { flagsRu } from '../bot/format.js';
 import { explainAlternatives } from '../research/explain.js';
 import { reconcileProposals } from './reconcile.js';
 import { apyDrop } from '../domain/apy-drop.js';
+import { crvOverHorizon } from '../domain/epoch.js';
 
 const APY_DROP_REPEAT_SEC = 12 * 3600;
 const pct = (x) => `${(x * 100).toFixed(2)}%`;
@@ -44,9 +45,15 @@ export function yieldProfile(row, deposit, now) {
           };
         })
       : undefined;
+  // вес гейджа в следующей эпохе: k = будущий / текущий (US5); CRV на горизонт считается в effectiveApy
+  const g = row.gauge;
+  const crvK = g && g.weightNow > 0 && Number.isFinite(g.weightNext) ? g.weightNext / g.weightNow : null;
   return {
     apy: y.total,
     organicApy: y.fees + y.crv,
+    crv: y.crv,
+    crvK,
+    at: now,
     temporaryApy: y.extras,
     runwayDays: y.extras > 0 ? runwayDays : 0,
     temporaryParts,

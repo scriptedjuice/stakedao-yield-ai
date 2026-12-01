@@ -204,17 +204,17 @@ APY ниже текущего (quickstart сценарий 7).
 
 ### Tests for User Story 5 ⚠️
 
-- [ ] T080 [P] [US5] Контрактные тесты Votemarket campaigns и Paladin (включая отказ 5xx → optional down) в `tests/contract/votemarket.test.js`, `tests/contract/paladin.test.js`
-- [ ] T081 [P] [US5] Юнит-тесты прогноза эпохи (future weight → CRV APY, k-коэффициент агрегатора, ранний вход edge_usd) и `rewards_ending` в `tests/unit/epoch.test.js`
+- [X] T080 [P] [US5] Контрактные тесты Votemarket campaigns (Paladin — с T083) (включая отказ 5xx → optional down) в `tests/contract/votemarket.test.js`, `tests/contract/paladin.test.js`
+- [X] T081 [P] [US5] Юнит-тесты прогноза эпохи (future weight → CRV APY, k-коэффициент агрегатора, ранний вход edge_usd) и `rewards_ending` в `tests/unit/epoch.test.js`
 
 ### Implementation for User Story 5
 
-- [ ] T082 [P] [US5] Реализовать клиент Votemarket (`hub.stakedao.org/v1/votemarket/curve/campaigns`, фильтр chainId=1, активные периоды) в `src/sources/votemarket.js`
-- [ ] T083 [P] [US5] Реализовать клиент Paladin (необязательный) в `src/sources/paladin.js`
-- [ ] T084 [US5] Реализовать репозиторий GaugeRewards (data-model.md GaugeRewards.weight_now, GaugeRewards.weight_next, GaugeRewards.votemarket_campaigns, GaugeRewards.is_killed) в `src/db/gauges.js`
-- [ ] T085 [US5] Реализовать прогноз эпохи и флаг `rewards_ending` в `src/domain/epoch.js`; заполнять YieldSnapshot.apy_next_epoch (data-model.md YieldSnapshot.apy_next_epoch) и учитывать в `src/domain/switch-rule.js`
-- [ ] T086 [US5] Задачи планировщика `epoch_forecast` (ср 20:00 UTC) и `epoch_actual` (чт 00:30 UTC) с отчётом «прогноз vs факт» в бот — `src/scheduler/index.js`, `src/pipeline/epoch.js`
-- [ ] T087 [US5] Показ наград (кампании, runway) в `/top` и в сообщении-предложении — `src/bot/format.js`
+- [X] T082 [P] [US5] Реализовать клиент Votemarket (`hub.stakedao.org/v1/votemarket/curve/campaigns`, фильтр chainId=1, активные периоды) в `src/sources/votemarket.js`
+- [ ] T083 [P] [US5] Реализовать клиент Paladin (необязательный) в `src/sources/paladin.js` — отложено: Votemarket покрывает 53 гейджа StakeDao, Paladin пока не нужен
+- [X] T084 [US5] Реализовать репозиторий GaugeRewards (data-model.md GaugeRewards.weight_now, GaugeRewards.weight_next, GaugeRewards.votemarket_campaigns, GaugeRewards.is_killed) в `src/db/gauges.js` — упрощено: брайбы и прогноз хранятся в yield_snapshots (bribes_weekly_usd, bribes_end, apy_next_epoch), без отдельной таблицы
+- [X] T085 [US5] Реализовать прогноз эпохи и флаг `rewards_ending` в `src/domain/epoch.js`; заполнять YieldSnapshot.apy_next_epoch (data-model.md YieldSnapshot.apy_next_epoch) и учитывать в `src/domain/switch-rule.js`
+- [X] T086 [US5] Задачи планировщика `epoch_forecast` (ср 20:00 UTC) и `epoch_actual` (чт 00:30 UTC) с отчётом «прогноз vs факт» в бот — `src/scheduler/index.js`, `src/pipeline/epoch.js`
+- [X] T087 [US5] Показ наград (кампании, runway) в `/top` и в сообщении-предложении — `src/bot/format.js`
 
 **Checkpoint**: все истории работают
 

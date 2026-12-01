@@ -115,3 +115,17 @@ test('/top: recurring weekly reward is shown as such, not as "ends on …"', () 
 test('/top header: APY now, ordered by the average over the horizon', () => {
   assert.match(formatTop(view, { now: NOW, horizonDays: 7 }), /APY сейчас · порядок по средней за 7 дн\./);
 });
+
+test('/top: next-epoch forecast 🗓 when CRV weight changes, bribes 🗳 per week', () => {
+  const v = {
+    ...view,
+    top: [row('USDT/crvUSD', 0.0431, 0.04, 'C+', { apy_next_epoch: 0.0284, bribes_weekly_usd: 2332 })],
+  };
+  const line = formatTop(v, { now: NOW })
+    .split('\n')
+    .find((l) => /USDT/.test(l));
+  assert.match(line, /🗓 чт ~2\.84%/);
+  assert.match(line, /🗳\$2K\/нед/);
+  const flat = { ...v, top: [row('USDT/crvUSD', 0.0431, 0.0431, 'C+', { apy_next_epoch: 0.043 })] };
+  assert.doesNotMatch(formatTop(flat, { now: NOW }), /🗓 чт/);
+});

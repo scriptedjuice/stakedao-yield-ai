@@ -12,8 +12,8 @@ export function vaultsRepo(db) {
       name = excluded.name, coins = excluded.coins, is_stable = excluded.is_stable, status = excluded.status`);
   const snap = db.prepare(`
     INSERT OR REPLACE INTO yield_snapshots (run_id, vault, tvl_usd, lp_price_usd, apy_fees, apy_crv, apy_extras, apy_merkl,
-      apy_total_stakedao, apy_total_llamabox, apy_entry, apy_next_epoch, temporary_share, rewards_runway_weeks, tvl_growth_14d, sources, pool_tvl_usd, apy_effective, rewards_end, rewards_sustained_apy)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`);
+      apy_total_stakedao, apy_total_llamabox, apy_entry, apy_next_epoch, temporary_share, rewards_runway_weeks, tvl_growth_14d, sources, pool_tvl_usd, apy_effective, rewards_end, rewards_sustained_apy, bribes_weekly_usd, bribes_end)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`);
 
   return {
     /** @param {{address:string, lpToken:string, gauge:string|null, pool:string|null, name:string, coins:any[], isStable:boolean, status:string}} v */
@@ -53,6 +53,8 @@ export function vaultsRepo(db) {
         s.apy_effective ?? null,
         s.rewards_end ?? null,
         s.rewards_sustained_apy ?? null,
+        s.bribes_weekly_usd ?? null,
+        s.bribes_end ?? null,
       );
     },
     get(address) {

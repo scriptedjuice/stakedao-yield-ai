@@ -7,6 +7,7 @@ import { fetchRatingsMap, fetchLlamabox } from '../sources/llamabox.js';
 import { fetchGauges, fetchFallbackPools } from '../sources/curve.js';
 import { fetchPrices } from '../sources/defillama.js';
 import { fetchMerkl } from '../sources/merkl.js';
+import { fetchVotemarket } from '../sources/votemarket.js';
 import { scrub } from '../lib/log.js';
 
 /** Короткое описание ошибки: для zod — число проблем и первый путь, без простыни JSON. */
@@ -25,6 +26,7 @@ const TASKS = {
   curve_gauges: (http) => fetchGauges(http),
   prices: (http) => fetchPrices(http),
   merkl: (http) => fetchMerkl(http),
+  votemarket: (http) => fetchVotemarket(http),
   llamabox_stakedao: (http) => fetchLlamabox(http, 'llamabox_stakedao'),
   llamabox_runway: (http) => fetchLlamabox(http, 'llamabox_runway'),
   llamabox_new_incentives: (http) => fetchLlamabox(http, 'llamabox_new_incentives'),

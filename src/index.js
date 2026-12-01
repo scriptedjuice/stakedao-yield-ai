@@ -14,6 +14,7 @@ import { createLogger } from './lib/log.js';
 import { runCycle } from './pipeline/run.js';
 import { runProposals } from './pipeline/proposals.js';
 import { refreshProposal } from './pipeline/refresh.js';
+import { sendEpochReport } from './pipeline/epoch.js';
 import { createScheduler, needsCycleOnStart } from './scheduler/index.js';
 import { buildServer } from './web/server.js';
 import { createBot } from './bot/index.js';
@@ -118,6 +119,14 @@ async function main() {
       { positions: p.positions.length, sent: p.sent.length, errors: p.errors.length },
       'этап предложений',
     );
+    // US5: отчёт эпохи (среда — прогноз, четверг — прогноз против факта)
+    await sendEpochReport({
+      db,
+      kind,
+      runId: cycle.runId,
+      chats: owners.ids(),
+      alert: (a) => notifier.alert(a),
+    }).catch((e) => log.error({ err: e }, 'отчёт эпохи не отправлен'));
     return { ...cycle, proposals: p };
   };
 
