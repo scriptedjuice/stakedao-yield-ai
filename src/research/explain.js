@@ -74,7 +74,7 @@ export function explainAlternatives({
 /** Шаблонное объяснение (без нейросети). @param {RationaleCtx} c */
 export function templateRationale(c) {
   const lines = [
-    `Выбран ${c.to.name}: ${pp(c.to.apy)} эфф. против ${pp(c.from.apy)} в ${c.from.name}` +
+    `Выбран ${c.to.name}: ${pp(c.to.apy)} в среднем за ${c.horizonDays ?? 7} дн. против ${pp(c.from.apy)} в ${c.from.name}` +
       `${c.to.paybackDays !== null ? `, окупается за ${c.to.paybackDays.toFixed(1)} дн.` : ''}, +${c.to.gain30dUsd.toFixed(2)} за ${c.horizonDays ?? 7} дн.`,
   ];
   if (c.to.grade !== c.from.grade)
@@ -136,12 +136,12 @@ export function createExplainer({ llm, log }) {
       const fallback = { text: templateRationale(c), source: /** @type {const} */ ('template'), model: null };
       if (!llm) return fallback;
       const user = [
-        `Текущий пул: ${c.from.name}, эфф. APY ${pp(c.from.apy)}, Pharos ${c.from.grade}.`,
-        `Выбран: ${c.to.name}, эфф. APY ${pp(c.to.apy)}, Pharos ${c.to.grade}, окупаемость ${c.to.paybackDays === null ? '—' : `${c.to.paybackDays.toFixed(1)} дн.`}, выгода за ${c.horizonDays ?? 7} дн. ${c.to.gain30dUsd.toFixed(2)}, доля временных наград ${pp(c.to.temporaryShare)}.`,
+        `Текущий пул: ${c.from.name}, APY в среднем за ${c.horizonDays ?? 7} дн. ${pp(c.from.apy)}, Pharos ${c.from.grade}.`,
+        `Выбран: ${c.to.name}, APY в среднем за ${c.horizonDays ?? 7} дн. ${pp(c.to.apy)}, Pharos ${c.to.grade}, окупаемость ${c.to.paybackDays === null ? '—' : `${c.to.paybackDays.toFixed(1)} дн.`}, выгода за ${c.horizonDays ?? 7} дн. ${c.to.gain30dUsd.toFixed(2)}, доля временных наград ${pp(c.to.temporaryShare)}.`,
         'Альтернативы:',
         ...c.alternatives
           .filter((a) => a.name !== c.to.name)
-          .map((a) => `- ${a.name}: эфф. APY ${pp(a.apy)}, Pharos ${a.grade} — ${a.reason}`),
+          .map((a) => `- ${a.name}: APY в среднем ${pp(a.apy)}, Pharos ${a.grade} — ${a.reason}`),
       ].join('\n');
       try {
         const r = await llm.chatJson({ system: SYSTEM, user, schema: SCHEMA, name: 'rationale' });

@@ -210,7 +210,9 @@ test('proposal message follows the contract: numbers from the proposal, research
   assert.match(text, /Риск: Pharos/);
   assert.match(text, /ресерч не выполнен/i);
   assert.match(text, /не инвестиционный совет/);
-  assert.match(text, new RegExp(`${n.p.apy_to * 100 > 0 ? (n.p.apy_to * 100).toFixed(2) : ''}%`));
+  // главное число — текущий APY целевого волта; средняя за горизонт — в скобках, только если отличается
+  assert.match(text, new RegExp(`→ ${(n.ctx.toRow.yield.total * 100).toFixed(2)}%`));
+  assert.doesNotMatch(text, /эфф/);
   const buttons = keyboard.inline_keyboard.flat().map((b) => b.text);
   assert.ok(buttons.some((b) => /Отклонить/.test(b)));
   assert.ok(buttons.some((b) => /Детали/.test(b)));

@@ -15,7 +15,7 @@ const row = (name, nominal, eff, grade, o = {}) => ({
   rewards_end: null,
   ...o,
 });
-// Живые данные 2026-12-01 (скриншот пользователя): BOLD/USDC 21 % номинально, эфф. 3,7 % — награды до 03.12
+// Живые данные 2026-12-01 (скриншот пользователя): BOLD/USDC 21 % сейчас, в среднем за неделю 3,7 % — награды до 03.12
 const view = {
   run: { id: 9, finished_at: NOW - 120 },
   top: [
@@ -37,14 +37,17 @@ const view = {
   excluded: new Array(327),
 };
 
-test('/top: one compact line per vault, sorted by effective APY, nominal shown when rewards end soon', () => {
+test('/top: current APY is the main number, sorted by the 7-day average, ⌛ only when a reward ends within the horizon', () => {
   const t = formatTop(view, { n: 10, minGrade: 'C', positionUsd: 10_000, now: NOW });
   const lines = t.split('\n').filter((l) => /^\d+\. /.test(l));
   assert.equal(lines.length, 4);
-  assert.match(lines[0], /PYUSD\/crvUSD.*29\.36%.*C\+.*\$32\.8M.*🎁96% до 24\.07/);
-  assert.match(lines[1], /USDC\/USG/); // эфф. 12,9 % выше, чем эфф. 3,7 % у BOLD/USDC
+  assert.match(lines[0], /PYUSD\/crvUSD.*<b>29\.36%<\/b>.*C\+.*\$32\.8M.*🎁96% до 24\.07/);
+  assert.doesNotMatch(lines[0], /⌛/, 'PYUSD reward lasts past the horizon');
+  assert.match(lines[1], /USDC\/USG/); // в среднем за неделю 12,9 % выше, чем 3,7 % у BOLD/USDC
   const bold = lines.find((l) => /BOLD\/USDC/.test(l));
-  assert.match(bold, /3\.70% эфф\..*\(21\.14% до 03\.12\)/);
+  // после 03.12: 21,14 % × (1 − 0,89) ≈ 2,33 %
+  assert.match(bold, /<b>21\.14%<\/b>.*⌛ награда до 03\.12, дальше ~2\.33%/);
+  assert.doesNotMatch(t, /эфф/);
   assert.match(t, /📉/); // флаг падения TVL
   assert.ok(t.split('\n').length < 22, 'compact');
   assert.match(t, /не инвестиционный совет/);
@@ -65,6 +68,7 @@ test('best now: user holds the best eligible vault', () => {
     settings: { risk_premium_per_step: 0.015 },
   });
   assert.match(s, /✅ Ваша позиция PYUSD\/crvUSD — лучшая/);
+  assert.doesNotMatch(s, /эфф/);
 });
 
 test('best now: a better vault exists for the position (premium for risk respected)', () => {
@@ -79,8 +83,13 @@ test('best now: a better vault exists for the position (premium for risk respect
 test('best now without positions: overall best', () => {
   assert.match(
     bestNow({ view, positions: [], settings: {} }),
-    /🏆 Лучшее сейчас: PYUSD\/crvUSD — 29\.36% эфф\./,
+    /🏆 Лучшее сейчас: PYUSD\/crvUSD — 29\.36%, Pharos C\+/,
   );
+});
+
+test('best now: a vault whose reward ends within the horizon is marked ⌛', () => {
+  const v = { ...view, top: [view.top[1]] };
+  assert.match(bestNow({ view: v, positions: [], settings: {} }), /BOLD\/USDC — 21\.14% ⌛ до 03\.12/);
 });
 
 test('/top: recurring weekly reward is shown as such, not as "ends on …"', () => {
@@ -97,11 +106,12 @@ test('/top: recurring weekly reward is shown as such, not as "ends on …"', () 
   const line = formatTop(v, { now: NOW })
     .split('\n')
     .find((l) => /BOLD/.test(l));
-  assert.match(line, /5\.50% эфф\./);
-  assert.match(line, /21\.14% сейчас · 🔁 еженедельно, обычно ~2\.00%/);
-  assert.doesNotMatch(line, /до 03\.12/);
+  assert.match(line, /<b>21\.14%<\/b>/);
+  // после недели: органика 21,14 % × 11 % ≈ 2,33 % + обычная награда 2,00 %
+  assert.match(line, /⌛ 🔁 награда пополняется еженедельно, дальше обычно ~4\.33%/);
+  assert.doesNotMatch(line, /эфф/);
 });
 
-test('/top header shows the horizon', () => {
-  assert.match(formatTop(view, { now: NOW, horizonDays: 7 }), /эфф\. APY 7 дн\./);
+test('/top header: APY now, ordered by the average over the horizon', () => {
+  assert.match(formatTop(view, { now: NOW, horizonDays: 7 }), /APY сейчас · порядок по средней за 7 дн\./);
 });

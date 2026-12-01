@@ -45,21 +45,33 @@ const FLAG_ICON = {
 const ddmm = (t) => (t ? new Date(t * 1000).toISOString().slice(5, 10).split('-').reverse().join('.') : '');
 const effOf = (x) => x.apy_effective ?? x.apy_entry;
 
-/** Одна строка волта: эффективный APY на горизонт (если временные награды кончаются раньше — ещё и номинальный). */
-function topLine(x, i, held) {
-  const eff = effOf(x);
-  const nominalDiffers = x.apy_entry - eff > 0.005;
+/**
+ * Ставка меняется в пределах горизонта: награда кончается (или кончается её текущий период) раньше, чем через
+ * horizonDays. Тогда — дата и ставка после неё (органика + обычный уровень регулярной награды, если она есть).
+ * @returns {{ until:string, after:number, recurring:boolean }|null}
+ */
+export function rateChange(x, now, horizonDays = 7) {
+  if (!x.rewards_end || !(x.temporary_share > 0)) return null;
+  if (now !== undefined && x.rewards_end - now > horizonDays * 86_400) return null;
   const recurring = x.rewards_sustained_apy !== null && x.rewards_sustained_apy !== undefined;
-  const apy = !nominalDiffers
-    ? `<b>${pct(eff)}</b>`
-    : recurring
+  const after = x.apy_entry * (1 - x.temporary_share) + (recurring ? x.rewards_sustained_apy : 0);
+  return { until: ddmm(x.rewards_end), after, recurring };
+}
+
+/** Одна строка волта: текущий APY; ⌛ — если ставка изменится в пределах горизонта. */
+function topLine(x, i, held, now, horizonDays) {
+  const ch = rateChange(x, now, horizonDays);
+  const apy = `<b>${pct(x.apy_entry)}</b>`;
+  const hourglass = !ch
+    ? ''
+    : ch.recurring
       ? // регулярная награда гейджа: после текущей недели — обычный уровень (медиана пополнений), а не ноль
-        `<b>${pct(eff)} эфф.</b> (${pct(x.apy_entry)} сейчас · 🔁 еженедельно, обычно ~${pct(x.rewards_sustained_apy)})`
-      : `<b>${pct(eff)} эфф.</b> (${pct(x.apy_entry)} до ${ddmm(x.rewards_end)})`;
+        ` · ⌛ 🔁 награда пополняется еженедельно, дальше обычно ~${pct(ch.after)}`
+      : ` · ⌛ награда до ${ch.until}, дальше ~${pct(ch.after)}`;
   const gift =
-    x.temporary_share > 0.3 && !nominalDiffers
+    x.temporary_share > 0.3 && !ch
       ? ` · 🎁${pct(x.temporary_share, 0).replace('%', '')}%${x.rewards_end ? ` до ${ddmm(x.rewards_end)}` : ''}`
-      : '';
+      : hourglass;
   const icons = (x.flags ?? [])
     .map((f) => FLAG_ICON[f])
     .filter(Boolean)
@@ -78,21 +90,21 @@ export function formatTop(view, opts = {}) {
   const n = Math.min(Math.max(opts.n ?? 10, 1), 30);
   const top = [...view.top].sort((a, b) => effOf(b) - effOf(a)).slice(0, n);
   const lines = [
-    `<b>Топ стейбл-волтов StakeDao</b> · эфф. APY ${opts.horizonDays ?? 7} дн. на $${(opts.positionUsd ?? 10_000).toLocaleString('en-US')} · Pharos ≥ ${esc(opts.minGrade ?? 'C')}`,
+    `<b>Топ стейбл-волтов StakeDao</b> · APY сейчас · порядок по средней за ${opts.horizonDays ?? 7} дн. · на $${(opts.positionUsd ?? 10_000).toLocaleString('en-US')} · Pharos ≥ ${esc(opts.minGrade ?? 'C')}`,
   ];
   if (opts.best) lines.push(opts.best);
   lines.push('');
-  top.forEach((x, i) => lines.push(topLine(x, i, opts.held)));
+  top.forEach((x, i) => lines.push(topLine(x, i, opts.held, opts.now, opts.horizonDays ?? 7)));
   if (!top.length) lines.push('Нет волтов, прошедших фильтры риска.');
   const watch = (view.watch ?? []).slice(0, 5);
   if (watch.length)
     lines.push(
       '',
-      `<i>На грани (Pharos на 1–2 ступени ниже, не для переходов):</i> ${watch.map((x) => `${esc(x.name)} ${pct(effOf(x))} ${esc(x.worst_grade)}`).join(' · ')}`,
+      `<i>На грани (Pharos на 1–2 ступени ниже, не для переходов):</i> ${watch.map((x) => `${esc(x.name)} ${pct(x.apy_entry)} ${esc(x.worst_grade)}`).join(' · ')}`,
     );
   lines.push(
     '',
-    `<i>🎁 доля временных наград · 🔁 награда пополняется еженедельно · 📉 TVL падает · 🆕 новый · ◐ неполная оценка · ★ ваша позиция</i>`,
+    `<i>⌛ ставка изменится в ближайшие ${opts.horizonDays ?? 7} дн. · 🎁 доля временных наград · 🔁 награда пополняется еженедельно · 📉 TVL падает · 🆕 новый · ◐ неполная оценка · ★ ваша позиция</i>`,
     `Отсеяно: ${view.excluded.length}. Данные: ${isoUtc(view.run.finished_at)} (${ageMinutes(view.run.finished_at, opts.now)} мин назад). ${DISCLAIMER}`,
   );
   return lines.join('\n');
@@ -106,8 +118,11 @@ export function formatTop(view, opts = {}) {
 export function bestNow({ view, positions, settings }) {
   if (!view?.top?.length) return '';
   const sorted = [...view.top].sort((a, b) => effOf(b) - effOf(a));
+  // текущий APY; ⌛ — если средняя за горизонт заметно ниже (награда кончается раньше)
+  const apyOf = (x) =>
+    `${pct(x.apy_entry)}${x.apy_entry - effOf(x) > 0.005 && x.rewards_end ? ` ⌛ до ${ddmm(x.rewards_end)}` : ''}`;
   if (!positions?.length)
-    return `🏆 Лучшее сейчас: ${esc(sorted[0].name)} — ${pct(effOf(sorted[0]))} эфф., Pharos ${esc(sorted[0].worst_grade)}`;
+    return `🏆 Лучшее сейчас: ${esc(sorted[0].name)} — ${apyOf(sorted[0])}, Pharos ${esc(sorted[0].worst_grade)}`;
   const gradeOf = new Map(view.top.map((x) => [x.name, x.worst_grade]));
   const ranks = ['A+', 'A', 'A-', 'B+', 'B', 'B-', 'C+', 'C', 'C-', 'D', 'F', 'NR'];
   const rank = (g) => ranks.indexOf(String(g ?? 'NR').replace('*', ''));
@@ -115,6 +130,7 @@ export function bestNow({ view, positions, settings }) {
   for (const p of positions) {
     const mine = view.top.find((x) => x.name === p.vault_name);
     const myEff = mine ? effOf(mine) : (p.apy_current ?? 0);
+    const myApy = mine ? apyOf(mine) : pct(p.apy_current ?? 0);
     const myGrade = gradeOf.get(p.vault_name) ?? 'NR';
     const better = sorted.find((x) => {
       if (x.name === p.vault_name) return false;
@@ -124,8 +140,8 @@ export function bestNow({ view, positions, settings }) {
     });
     out.push(
       better
-        ? `💡 Лучше вашей ${esc(p.vault_name)} (${pct(myEff)}): ${esc(better.name)} — ${pct(effOf(better))} эфф., Pharos ${esc(better.worst_grade)}`
-        : `✅ Ваша позиция ${esc(p.vault_name)} — лучшая из допустимых (${pct(myEff)} эфф.)`,
+        ? `💡 Лучше вашей ${esc(p.vault_name)} (${myApy}): ${esc(better.name)} — ${apyOf(better)}, Pharos ${esc(better.worst_grade)}`
+        : `✅ Ваша позиция ${esc(p.vault_name)} — лучшая из допустимых (${myApy})`,
     );
   }
   return out.join('\n');
@@ -194,7 +210,19 @@ export function formatProposal(p, ctx) {
   const lines = [
     `🔁 <b>Переход: ${esc(ctx.fromRow.vault.name)} → ${esc(ctx.toRow.vault.name)}</b>  [правило: ${RULE_RU[p.rule] ?? p.rule}]`,
     `Сумма: ${usd(ctx.position.valueUsd)}   Кошелёк: <code>${short(ctx.wallet)}</code>`,
-    `APY: ${pct(p.apy_from)} → ${pct(p.apy_to)}${toProfileTemp ? ` (временная часть ${pct(toProfileTemp, 0)}${runwayDays !== null ? `, оплачена на ${runwayDays} дн.` : ', срок неизвестен'})` : ''}`,
+    // текущий APY — главное число; решение — по средней за горизонт (её показываем, если отличается)
+    (() => {
+      const nowFrom = ctx.fromRow?.yield?.total ?? p.apy_from;
+      const nowTo = ctx.toRow?.yield?.total ?? p.apy_to;
+      const H = ctx.horizonDays ?? 7;
+      const differs = Math.abs(nowFrom - p.apy_from) > 0.005 || Math.abs(nowTo - p.apy_to) > 0.005;
+      const ends = toProfileTemp && runwayDays !== null && runwayDays < H;
+      return [
+        `APY: ${pct(nowFrom)} → ${pct(nowTo)}`,
+        differs ? ` (в среднем за ${H} дн.: ${pct(p.apy_from)} → ${pct(p.apy_to)})` : '',
+        ends ? ` ⌛ награда до ${ddmm(runwayEnd)}` : '',
+      ].join('');
+    })(),
     `Издержки: газ до $${gasUsd.toFixed(2)} + потери свопа $${loss.toFixed(2)}  | окупаемость ${p.payback_days === null ? '—' : `${p.payback_days.toFixed(1)} дн.`}`,
     `Выгода: ${signed(p.gain_30d_usd)} за ${ctx.horizonDays ?? 7} дн.  | своп: ${signed(p.swap_pnl_usd)}`,
     `Риск: Pharos ${esc(p.risk_from)} → ${esc(p.risk_to)}${ctx.evaluation?.riskStepsDown ? ` (на ${ctx.evaluation.riskStepsDown} ступ. хуже; премия ${pct(p.apy_to - p.apy_from)} ≥ нужных ${pct(ctx.evaluation.riskPremiumRequired)})` : ''}  Флаги: ${esc(flagsRu(flags))}`,
@@ -275,7 +303,7 @@ export function formatRefresh(r, now = Math.floor(Date.now() / 1000)) {
     ev.pass
       ? `✅ Переход выгоден сейчас (правило: ${RULE_RU[ev.rule] ?? ev.rule}). Числа предложения обновлены.`
       : '❌ Сейчас переход не выгоден — числа предложения не менялись.',
-    `APY (эфф., ${ev.horizonDays ?? 7} дн.): ${pct(ev.apyFrom)} → ${pct(ev.apyTo)}`,
+    `APY в среднем за ${ev.horizonDays ?? 7} дн.: ${pct(ev.apyFrom)} → ${pct(ev.apyTo)}`,
     `Издержки: газ до $${(q.gas_usd ?? 0).toFixed(2)} + потери свопа $${loss.toFixed(2)} | окупаемость ${ev.paybackDays === null ? '—' : `${ev.paybackDays.toFixed(1)} дн.`}`,
     `Выгода: ${signed(ev.gain30dUsd)} за ${ev.horizonDays ?? 7} дн. | своп: ${signed(ev.swapPnlUsd)}`,
     `Маршрут Enso: ${esc(q.route_kind ?? r.routeKind)}${q.price_impact !== null && q.price_impact !== undefined ? `, price impact ${pct(q.price_impact)}` : ''}`,
