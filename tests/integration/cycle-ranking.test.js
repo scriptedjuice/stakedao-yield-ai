@@ -90,7 +90,7 @@ test('llama.box cache.json down → Curve fallback keeps the run complete', asyn
   db.close();
 });
 
-test('recurring gauge reward raises effective APY above "ends at period finish" (BOLD/USDC)', async () => {
+test('weekly-refilled gauge reward keeps its current rate over the horizon, no guessing from past top-ups (BOLD/USDC)', async () => {
   const { buildRows } = await import('../../src/pipeline/run.js');
   const { yieldProfile } = await import('../../src/pipeline/proposals.js');
   const { effectiveApy } = await import('../../src/domain/switch-rule.js');
@@ -105,8 +105,13 @@ test('recurring gauge reward raises effective APY above "ends at period finish" 
     ...bold,
     recurring: new Map([['BOLD', { recurring: true, medianWeekly: 5300, lastAmount: 49943 }]]),
   };
-  const eff = effectiveApy(yieldProfile(withRec, 10_000, now));
+  const prof = yieldProfile(withRec, 10_000, now);
+  const eff = effectiveApy(prof);
   assert.ok(eff > plain + 0.01, `${eff} vs ${plain}`);
+  // решение 2026-12-01: награды докидывают эвристически, перекладка еженедельная — считаем по текущей ставке
+  assert.ok(Math.abs(eff - prof.apy) < 0.002, `${eff} vs current ${prof.apy}`);
+  const bigger = { ...bold, recurring: new Map([['BOLD', { recurring: true, medianWeekly: 99_999, lastAmount: 1 }]]) };
+  assert.ok(Math.abs(effectiveApy(yieldProfile(bigger, 10_000, now)) - eff) < 1e-12, 'history does not matter');
   assert.ok(buildRows);
   db.close();
 });

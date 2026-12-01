@@ -107,8 +107,9 @@ test('/top: recurring weekly reward is shown as such, not as "ends on …"', () 
     .split('\n')
     .find((l) => /BOLD/.test(l));
   assert.match(line, /<b>21\.14%<\/b>/);
-  // после недели: органика 21,14 % × 11 % ≈ 2,33 % + обычная награда 2,00 %
-  assert.match(line, /⌛ 🔁 награда пополняется еженедельно, дальше обычно ~4\.33%/);
+  // решение 2026-12-01: сумму следующего пополнения не угадываем — без ⌛ и «дальше ~X%»
+  assert.match(line, /🔁 пополняется еженедельно, сумма заранее неизвестна/);
+  assert.doesNotMatch(line, /⌛|дальше/);
   assert.doesNotMatch(line, /эфф/);
 });
 
