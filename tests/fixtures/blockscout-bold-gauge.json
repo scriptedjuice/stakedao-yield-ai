@@ -1,0 +1,1060 @@
+{
+ "items": [
+  {
+   "timestamp": "2026-11-26T00:02:47.000000Z",
+   "from": {
+    "hash": "0xbA415Afa8fCD65196764B5E08cb4dBF90BEE33B4",
+    "name": "CurveV2GaugeRewards"
+   },
+   "to": {
+    "hash": "0x07a01471fA544D9C6531B631E6A96A79a9AD05E9"
+   },
+   "token": {
+    "address_hash": "0x6440f144b7e50D6a8439336510312d2F54beB01D",
+    "symbol": "BOLD",
+    "decimals": "18"
+   },
+   "total": {
+    "value": "49943404138968653418864",
+    "decimals": "18"
+   },
+   "method": "claimForInitiative",
+   "transaction_hash": "0x8ec37856c2da1add2a8350cb6ecbe0dfd4cb2095b0565270e010a007371febe9"
+  },
+  {
+   "timestamp": "2026-11-19T00:02:23.000000Z",
+   "from": {
+    "hash": "0xbA415Afa8fCD65196764B5E08cb4dBF90BEE33B4",
+    "name": "CurveV2GaugeRewards"
+   },
+   "to": {
+    "hash": "0x07a01471fA544D9C6531B631E6A96A79a9AD05E9"
+   },
+   "token": {
+    "address_hash": "0x6440f144b7e50D6a8439336510312d2F54beB01D",
+    "symbol": "BOLD",
+    "decimals": "18"
+   },
+   "total": {
+    "value": "62451654976936128908222",
+    "decimals": "18"
+   },
+   "method": "claimForInitiative",
+   "transaction_hash": "0x981f26e03d1256a7b653542f2052c01efd5fc2227b3776ddccbae179e0a6ce74"
+  },
+  {
+   "timestamp": "2026-11-12T00:01:23.000000Z",
+   "from": {
+    "hash": "0xbA415Afa8fCD65196764B5E08cb4dBF90BEE33B4",
+    "name": "CurveV2GaugeRewards"
+   },
+   "to": {
+    "hash": "0x07a01471fA544D9C6531B631E6A96A79a9AD05E9"
+   },
+   "token": {
+    "address_hash": "0x6440f144b7e50D6a8439336510312d2F54beB01D",
+    "symbol": "BOLD",
+    "decimals": "18"
+   },
+   "total": {
+    "value": "5141966780382908241531",
+    "decimals": "18"
+   },
+   "method": "claimForInitiative",
+   "transaction_hash": "0xb67b289fa5f23f6f014993b31f6d7e7fa54bc400387738266a053c8f5e8d58de"
+  },
+  {
+   "timestamp": "2026-11-05T00:00:47.000000Z",
+   "from": {
+    "hash": "0xbA415Afa8fCD65196764B5E08cb4dBF90BEE33B4",
+    "name": "CurveV2GaugeRewards"
+   },
+   "to": {
+    "hash": "0x07a01471fA544D9C6531B631E6A96A79a9AD05E9"
+   },
+   "token": {
+    "address_hash": "0x6440f144b7e50D6a8439336510312d2F54beB01D",
+    "symbol": "BOLD",
+    "decimals": "18"
+   },
+   "total": {
+    "value": "6367640148088511207149",
+    "decimals": "18"
+   },
+   "method": "claimForInitiative",
+   "transaction_hash": "0x909de0343a31bb95f871ab1f66eeb54d9c2c25c652d429b334ac0d1c76cb0e96"
+  },
+  {
+   "timestamp": "2026-10-29T00:00:35.000000Z",
+   "from": {
+    "hash": "0xbA415Afa8fCD65196764B5E08cb4dBF90BEE33B4",
+    "name": "CurveV2GaugeRewards"
+   },
+   "to": {
+    "hash": "0x07a01471fA544D9C6531B631E6A96A79a9AD05E9"
+   },
+   "token": {
+    "address_hash": "0x6440f144b7e50D6a8439336510312d2F54beB01D",
+    "symbol": "BOLD",
+    "decimals": "18"
+   },
+   "total": {
+    "value": "5422208248763792517531",
+    "decimals": "18"
+   },
+   "method": "claimForInitiative",
+   "transaction_hash": "0x8bcfb2f63c192f14d4de2ccbcd8101339c27bfca97ae93d098b982b51796775c"
+  },
+  {
+   "timestamp": "2026-10-22T00:04:47.000000Z",
+   "from": {
+    "hash": "0xbA415Afa8fCD65196764B5E08cb4dBF90BEE33B4",
+    "name": "CurveV2GaugeRewards"
+   },
+   "to": {
+    "hash": "0x07a01471fA544D9C6531B631E6A96A79a9AD05E9"
+   },
+   "token": {
+    "address_hash": "0x6440f144b7e50D6a8439336510312d2F54beB01D",
+    "symbol": "BOLD",
+    "decimals": "18"
+   },
+   "total": {
+    "value": "5263199247657678200771",
+    "decimals": "18"
+   },
+   "method": "claimForInitiative",
+   "transaction_hash": "0x67cd7da1deb6d898dbffab176493d225881b1bff5223001e716180660cf39c83"
+  },
+  {
+   "timestamp": "2026-10-15T00:01:11.000000Z",
+   "from": {
+    "hash": "0xbA415Afa8fCD65196764B5E08cb4dBF90BEE33B4",
+    "name": "CurveV2GaugeRewards"
+   },
+   "to": {
+    "hash": "0x07a01471fA544D9C6531B631E6A96A79a9AD05E9"
+   },
+   "token": {
+    "address_hash": "0x6440f144b7e50D6a8439336510312d2F54beB01D",
+    "symbol": "BOLD",
+    "decimals": "18"
+   },
+   "total": {
+    "value": "5203993838179116947849",
+    "decimals": "18"
+   },
+   "method": "claimForInitiative",
+   "transaction_hash": "0x9c53f64b260d4cd4ea420f7ea7f0fdf7b99451bfad6a84b5e286f7c6a7c8e79c"
+  },
+  {
+   "timestamp": "2026-10-08T00:04:35.000000Z",
+   "from": {
+    "hash": "0xbA415Afa8fCD65196764B5E08cb4dBF90BEE33B4",
+    "name": "CurveV2GaugeRewards"
+   },
+   "to": {
+    "hash": "0x07a01471fA544D9C6531B631E6A96A79a9AD05E9"
+   },
+   "token": {
+    "address_hash": "0x6440f144b7e50D6a8439336510312d2F54beB01D",
+    "symbol": "BOLD",
+    "decimals": "18"
+   },
+   "total": {
+    "value": "5114614599816306839918",
+    "decimals": "18"
+   },
+   "method": "claimForInitiative",
+   "transaction_hash": "0xa0b26d298a11470697dad2ebeeaeb7e9b587b52205fa87d9cee224462f219bd5"
+  },
+  {
+   "timestamp": "2026-10-01T14:07:47.000000Z",
+   "from": {
+    "hash": "0xbA415Afa8fCD65196764B5E08cb4dBF90BEE33B4",
+    "name": "CurveV2GaugeRewards"
+   },
+   "to": {
+    "hash": "0x07a01471fA544D9C6531B631E6A96A79a9AD05E9"
+   },
+   "token": {
+    "address_hash": "0x6440f144b7e50D6a8439336510312d2F54beB01D",
+    "symbol": "BOLD",
+    "decimals": "18"
+   },
+   "total": {
+    "value": "7069860783935856893743",
+    "decimals": "18"
+   },
+   "method": "claimForInitiative",
+   "transaction_hash": "0x8f21c161282568d3f13de659a0e5d295626f1ded8ddd35d227566c42d3710e89"
+  },
+  {
+   "timestamp": "2026-09-24T00:03:11.000000Z",
+   "from": {
+    "hash": "0xbA415Afa8fCD65196764B5E08cb4dBF90BEE33B4",
+    "name": "CurveV2GaugeRewards"
+   },
+   "to": {
+    "hash": "0x07a01471fA544D9C6531B631E6A96A79a9AD05E9"
+   },
+   "token": {
+    "address_hash": "0x6440f144b7e50D6a8439336510312d2F54beB01D",
+    "symbol": "BOLD",
+    "decimals": "18"
+   },
+   "total": {
+    "value": "5255342129345837430493",
+    "decimals": "18"
+   },
+   "method": "claimForInitiative",
+   "transaction_hash": "0xdb0735c80febe20dcd5e7f42424650dbf909879f8909121b7913462dfab788b4"
+  },
+  {
+   "timestamp": "2026-09-17T00:03:11.000000Z",
+   "from": {
+    "hash": "0xbA415Afa8fCD65196764B5E08cb4dBF90BEE33B4",
+    "name": "CurveV2GaugeRewards"
+   },
+   "to": {
+    "hash": "0x07a01471fA544D9C6531B631E6A96A79a9AD05E9"
+   },
+   "token": {
+    "address_hash": "0x6440f144b7e50D6a8439336510312d2F54beB01D",
+    "symbol": "BOLD",
+    "decimals": "18"
+   },
+   "total": {
+    "value": "5120047890375398601609",
+    "decimals": "18"
+   },
+   "method": "claimForInitiative",
+   "transaction_hash": "0x056d8d40f806508a710ef750d2267273e780541f2e0ef36ee91866461772fd8c"
+  },
+  {
+   "timestamp": "2026-09-10T00:03:47.000000Z",
+   "from": {
+    "hash": "0xbA415Afa8fCD65196764B5E08cb4dBF90BEE33B4",
+    "name": "CurveV2GaugeRewards"
+   },
+   "to": {
+    "hash": "0x07a01471fA544D9C6531B631E6A96A79a9AD05E9"
+   },
+   "token": {
+    "address_hash": "0x6440f144b7e50D6a8439336510312d2F54beB01D",
+    "symbol": "BOLD",
+    "decimals": "18"
+   },
+   "total": {
+    "value": "4720800294999430584598",
+    "decimals": "18"
+   },
+   "method": "claimForInitiative",
+   "transaction_hash": "0xf440d940d4df4edf8d65d59d0823a5a557d4968da5ee74314d89fda43cccb42a"
+  },
+  {
+   "timestamp": "2026-09-03T00:01:11.000000Z",
+   "from": {
+    "hash": "0xbA415Afa8fCD65196764B5E08cb4dBF90BEE33B4",
+    "name": "CurveV2GaugeRewards"
+   },
+   "to": {
+    "hash": "0x07a01471fA544D9C6531B631E6A96A79a9AD05E9"
+   },
+   "token": {
+    "address_hash": "0x6440f144b7e50D6a8439336510312d2F54beB01D",
+    "symbol": "BOLD",
+    "decimals": "18"
+   },
+   "total": {
+    "value": "5416511703629160943762",
+    "decimals": "18"
+   },
+   "method": "claimForInitiative",
+   "transaction_hash": "0x85c975ac4bad4e822fae7d8fa72bbbfc5f3a2578ceaa7c736e93c05c7ca67938"
+  },
+  {
+   "timestamp": "2026-08-27T00:06:23.000000Z",
+   "from": {
+    "hash": "0xbA415Afa8fCD65196764B5E08cb4dBF90BEE33B4",
+    "name": "CurveV2GaugeRewards"
+   },
+   "to": {
+    "hash": "0x07a01471fA544D9C6531B631E6A96A79a9AD05E9"
+   },
+   "token": {
+    "address_hash": "0x6440f144b7e50D6a8439336510312d2F54beB01D",
+    "symbol": "BOLD",
+    "decimals": "18"
+   },
+   "total": {
+    "value": "12321559230633624911925",
+    "decimals": "18"
+   },
+   "method": "claimForInitiative",
+   "transaction_hash": "0x1a24a49af0d3bdb44aa0608164f6f40499c225e69d37cd5b3ad973ff3a52313d"
+  },
+  {
+   "timestamp": "2026-08-20T00:10:59.000000Z",
+   "from": {
+    "hash": "0xbA415Afa8fCD65196764B5E08cb4dBF90BEE33B4",
+    "name": "CurveV2GaugeRewards"
+   },
+   "to": {
+    "hash": "0x07a01471fA544D9C6531B631E6A96A79a9AD05E9"
+   },
+   "token": {
+    "address_hash": "0x6440f144b7e50D6a8439336510312d2F54beB01D",
+    "symbol": "BOLD",
+    "decimals": "18"
+   },
+   "total": {
+    "value": "7130191184460788366877",
+    "decimals": "18"
+   },
+   "method": "claimForInitiative",
+   "transaction_hash": "0xd97a2167a88eb41d34d419f127ee5f0d1175173f9f9e766061f3b0af8a433239"
+  },
+  {
+   "timestamp": "2026-08-13T00:00:35.000000Z",
+   "from": {
+    "hash": "0xbA415Afa8fCD65196764B5E08cb4dBF90BEE33B4",
+    "name": "CurveV2GaugeRewards"
+   },
+   "to": {
+    "hash": "0x07a01471fA544D9C6531B631E6A96A79a9AD05E9"
+   },
+   "token": {
+    "address_hash": "0x6440f144b7e50D6a8439336510312d2F54beB01D",
+    "symbol": "BOLD",
+    "decimals": "18"
+   },
+   "total": {
+    "value": "5683324526701890306001",
+    "decimals": "18"
+   },
+   "method": "claimForInitiative",
+   "transaction_hash": "0x281051a1a6d469fdbbcbbe11ab024a5f21706fd3f113fc6fbd4eede04a3291e2"
+  },
+  {
+   "timestamp": "2026-08-06T00:05:11.000000Z",
+   "from": {
+    "hash": "0xbA415Afa8fCD65196764B5E08cb4dBF90BEE33B4",
+    "name": "CurveV2GaugeRewards"
+   },
+   "to": {
+    "hash": "0x07a01471fA544D9C6531B631E6A96A79a9AD05E9"
+   },
+   "token": {
+    "address_hash": "0x6440f144b7e50D6a8439336510312d2F54beB01D",
+    "symbol": "BOLD",
+    "decimals": "18"
+   },
+   "total": {
+    "value": "5611904622518639632946",
+    "decimals": "18"
+   },
+   "method": "claimForInitiative",
+   "transaction_hash": "0x9dfe02eae8fc123f86da11049a0a9d9bfd6ea358f77f9537994173eae80c6565"
+  },
+  {
+   "timestamp": "2026-07-30T00:05:47.000000Z",
+   "from": {
+    "hash": "0xbA415Afa8fCD65196764B5E08cb4dBF90BEE33B4",
+    "name": "CurveV2GaugeRewards"
+   },
+   "to": {
+    "hash": "0x07a01471fA544D9C6531B631E6A96A79a9AD05E9"
+   },
+   "token": {
+    "address_hash": "0x6440f144b7e50D6a8439336510312d2F54beB01D",
+    "symbol": "BOLD",
+    "decimals": "18"
+   },
+   "total": {
+    "value": "6678227875950756571723",
+    "decimals": "18"
+   },
+   "method": "claimForInitiative",
+   "transaction_hash": "0xe4130aedf7401c98dfd5f1ec01d45f0f0e36e2cfcf1719564c0513a9872aade4"
+  },
+  {
+   "timestamp": "2026-07-23T00:04:47.000000Z",
+   "from": {
+    "hash": "0xbA415Afa8fCD65196764B5E08cb4dBF90BEE33B4",
+    "name": "CurveV2GaugeRewards"
+   },
+   "to": {
+    "hash": "0x07a01471fA544D9C6531B631E6A96A79a9AD05E9"
+   },
+   "token": {
+    "address_hash": "0x6440f144b7e50D6a8439336510312d2F54beB01D",
+    "symbol": "BOLD",
+    "decimals": "18"
+   },
+   "total": {
+    "value": "5644922052506427577347",
+    "decimals": "18"
+   },
+   "method": "claimForInitiative",
+   "transaction_hash": "0xdde0e0f520b7fc2323b88143cab0ee83356c2f2efff45b3b10721f479b68287d"
+  },
+  {
+   "timestamp": "2026-07-16T00:05:23.000000Z",
+   "from": {
+    "hash": "0xbA415Afa8fCD65196764B5E08cb4dBF90BEE33B4",
+    "name": "CurveV2GaugeRewards"
+   },
+   "to": {
+    "hash": "0x07a01471fA544D9C6531B631E6A96A79a9AD05E9"
+   },
+   "token": {
+    "address_hash": "0x6440f144b7e50D6a8439336510312d2F54beB01D",
+    "symbol": "BOLD",
+    "decimals": "18"
+   },
+   "total": {
+    "value": "8410458651217504670685",
+    "decimals": "18"
+   },
+   "method": "claimForInitiative",
+   "transaction_hash": "0x0897450bf33866b763bc5320d5c0d3eece5871eb8950bb4f10594411a1cd990b"
+  },
+  {
+   "timestamp": "2026-07-09T00:00:35.000000Z",
+   "from": {
+    "hash": "0xbA415Afa8fCD65196764B5E08cb4dBF90BEE33B4",
+    "name": "CurveV2GaugeRewards"
+   },
+   "to": {
+    "hash": "0x07a01471fA544D9C6531B631E6A96A79a9AD05E9"
+   },
+   "token": {
+    "address_hash": "0x6440f144b7e50D6a8439336510312d2F54beB01D",
+    "symbol": "BOLD",
+    "decimals": "18"
+   },
+   "total": {
+    "value": "10161168755813445527747",
+    "decimals": "18"
+   },
+   "method": "claimForInitiative",
+   "transaction_hash": "0x0b4cf5b04ed467cada494437948c206dbe4e718208d75a34129a4a5f8a663619"
+  },
+  {
+   "timestamp": "2026-07-02T00:03:47.000000Z",
+   "from": {
+    "hash": "0xbA415Afa8fCD65196764B5E08cb4dBF90BEE33B4",
+    "name": "CurveV2GaugeRewards"
+   },
+   "to": {
+    "hash": "0x07a01471fA544D9C6531B631E6A96A79a9AD05E9"
+   },
+   "token": {
+    "address_hash": "0x6440f144b7e50D6a8439336510312d2F54beB01D",
+    "symbol": "BOLD",
+    "decimals": "18"
+   },
+   "total": {
+    "value": "7404764191097118988758",
+    "decimals": "18"
+   },
+   "method": "claimForInitiative",
+   "transaction_hash": "0xecebd1eaeffafd7f1a54ea85edd67d1c400a6452222d0f3ccf91ccda4b2eaefc"
+  },
+  {
+   "timestamp": "2026-06-25T00:02:23.000000Z",
+   "from": {
+    "hash": "0xbA415Afa8fCD65196764B5E08cb4dBF90BEE33B4",
+    "name": "CurveV2GaugeRewards"
+   },
+   "to": {
+    "hash": "0x07a01471fA544D9C6531B631E6A96A79a9AD05E9"
+   },
+   "token": {
+    "address_hash": "0x6440f144b7e50D6a8439336510312d2F54beB01D",
+    "symbol": "BOLD",
+    "decimals": "18"
+   },
+   "total": {
+    "value": "9916733591368165385078",
+    "decimals": "18"
+   },
+   "method": "claimForInitiative",
+   "transaction_hash": "0x2fc6dae4fe86c9cae51e52ffcc621b4735f14afa7d54a480d41a0f11c6465e73"
+  },
+  {
+   "timestamp": "2026-06-18T00:02:23.000000Z",
+   "from": {
+    "hash": "0xbA415Afa8fCD65196764B5E08cb4dBF90BEE33B4",
+    "name": "CurveV2GaugeRewards"
+   },
+   "to": {
+    "hash": "0x07a01471fA544D9C6531B631E6A96A79a9AD05E9"
+   },
+   "token": {
+    "address_hash": "0x6440f144b7e50D6a8439336510312d2F54beB01D",
+    "symbol": "BOLD",
+    "decimals": "18"
+   },
+   "total": {
+    "value": "6773691232937283805179",
+    "decimals": "18"
+   },
+   "method": "claimForInitiative",
+   "transaction_hash": "0x31384f4281e09fd6af3a61e73bfad0e3aad59e5ab763be4f9663feb5e217a2d9"
+  },
+  {
+   "timestamp": "2026-06-11T00:01:59.000000Z",
+   "from": {
+    "hash": "0xbA415Afa8fCD65196764B5E08cb4dBF90BEE33B4",
+    "name": "CurveV2GaugeRewards"
+   },
+   "to": {
+    "hash": "0x07a01471fA544D9C6531B631E6A96A79a9AD05E9"
+   },
+   "token": {
+    "address_hash": "0x6440f144b7e50D6a8439336510312d2F54beB01D",
+    "symbol": "BOLD",
+    "decimals": "18"
+   },
+   "total": {
+    "value": "4053663193086429588016",
+    "decimals": "18"
+   },
+   "method": "claimForInitiative",
+   "transaction_hash": "0xb3eb75beeef03d0304ab5e765359f91408131de22b30a3f2e2884df4b88965a0"
+  },
+  {
+   "timestamp": "2026-06-04T00:01:35.000000Z",
+   "from": {
+    "hash": "0xbA415Afa8fCD65196764B5E08cb4dBF90BEE33B4",
+    "name": "CurveV2GaugeRewards"
+   },
+   "to": {
+    "hash": "0x07a01471fA544D9C6531B631E6A96A79a9AD05E9"
+   },
+   "token": {
+    "address_hash": "0x6440f144b7e50D6a8439336510312d2F54beB01D",
+    "symbol": "BOLD",
+    "decimals": "18"
+   },
+   "total": {
+    "value": "4028085240471780057350",
+    "decimals": "18"
+   },
+   "method": "claimForInitiative",
+   "transaction_hash": "0x71c48321692a3984b5eac5de14eb02e9a8a0850cce4dcfeb88d58ee8a8ee783c"
+  },
+  {
+   "timestamp": "2026-05-28T00:03:11.000000Z",
+   "from": {
+    "hash": "0xbA415Afa8fCD65196764B5E08cb4dBF90BEE33B4",
+    "name": "CurveV2GaugeRewards"
+   },
+   "to": {
+    "hash": "0x07a01471fA544D9C6531B631E6A96A79a9AD05E9"
+   },
+   "token": {
+    "address_hash": "0x6440f144b7e50D6a8439336510312d2F54beB01D",
+    "symbol": "BOLD",
+    "decimals": "18"
+   },
+   "total": {
+    "value": "3609252522082403291473",
+    "decimals": "18"
+   },
+   "method": "claimForInitiative",
+   "transaction_hash": "0x2a9c546f4ec7bb9dc3a82671d17d3c2cb14bbc964c7bcb1236ddb46203ae0064"
+  },
+  {
+   "timestamp": "2026-05-21T00:03:11.000000Z",
+   "from": {
+    "hash": "0xbA415Afa8fCD65196764B5E08cb4dBF90BEE33B4",
+    "name": "CurveV2GaugeRewards"
+   },
+   "to": {
+    "hash": "0x07a01471fA544D9C6531B631E6A96A79a9AD05E9"
+   },
+   "token": {
+    "address_hash": "0x6440f144b7e50D6a8439336510312d2F54beB01D",
+    "symbol": "BOLD",
+    "decimals": "18"
+   },
+   "total": {
+    "value": "3812610692015242962793",
+    "decimals": "18"
+   },
+   "method": "claimForInitiative",
+   "transaction_hash": "0x8ef8a7c69414c38fe48850f7a46b2b52deec5f5789ab7633eea71544deede5a1"
+  },
+  {
+   "timestamp": "2026-05-14T00:04:59.000000Z",
+   "from": {
+    "hash": "0xbA415Afa8fCD65196764B5E08cb4dBF90BEE33B4",
+    "name": "CurveV2GaugeRewards"
+   },
+   "to": {
+    "hash": "0x07a01471fA544D9C6531B631E6A96A79a9AD05E9"
+   },
+   "token": {
+    "address_hash": "0x6440f144b7e50D6a8439336510312d2F54beB01D",
+    "symbol": "BOLD",
+    "decimals": "18"
+   },
+   "total": {
+    "value": "4140165277499498141333",
+    "decimals": "18"
+   },
+   "method": "claimForInitiative",
+   "transaction_hash": "0x22c831efcdc97d4827e12f846b5d10e69aeee01732aa9513ee016cb0e7bd375f"
+  },
+  {
+   "timestamp": "2026-05-07T00:02:23.000000Z",
+   "from": {
+    "hash": "0xbA415Afa8fCD65196764B5E08cb4dBF90BEE33B4",
+    "name": "CurveV2GaugeRewards"
+   },
+   "to": {
+    "hash": "0x07a01471fA544D9C6531B631E6A96A79a9AD05E9"
+   },
+   "token": {
+    "address_hash": "0x6440f144b7e50D6a8439336510312d2F54beB01D",
+    "symbol": "BOLD",
+    "decimals": "18"
+   },
+   "total": {
+    "value": "4249985923962010405813",
+    "decimals": "18"
+   },
+   "method": "claimForInitiative",
+   "transaction_hash": "0x97a172406f7bbaef2dbbb9866cf943fff815be84c960dbfc62c3203785050423"
+  },
+  {
+   "timestamp": "2026-04-30T00:00:47.000000Z",
+   "from": {
+    "hash": "0xbA415Afa8fCD65196764B5E08cb4dBF90BEE33B4",
+    "name": "CurveV2GaugeRewards"
+   },
+   "to": {
+    "hash": "0x07a01471fA544D9C6531B631E6A96A79a9AD05E9"
+   },
+   "token": {
+    "address_hash": "0x6440f144b7e50D6a8439336510312d2F54beB01D",
+    "symbol": "BOLD",
+    "decimals": "18"
+   },
+   "total": {
+    "value": "4688854315103510308123",
+    "decimals": "18"
+   },
+   "method": "claimForInitiative",
+   "transaction_hash": "0x6d3a4dafca8c5ba369b7a58459ccaab63f6c3444a58bb51b12986f1760ac2335"
+  },
+  {
+   "timestamp": "2026-04-23T00:04:23.000000Z",
+   "from": {
+    "hash": "0xbA415Afa8fCD65196764B5E08cb4dBF90BEE33B4",
+    "name": "CurveV2GaugeRewards"
+   },
+   "to": {
+    "hash": "0x07a01471fA544D9C6531B631E6A96A79a9AD05E9"
+   },
+   "token": {
+    "address_hash": "0x6440f144b7e50D6a8439336510312d2F54beB01D",
+    "symbol": "BOLD",
+    "decimals": "18"
+   },
+   "total": {
+    "value": "11915712303328537708606",
+    "decimals": "18"
+   },
+   "method": "claimForInitiative",
+   "transaction_hash": "0x58b521bcab810fa2f73ef21e0bd07b3a9981d3c99f6efd844c581c8a201d37cb"
+  },
+  {
+   "timestamp": "2026-04-16T00:02:47.000000Z",
+   "from": {
+    "hash": "0xbA415Afa8fCD65196764B5E08cb4dBF90BEE33B4",
+    "name": "CurveV2GaugeRewards"
+   },
+   "to": {
+    "hash": "0x07a01471fA544D9C6531B631E6A96A79a9AD05E9"
+   },
+   "token": {
+    "address_hash": "0x6440f144b7e50D6a8439336510312d2F54beB01D",
+    "symbol": "BOLD",
+    "decimals": "18"
+   },
+   "total": {
+    "value": "5410771209456232580482",
+    "decimals": "18"
+   },
+   "method": "claimForInitiative",
+   "transaction_hash": "0x9962e8b51227184d03feafddae95191f18dc60315bbb1c31f0e5dde4513fa332"
+  },
+  {
+   "timestamp": "2026-04-09T00:02:47.000000Z",
+   "from": {
+    "hash": "0xbA415Afa8fCD65196764B5E08cb4dBF90BEE33B4",
+    "name": "CurveV2GaugeRewards"
+   },
+   "to": {
+    "hash": "0x07a01471fA544D9C6531B631E6A96A79a9AD05E9"
+   },
+   "token": {
+    "address_hash": "0x6440f144b7e50D6a8439336510312d2F54beB01D",
+    "symbol": "BOLD",
+    "decimals": "18"
+   },
+   "total": {
+    "value": "4646300176213869460575",
+    "decimals": "18"
+   },
+   "method": "claimForInitiative",
+   "transaction_hash": "0x0c984fc1728364704da24daa9ccc10b917574403f14e6d7f81176ac6b6418e90"
+  },
+  {
+   "timestamp": "2026-04-02T00:04:35.000000Z",
+   "from": {
+    "hash": "0xbA415Afa8fCD65196764B5E08cb4dBF90BEE33B4",
+    "name": "CurveV2GaugeRewards"
+   },
+   "to": {
+    "hash": "0x07a01471fA544D9C6531B631E6A96A79a9AD05E9"
+   },
+   "token": {
+    "address_hash": "0x6440f144b7e50D6a8439336510312d2F54beB01D",
+    "symbol": "BOLD",
+    "decimals": "18"
+   },
+   "total": {
+    "value": "3916063974032147211590",
+    "decimals": "18"
+   },
+   "method": "claimForInitiative",
+   "transaction_hash": "0x2100509ad003dcd06e53f5208f1904befd9e1e02095eb51ef97b62e3a580f62a"
+  },
+  {
+   "timestamp": "2026-03-26T00:10:11.000000Z",
+   "from": {
+    "hash": "0xbA415Afa8fCD65196764B5E08cb4dBF90BEE33B4",
+    "name": "CurveV2GaugeRewards"
+   },
+   "to": {
+    "hash": "0x07a01471fA544D9C6531B631E6A96A79a9AD05E9"
+   },
+   "token": {
+    "address_hash": "0x6440f144b7e50D6a8439336510312d2F54beB01D",
+    "symbol": "BOLD",
+    "decimals": "18"
+   },
+   "total": {
+    "value": "3963802264842457069518",
+    "decimals": "18"
+   },
+   "method": "claimForInitiative",
+   "transaction_hash": "0xf46c370d2d6eed3e9f640f5fd4a76c7dee6c0c89fb8a403f5519d2160efbfb64"
+  },
+  {
+   "timestamp": "2026-03-19T00:00:47.000000Z",
+   "from": {
+    "hash": "0xbA415Afa8fCD65196764B5E08cb4dBF90BEE33B4",
+    "name": "CurveV2GaugeRewards"
+   },
+   "to": {
+    "hash": "0x07a01471fA544D9C6531B631E6A96A79a9AD05E9"
+   },
+   "token": {
+    "address_hash": "0x6440f144b7e50D6a8439336510312d2F54beB01D",
+    "symbol": "BOLD",
+    "decimals": "18"
+   },
+   "total": {
+    "value": "4009875593799629784642",
+    "decimals": "18"
+   },
+   "method": "claimForInitiative",
+   "transaction_hash": "0xa0cb448bc324faf62a8393f9928b313001da5ccfed113e9a8e3306dff6d626b1"
+  },
+  {
+   "timestamp": "2026-03-12T00:02:23.000000Z",
+   "from": {
+    "hash": "0xbA415Afa8fCD65196764B5E08cb4dBF90BEE33B4",
+    "name": "CurveV2GaugeRewards"
+   },
+   "to": {
+    "hash": "0x07a01471fA544D9C6531B631E6A96A79a9AD05E9"
+   },
+   "token": {
+    "address_hash": "0x6440f144b7e50D6a8439336510312d2F54beB01D",
+    "symbol": "BOLD",
+    "decimals": "18"
+   },
+   "total": {
+    "value": "4770421072108014043016",
+    "decimals": "18"
+   },
+   "method": "claimForInitiative",
+   "transaction_hash": "0x8dbfa5012eb1706eeb6067b1320f3a06ef2c2bea9c4f19aa313687e53b58390e"
+  },
+  {
+   "timestamp": "2026-03-05T00:03:47.000000Z",
+   "from": {
+    "hash": "0xbA415Afa8fCD65196764B5E08cb4dBF90BEE33B4",
+    "name": "CurveV2GaugeRewards"
+   },
+   "to": {
+    "hash": "0x07a01471fA544D9C6531B631E6A96A79a9AD05E9"
+   },
+   "token": {
+    "address_hash": "0x6440f144b7e50D6a8439336510312d2F54beB01D",
+    "symbol": "BOLD",
+    "decimals": "18"
+   },
+   "total": {
+    "value": "4601594618599440631660",
+    "decimals": "18"
+   },
+   "method": "claimForInitiative",
+   "transaction_hash": "0x448e22c856e3cc01f0a492e2e8e2a919fd1f429daf29c4bae8147bc314a98e02"
+  },
+  {
+   "timestamp": "2026-02-26T00:10:11.000000Z",
+   "from": {
+    "hash": "0xbA415Afa8fCD65196764B5E08cb4dBF90BEE33B4",
+    "name": "CurveV2GaugeRewards"
+   },
+   "to": {
+    "hash": "0x07a01471fA544D9C6531B631E6A96A79a9AD05E9"
+   },
+   "token": {
+    "address_hash": "0x6440f144b7e50D6a8439336510312d2F54beB01D",
+    "symbol": "BOLD",
+    "decimals": "18"
+   },
+   "total": {
+    "value": "5015801329711706615295",
+    "decimals": "18"
+   },
+   "method": "claimForInitiative",
+   "transaction_hash": "0x04bf20eb5a336b7992e4f98dca7db114cf84433a231b7fba7a9efa94ed0f71b2"
+  },
+  {
+   "timestamp": "2026-02-19T00:06:47.000000Z",
+   "from": {
+    "hash": "0xbA415Afa8fCD65196764B5E08cb4dBF90BEE33B4",
+    "name": "CurveV2GaugeRewards"
+   },
+   "to": {
+    "hash": "0x07a01471fA544D9C6531B631E6A96A79a9AD05E9"
+   },
+   "token": {
+    "address_hash": "0x6440f144b7e50D6a8439336510312d2F54beB01D",
+    "symbol": "BOLD",
+    "decimals": "18"
+   },
+   "total": {
+    "value": "6010520022539494782728",
+    "decimals": "18"
+   },
+   "method": "claimForInitiative",
+   "transaction_hash": "0x6834ff4770f33ed42c1f1b63bb42065858970e1ae3622292d517790111aa2730"
+  },
+  {
+   "timestamp": "2026-02-12T00:03:11.000000Z",
+   "from": {
+    "hash": "0xbA415Afa8fCD65196764B5E08cb4dBF90BEE33B4",
+    "name": "CurveV2GaugeRewards"
+   },
+   "to": {
+    "hash": "0x07a01471fA544D9C6531B631E6A96A79a9AD05E9"
+   },
+   "token": {
+    "address_hash": "0x6440f144b7e50D6a8439336510312d2F54beB01D",
+    "symbol": "BOLD",
+    "decimals": "18"
+   },
+   "total": {
+    "value": "9283474518321393402424",
+    "decimals": "18"
+   },
+   "method": "claimForInitiative",
+   "transaction_hash": "0xc8a2677b6105a9cb5256015f258986a157d8d156fb1031d1ae293c621932bb5e"
+  },
+  {
+   "timestamp": "2026-02-05T00:04:59.000000Z",
+   "from": {
+    "hash": "0xbA415Afa8fCD65196764B5E08cb4dBF90BEE33B4",
+    "name": "CurveV2GaugeRewards"
+   },
+   "to": {
+    "hash": "0x07a01471fA544D9C6531B631E6A96A79a9AD05E9"
+   },
+   "token": {
+    "address_hash": "0x6440f144b7e50D6a8439336510312d2F54beB01D",
+    "symbol": "BOLD",
+    "decimals": "18"
+   },
+   "total": {
+    "value": "6945307971284437560750",
+    "decimals": "18"
+   },
+   "method": "claimForInitiative",
+   "transaction_hash": "0x14909f404b1775c4ebf13c00915f8d38e94f5c2cc0dd10f02fef5a7fcb12c8e0"
+  },
+  {
+   "timestamp": "2026-01-29T00:02:11.000000Z",
+   "from": {
+    "hash": "0xbA415Afa8fCD65196764B5E08cb4dBF90BEE33B4",
+    "name": "CurveV2GaugeRewards"
+   },
+   "to": {
+    "hash": "0x07a01471fA544D9C6531B631E6A96A79a9AD05E9"
+   },
+   "token": {
+    "address_hash": "0x6440f144b7e50D6a8439336510312d2F54beB01D",
+    "symbol": "BOLD",
+    "decimals": "18"
+   },
+   "total": {
+    "value": "5464692264337268796949",
+    "decimals": "18"
+   },
+   "method": "claimForInitiative",
+   "transaction_hash": "0x313a403c6ef1fbea4e1ca1723382c13e5184b666789ab940a9ed3bc9be329d76"
+  },
+  {
+   "timestamp": "2026-01-22T00:05:35.000000Z",
+   "from": {
+    "hash": "0xbA415Afa8fCD65196764B5E08cb4dBF90BEE33B4",
+    "name": "CurveV2GaugeRewards"
+   },
+   "to": {
+    "hash": "0x07a01471fA544D9C6531B631E6A96A79a9AD05E9"
+   },
+   "token": {
+    "address_hash": "0x6440f144b7e50D6a8439336510312d2F54beB01D",
+    "symbol": "BOLD",
+    "decimals": "18"
+   },
+   "total": {
+    "value": "5507113153227559661241",
+    "decimals": "18"
+   },
+   "method": "claimForInitiative",
+   "transaction_hash": "0xc12819df5da925d1764f21c4c6e117f8b18f8951200416e1defbf5841bf70840"
+  },
+  {
+   "timestamp": "2026-01-15T00:03:35.000000Z",
+   "from": {
+    "hash": "0xbA415Afa8fCD65196764B5E08cb4dBF90BEE33B4",
+    "name": "CurveV2GaugeRewards"
+   },
+   "to": {
+    "hash": "0x07a01471fA544D9C6531B631E6A96A79a9AD05E9"
+   },
+   "token": {
+    "address_hash": "0x6440f144b7e50D6a8439336510312d2F54beB01D",
+    "symbol": "BOLD",
+    "decimals": "18"
+   },
+   "total": {
+    "value": "6289299635563375561689",
+    "decimals": "18"
+   },
+   "method": "claimForInitiative",
+   "transaction_hash": "0xea441df3f6786f5413aefece0f92c5f95f9488bdb91ffcd66716086c077769c1"
+  },
+  {
+   "timestamp": "2026-01-08T00:02:23.000000Z",
+   "from": {
+    "hash": "0xbA415Afa8fCD65196764B5E08cb4dBF90BEE33B4",
+    "name": "CurveV2GaugeRewards"
+   },
+   "to": {
+    "hash": "0x07a01471fA544D9C6531B631E6A96A79a9AD05E9"
+   },
+   "token": {
+    "address_hash": "0x6440f144b7e50D6a8439336510312d2F54beB01D",
+    "symbol": "BOLD",
+    "decimals": "18"
+   },
+   "total": {
+    "value": "6424929751088411645908",
+    "decimals": "18"
+   },
+   "method": "claimForInitiative",
+   "transaction_hash": "0xd1a6681c6562ede321b881508271dada706af1b5411c40e6823a3b48f83c0b7a"
+  },
+  {
+   "timestamp": "2026-01-01T00:01:35.000000Z",
+   "from": {
+    "hash": "0xbA415Afa8fCD65196764B5E08cb4dBF90BEE33B4",
+    "name": "CurveV2GaugeRewards"
+   },
+   "to": {
+    "hash": "0x07a01471fA544D9C6531B631E6A96A79a9AD05E9"
+   },
+   "token": {
+    "address_hash": "0x6440f144b7e50D6a8439336510312d2F54beB01D",
+    "symbol": "BOLD",
+    "decimals": "18"
+   },
+   "total": {
+    "value": "7843781697033130569347",
+    "decimals": "18"
+   },
+   "method": "claimForInitiative",
+   "transaction_hash": "0x8b4f00cc53d7fdf91cf4a7e80b83ce6c6472f13cf5814286a3c27ec579c6b888"
+  },
+  {
+   "timestamp": "2025-12-25T00:00:59.000000Z",
+   "from": {
+    "hash": "0xbA415Afa8fCD65196764B5E08cb4dBF90BEE33B4",
+    "name": "CurveV2GaugeRewards"
+   },
+   "to": {
+    "hash": "0x07a01471fA544D9C6531B631E6A96A79a9AD05E9"
+   },
+   "token": {
+    "address_hash": "0x6440f144b7e50D6a8439336510312d2F54beB01D",
+    "symbol": "BOLD",
+    "decimals": "18"
+   },
+   "total": {
+    "value": "9451361743574391323223",
+    "decimals": "18"
+   },
+   "method": "claimForInitiative",
+   "transaction_hash": "0x71537831655f0298f778ff7eb5262e19a1920c4b010a3a98d55d3934742d6a02"
+  },
+  {
+   "timestamp": "2025-12-18T00:04:47.000000Z",
+   "from": {
+    "hash": "0xbA415Afa8fCD65196764B5E08cb4dBF90BEE33B4",
+    "name": "CurveV2GaugeRewards"
+   },
+   "to": {
+    "hash": "0x07a01471fA544D9C6531B631E6A96A79a9AD05E9"
+   },
+   "token": {
+    "address_hash": "0x6440f144b7e50D6a8439336510312d2F54beB01D",
+    "symbol": "BOLD",
+    "decimals": "18"
+   },
+   "total": {
+    "value": "8057274715034715487630",
+    "decimals": "18"
+   },
+   "method": "claimForInitiative",
+   "transaction_hash": "0x8dcd567c15278215f4a0615ab0d194cbb4ce7a758bcaa019c31daa1a919dba6a"
+  }
+ ],
+ "next_page_params": {
+  "index": 556,
+  "filter": "to",
+  "token": "0x6440f144b7e50D6a8439336510312d2F54beB01D",
+  "block_number": 24035794
+ }
+}

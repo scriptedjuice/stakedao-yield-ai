@@ -29,7 +29,8 @@
 | Поле | Тип | Правила |
 |---|---|---|
 | run_id, vault | FK | уникальная пара |
-| tvl_usd, lp_price_usd | REAL | |
+| tvl_usd, lp_price_usd | REAL | tvl_usd — доля StakeDao (TVL волта) |
+| pool_tvl_usd | REAL? | TVL пула Curve: фильтр min_tvl_usd и ликвидность выхода |
 | apy_fees, apy_crv, apy_extras, apy_merkl | REAL | нетто StakeDao |
 | apy_total_stakedao | REAL | из StakeDao API |
 | apy_total_llamabox | REAL | из stakedao.json; `|разница| > 0,5 п.п.` → флаг `source_mismatch` |
@@ -59,6 +60,7 @@
 | flags | JSON | `depeg`, `killed_gauge`, `new_pool`, `rewards_spike`, `rewards_ending`, `tvl_drop`, `low_exit_liquidity`, `source_mismatch`, `partial_rating`, `hack_history` |
 | level | INTEGER | итоговое сравнение рисков: `riskB ≥ riskA` ⇔ `worst_grade_B ≥ worst_grade_A` и нет новых блокирующих флагов |
 | excluded_reason | TEXT? | заполнено → не кандидат (FR-006) |
+| near_miss | INTEGER | 1 — исключён только из-за оценки на 1–2 ступени ниже порога: показ в /top «на грани», без предложений |
 
 ## Wallet
 | address TEXT PK | chat_id INTEGER | label TEXT | added_at INTEGER | active INTEGER |
@@ -108,6 +110,8 @@ sent → signing             (страница подписи открыта, с
 signing → stale            (свежая котировка не проходит правило; пользователь предупреждён)
 signing → submitted        (получен hash)
 submitted → executed | failed   (receipt)
+sent | signing | stale → executed   (переход сделан вручную: позиция переехала в to_vault, src/pipeline/reconcile.js)
+sent | signing | stale → expired    (исходной позиции нет, в to_vault её тоже нет)
 ```
 Дедупликация (FR-013): новое предложение по паре (position, to_vault) не отправляется, если есть
 `sent|signing` или последнее за 24 ч отличается по `gain_30d_usd` < 20 % (настраивается).
@@ -127,6 +131,6 @@ submitted → executed | failed   (receipt)
 | proposal_id FK | tx_hash TEXT | approve_hashes JSON | received_shares TEXT | received_value_usd REAL | slippage_vs_quote REAL | status TEXT | confirmed_at INTEGER |
 
 ## Settings (ключ-значение, меняются командами бота)
-`max_payback_days` (2), `apy_tolerance` (0.005), `min_swap_profit_usd` (5), `min_pharos_grade` (C+),
+`max_payback_days` (2), `apy_tolerance` (0.005), `min_swap_profit_usd` (5), `min_pharos_grade` (C),
 `max_price_impact` (0.003), `slippage_bps` (30), `top_n_candidates` (5), `allow_worse_risk` (false),
-`notifications_paused_until`, `dedupe_hours` (24).
+`notifications_paused_until`, `dedupe_hours` (24), `risk_premium_per_step` (0.015).

@@ -1,0 +1,40 @@
+# Параметры приложения (не секреты). Схема — src/config/schema.js, контракт — specs/001-stakedao-yield-advisor/contracts/config.md
+schedule:
+  hourly: "5 * * * *"
+  epoch_forecast: "0 20 * * 3"   # среда 20:00 UTC
+  epoch_actual: "30 0 * * 4"
+ttl_minutes: { pharos: 120, default: 120, quote: 2 }
+universe:
+  chain_id: 1
+  min_tvl_usd: 500000
+  stable_only: true
+  position_usd: 10000            # депозит по умолчанию для APY на вход в рейтинге
+risk:
+  min_pharos_grade: "C"
+  block_flags: [depeg, killed_gauge, paused, hack_recent]
+  source_mismatch_pp: 0.005      # 0,5 п.п. расхождения StakeDao vs llama.box
+  rewards_spike_share: 0.7       # доля временных наград, выше — флаг
+  tvl_drop_14d: -0.3
+  new_pool_days: 14
+rule:
+  horizon_days: 7                # горизонт расчёта: перекладываюсь примерно раз в неделю (2026-12-01)
+  max_payback_days: 2
+  apy_tolerance: 0.005
+  min_swap_profit_usd: 5
+  max_price_impact: 0.003
+  slippage_bps: 30
+  top_n_candidates: 5
+  dedupe_hours: 24
+  enso_min_credits: 10000       # ниже — автоматические котировки Enso выключаются (кнопка 🔄 работает)
+  risk_premium_per_step: 0.015  # +1,5 п.п. эфф. APY за каждую ступень Pharos вниз (A→B- = 4 ступени = +6 п.п.)
+research:
+  lookback_days: 14
+  cache_hours: 12
+  # бесплатный ключ OpenRouter (2026-12-01): $0 бюджета, 50 запросов/сутки к :free, веб-плагин недоступен (403)
+  # выбор пользователя 2026-12-01; OPENROUTER_MODEL в .env (список через запятую) важнее
+  model: "nvidia/nemotron-3-ultra-550b-a55b:free"
+  fallback_models: ["nvidia/nemotron-3.5-super-vl:free"]
+  max_requests_per_day: 40       # запас от лимита 50
+sources:
+  required: [stakedao, pharos, curve_gauges, llamabox_or_curve_pools, ratings_map, prices]
+  optional: [llamabox_stakedao, votemarket, paladin, llamabox_extras, defillama_hacks]

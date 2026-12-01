@@ -1,0 +1,33 @@
+# systemd-сервис StakeDao Yield Advisor для Raspberry Pi.
+# Установка: deploy/README.md. Рассчитан на внезапное отключение питания:
+#  - стартует только после сети и синхронизации времени (у Pi нет часов на батарейке);
+#  - перезапускается при любом падении; приложение само проверяет и восстанавливает базу, догоняет пропущенный цикл.
+[Unit]
+Description=StakeDao Yield Advisor (Telegram bot)
+Wants=network-online.target time-sync.target
+After=network-online.target time-sync.target systemd-time-wait-sync.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/opt/stakedao-yield-ai
+ExecStart=/usr/bin/node src/index.js
+Environment=NODE_ENV=production
+Environment=LOG_LEVEL=info
+# .env читается самим приложением из WorkingDirectory
+Restart=always
+RestartSec=15
+# корректная остановка: бот и HTTP закрываются, база закрывается
+KillSignal=SIGTERM
+TimeoutStopSec=30
+# ограничения ресурсов (Raspberry Pi): память ≤ 400 МБ
+MemoryMax=400M
+# защита системы
+NoNewPrivileges=true
+ProtectSystem=full
+ProtectHome=read-only
+ReadWritePaths=/opt/stakedao-yield-ai/data
+
+[Install]
+WantedBy=multi-user.target

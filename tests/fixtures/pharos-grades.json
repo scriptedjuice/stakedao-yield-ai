@@ -1,0 +1,3214 @@
+{
+ "schemaVersion": 1,
+ "model": "v9",
+ "methodologyVersion": "10.59",
+ "asOfSec": 1796055487,
+ "updatedAt": 1796055487,
+ "publicationStatus": "current",
+ "grades": [
+  {
+   "id": "a7a5-old-vector",
+   "score": 46,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "aa-falconx-mev-capital",
+   "score": 49,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "aid-gaib",
+   "score": 48,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "alusd-alchemix",
+   "score": 31,
+   "grade": "F",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "apxusd-apyx",
+   "score": 16,
+   "grade": "F",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "apyusd-apyx",
+   "score": 6,
+   "grade": "F",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "arcusdc-galaxy",
+   "score": 66,
+   "grade": "B-",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "armusdcs-wintermute",
+   "score": 62,
+   "grade": "C+",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "asusdf-astherus",
+   "score": 38,
+   "grade": "F",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "audd-novatti",
+   "score": 60,
+   "grade": "C+",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "audf-forte",
+   "score": 56,
+   "grade": "C",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "audm-macropod",
+   "score": 74,
+   "grade": "B",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "audm-mento",
+   "score": 64,
+   "grade": "C+",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "audx-aussie-dollar-token",
+   "score": 60,
+   "grade": "C+",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "ausd-agora",
+   "score": 77,
+   "grade": "B+",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "autousd-auto-finance",
+   "score": 70,
+   "grade": "B",
+   "ratingStatus": "rated",
+   "partialEvidence": {
+    "reasonCode": "partial-evidence-pipeline-gap",
+    "excludedPillars": [],
+    "causes": [
+     "B"
+    ]
+   },
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "avusd-avant",
+   "score": 53,
+   "grade": "C-",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "axcnh-anchorx",
+   "score": 51,
+   "grade": "C-",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "bbqusdc-steakhouse",
+   "score": 60,
+   "grade": "C+",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "bbqusdc-steakhouse-v2",
+   "score": 64,
+   "grade": "C+",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "bnbusd-sigma-money",
+   "score": 52,
+   "grade": "C-",
+   "ratingStatus": "rated",
+   "partialEvidence": {
+    "reasonCode": "partial-evidence-pipeline-gap",
+    "excludedPillars": [],
+    "causes": [
+     "A"
+    ]
+   },
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "bold-liquity",
+   "score": 84,
+   "grade": "A",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "bread-bread-coop",
+   "score": 61,
+   "grade": "C+",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "brl1-brl1",
+   "score": 52,
+   "grade": "C-",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "brla-brla-digital",
+   "score": 64,
+   "grade": "C+",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "brlm-mento",
+   "score": 64,
+   "grade": "C+",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "brlv-crown",
+   "score": 53,
+   "grade": "C-",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "brz-transfero",
+   "score": 38,
+   "grade": "F",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "btcusd-btcfi",
+   "score": 46,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": {
+    "reasonCode": "partial-evidence-pipeline-gap",
+    "excludedPillars": [
+     "exit"
+    ],
+    "causes": []
+   },
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "buck-bucket-protocol",
+   "score": 46,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "buidl-blackrock",
+   "score": null,
+   "grade": "NR",
+   "ratingStatus": "not-rated",
+   "partialEvidence": null,
+   "notRatedReason": "tokenized-fund-not-graded",
+   "listingClass": "tokenized-fund"
+  },
+  {
+   "id": "busd0-usual",
+   "score": 42,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "cadc-cad-coin",
+   "score": 56,
+   "grade": "C",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "cadd-cad-digital",
+   "score": 81,
+   "grade": "A-",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "cadm-mento",
+   "score": 57,
+   "grade": "C",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "cash-phantom",
+   "score": 53,
+   "grade": "C-",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "cdp-enosys",
+   "score": 63,
+   "grade": "C+",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "cetes-etherfuse",
+   "score": null,
+   "grade": "NR",
+   "ratingStatus": "not-rated",
+   "partialEvidence": null,
+   "notRatedReason": "tokenized-fund-not-graded",
+   "listingClass": "tokenized-fund"
+  },
+  {
+   "id": "ceur-celo",
+   "score": 64,
+   "grade": "C+",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "cgo-comtech",
+   "score": 54,
+   "grade": "C-",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "cgusd-cygnus-finance",
+   "score": 44,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": {
+    "reasonCode": "partial-evidence-pipeline-gap",
+    "excludedPillars": [],
+    "causes": [
+     "A"
+    ]
+   },
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "chfau-allunity",
+   "score": 51,
+   "grade": "C-",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "chfm-mento",
+   "score": 60,
+   "grade": "C+",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "cjpy-yamato",
+   "score": 55,
+   "grade": "C",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "cngn-compliant-naira",
+   "score": 44,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "copm-mento",
+   "score": 64,
+   "grade": "C+",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "copm-minteo",
+   "score": 59,
+   "grade": "C",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "crvusd-curve",
+   "score": 63,
+   "grade": "C+",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "cscbusdc-clearstar",
+   "score": 66,
+   "grade": "B-",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "ctusd-citrea",
+   "score": 49,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "cusd-cap",
+   "score": 74,
+   "grade": "B",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "cusd-celo",
+   "score": 63,
+   "grade": "C+",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "cusdo-openeden",
+   "score": 41,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "dai-makerdao",
+   "score": 70,
+   "grade": "B",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "deuro-deuro",
+   "score": 60,
+   "grade": "C+",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "dgld-gold-token-sa",
+   "score": 57,
+   "grade": "C",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "dllr-sovryn",
+   "score": 41,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": {
+    "reasonCode": "partial-evidence-pipeline-gap",
+    "excludedPillars": [],
+    "causes": [
+     "A"
+    ]
+   },
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "doc-money-on-chain",
+   "score": 67,
+   "grade": "B-",
+   "ratingStatus": "rated",
+   "partialEvidence": {
+    "reasonCode": "partial-evidence-pipeline-gap",
+    "excludedPillars": [],
+    "causes": [
+     "B"
+    ]
+   },
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "dola-inverse-finance",
+   "score": 53,
+   "grade": "C-",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "dusd-alto",
+   "score": 66,
+   "grade": "B-",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "dusd-dialectic",
+   "score": 47,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "dusd-standx",
+   "score": 51,
+   "grade": "C-",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "earnusd-lido",
+   "score": 44,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "eearn-ember",
+   "score": 52,
+   "grade": "C-",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "emxn-telcoin",
+   "score": 46,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "ethenausdc-steakhouse",
+   "score": 62,
+   "grade": "C+",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "eur0-usual",
+   "score": 55,
+   "grade": "C",
+   "ratingStatus": "rated",
+   "partialEvidence": {
+    "reasonCode": "partial-evidence-pipeline-gap",
+    "excludedPillars": [],
+    "causes": [
+     "A"
+    ]
+   },
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "eurau-allunity",
+   "score": 58,
+   "grade": "C",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "eurc-circle",
+   "score": 83,
+   "grade": "A",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "eurcv-societe-generale-forge",
+   "score": 80,
+   "grade": "A-",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "eure-monerium",
+   "score": 59,
+   "grade": "C",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "euri-banking-circle",
+   "score": 50,
+   "grade": "C-",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "europ-schuman",
+   "score": 63,
+   "grade": "C+",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "eurot-token-teknoloji",
+   "score": 18,
+   "grade": "F",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "eurq-quantoz",
+   "score": 60,
+   "grade": "C+",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "eurs-stasis",
+   "score": 55,
+   "grade": "C",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "eurw-newrails",
+   "score": 51,
+   "grade": "C-",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "eusd-electronic-usd",
+   "score": 67,
+   "grade": "B-",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "eusd-own",
+   "score": 51,
+   "grade": "C-",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "eusd-telcoin",
+   "score": 58,
+   "grade": "C",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "eutbl-spiko",
+   "score": null,
+   "grade": "NR",
+   "ratingStatus": "not-rated",
+   "partialEvidence": null,
+   "notRatedReason": "tokenized-fund-not-graded",
+   "listingClass": "tokenized-fund"
+  },
+  {
+   "id": "fdusd-first-digital",
+   "score": 64,
+   "grade": "C+",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "feusd-felix",
+   "score": 70,
+   "grade": "B",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "fidd-fidelity",
+   "score": 84,
+   "grade": "A",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "fliteusd-fluid",
+   "score": 61,
+   "grade": "C+",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "frax-frax",
+   "score": 46,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "frnt-wyoming",
+   "score": 59,
+   "grade": "C",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "frxusd-frax",
+   "score": 57,
+   "grade": "C",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "ftusd-flying-tulip",
+   "score": 63,
+   "grade": "C+",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "fusd-finchain",
+   "score": 48,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": {
+    "reasonCode": "partial-evidence-pipeline-gap",
+    "excludedPillars": [],
+    "causes": [
+     "A"
+    ]
+   },
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "fusd-freedom-dollar",
+   "score": 57,
+   "grade": "C",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "fxsave-f-x-protocol",
+   "score": 58,
+   "grade": "C",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "fxusd-f-x-protocol",
+   "score": 68,
+   "grade": "B-",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "gbpa-agant",
+   "score": 56,
+   "grade": "C",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "gbpe-monerium",
+   "score": 55,
+   "grade": "C",
+   "ratingStatus": "rated",
+   "partialEvidence": {
+    "reasonCode": "partial-evidence-pipeline-gap",
+    "excludedPillars": [],
+    "causes": [
+     "A"
+    ]
+   },
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "gbpm-mento",
+   "score": 60,
+   "grade": "C+",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "gdlr-doma",
+   "score": 49,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "ggbr-goldfish-gold",
+   "score": 47,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "gho-aave",
+   "score": 68,
+   "grade": "B-",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "ghsm-mento",
+   "score": 64,
+   "grade": "C+",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "gldt-gold-dao",
+   "score": 62,
+   "grade": "C+",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "gldy-streamex",
+   "score": 56,
+   "grade": "C",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "gpyusdse-galaxy",
+   "score": 64,
+   "grade": "C+",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "gtusdc-gauntlet",
+   "score": 72,
+   "grade": "B",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "gtusdcp-gauntlet",
+   "score": 65,
+   "grade": "B-",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "gtusdtp-gauntlet",
+   "score": 51,
+   "grade": "C-",
+   "ratingStatus": "rated",
+   "partialEvidence": {
+    "reasonCode": "partial-evidence-pipeline-gap",
+    "excludedPillars": [],
+    "causes": [
+     "A"
+    ]
+   },
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "gusd-gemini",
+   "score": 75,
+   "grade": "B+",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "gusdcq-galaxy",
+   "score": 65,
+   "grade": "B-",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "gusdtq-galaxy",
+   "score": 64,
+   "grade": "C+",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "hbd-hive",
+   "score": 59,
+   "grade": "C",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "hbusdt-hyperbeat",
+   "score": 47,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "hchf-hedera-swiss-franc",
+   "score": 65,
+   "grade": "B-",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "hollar-hydrated",
+   "score": 52,
+   "grade": "C-",
+   "ratingStatus": "rated",
+   "partialEvidence": {
+    "reasonCode": "partial-evidence-pipeline-gap",
+    "excludedPillars": [],
+    "causes": [
+     "A"
+    ]
+   },
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "honey-berachain",
+   "score": 55,
+   "grade": "C",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "hyperusdca-hyperithm",
+   "score": 61,
+   "grade": "C+",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "hyusd-hylo",
+   "score": 62,
+   "grade": "C+",
+   "ratingStatus": "rated",
+   "partialEvidence": {
+    "reasonCode": "partial-evidence-pipeline-gap",
+    "excludedPillars": [],
+    "causes": [
+     "B"
+    ]
+   },
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "idrt-rupiah-token",
+   "score": 59,
+   "grade": "C",
+   "ratingStatus": "rated",
+   "partialEvidence": {
+    "reasonCode": "partial-evidence-pipeline-gap",
+    "excludedPillars": [],
+    "causes": [
+     "A"
+    ]
+   },
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "idrx-idrx",
+   "score": 55,
+   "grade": "C",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "invusd-inverse-finance",
+   "score": 60,
+   "grade": "C+",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "itry-brix",
+   "score": 48,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "iusd-indigo-protocol",
+   "score": 55,
+   "grade": "C",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "iusd-infinifi",
+   "score": 56,
+   "grade": "C",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "iusd-initia",
+   "score": 44,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": {
+    "reasonCode": "partial-evidence-pipeline-gap",
+    "excludedPillars": [
+     "exit"
+    ],
+    "causes": [
+     "B"
+    ]
+   },
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "jaaa-janus-henderson-anemoy",
+   "score": null,
+   "grade": "NR",
+   "ratingStatus": "not-rated",
+   "partialEvidence": null,
+   "notRatedReason": "tokenized-fund-not-graded",
+   "listingClass": "tokenized-fund"
+  },
+  {
+   "id": "jltxx-jpmorgan",
+   "score": null,
+   "grade": "NR",
+   "ratingStatus": "not-rated",
+   "partialEvidence": null,
+   "notRatedReason": "tokenized-fund-not-graded",
+   "listingClass": "tokenized-fund"
+  },
+  {
+   "id": "jpyc-jpyc",
+   "score": 62,
+   "grade": "C+",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "jpydf-deltaforesight",
+   "score": 67,
+   "grade": "B-",
+   "ratingStatus": "rated",
+   "partialEvidence": {
+    "reasonCode": "partial-evidence-pipeline-gap",
+    "excludedPillars": [],
+    "causes": [
+     "A"
+    ]
+   },
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "jpym-mento",
+   "score": 60,
+   "grade": "C+",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "jpyt-dephaser",
+   "score": 51,
+   "grade": "C-",
+   "ratingStatus": "rated",
+   "partialEvidence": {
+    "reasonCode": "partial-evidence-pipeline-gap",
+    "excludedPillars": [],
+    "causes": [
+     "A"
+    ]
+   },
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "jtrsy-anemoy",
+   "score": null,
+   "grade": "NR",
+   "ratingStatus": "not-rated",
+   "partialEvidence": null,
+   "notRatedReason": "tokenized-fund-not-graded",
+   "listingClass": "tokenized-fund"
+  },
+  {
+   "id": "jupusd-jupiter",
+   "score": 69,
+   "grade": "B-",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "kag-kinesis",
+   "score": 47,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "kau-kinesis",
+   "score": 47,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "kesm-mento",
+   "score": 64,
+   "grade": "C+",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "kgst-kyrgyz-som",
+   "score": 46,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "kpkusdcprime-kpk",
+   "score": 62,
+   "grade": "C+",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "kpkusdcyield-kpk",
+   "score": 61,
+   "grade": "C+",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "krusdc-keyrock",
+   "score": 66,
+   "grade": "B-",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "krwq-iq",
+   "score": 56,
+   "grade": "C",
+   "ratingStatus": "rated",
+   "partialEvidence": {
+    "reasonCode": "partial-evidence-pipeline-gap",
+    "excludedPillars": [],
+    "causes": [
+     "A"
+    ]
+   },
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "lisusd-lista",
+   "score": 56,
+   "grade": "C",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "lusd-liquity",
+   "score": 84,
+   "grade": "A",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "lvusd-leverup",
+   "score": 46,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": {
+    "reasonCode": "partial-evidence-pipeline-gap",
+    "excludedPillars": [
+     "exit"
+    ],
+    "causes": []
+   },
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "m-m0",
+   "score": 52,
+   "grade": "C-",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "mai-qidao",
+   "score": 16,
+   "grade": "F",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "mantrausd-mantra",
+   "score": 49,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "meusd-mezo",
+   "score": 51,
+   "grade": "C-",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "mf-one-midas",
+   "score": null,
+   "grade": "NR",
+   "ratingStatus": "not-rated",
+   "partialEvidence": null,
+   "notRatedReason": "tokenized-fund-not-graded",
+   "listingClass": "tokenized-fund"
+  },
+  {
+   "id": "mglo-midas-fasanara",
+   "score": null,
+   "grade": "NR",
+   "ratingStatus": "not-rated",
+   "partialEvidence": null,
+   "notRatedReason": "tokenized-fund-not-graded",
+   "listingClass": "tokenized-fund"
+  },
+  {
+   "id": "mglobal-midas-fasanara",
+   "score": null,
+   "grade": "NR",
+   "ratingStatus": "not-rated",
+   "partialEvidence": null,
+   "notRatedReason": "tokenized-fund-not-graded",
+   "listingClass": "tokenized-fund"
+  },
+  {
+   "id": "money-defi-money",
+   "score": 59,
+   "grade": "C",
+   "ratingStatus": "rated",
+   "partialEvidence": {
+    "reasonCode": "partial-evidence-pipeline-gap",
+    "excludedPillars": [],
+    "causes": [
+     "B"
+    ]
+   },
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "moveusd-cfx",
+   "score": 43,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "msusd-metronome",
+   "score": 0,
+   "grade": "F",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "musd-metamask",
+   "score": 49,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "mxnb-juno",
+   "score": 64,
+   "grade": "C+",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "mxne-real-mxn",
+   "score": 57,
+   "grade": "C",
+   "ratingStatus": "rated",
+   "partialEvidence": {
+    "reasonCode": "partial-evidence-pipeline-gap",
+    "excludedPillars": [],
+    "causes": [
+     "A"
+    ]
+   },
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "mxnt-tether",
+   "score": 50,
+   "grade": "C-",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "myrc-blox",
+   "score": 76,
+   "grade": "B+",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "nect-beraborrow",
+   "score": 55,
+   "grade": "C",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "nusd-neutrl",
+   "score": 39,
+   "grade": "F",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "nusd-nexus",
+   "score": 57,
+   "grade": "C",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "nxusd-nereus",
+   "score": 51,
+   "grade": "C-",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "oned-gennius",
+   "score": 51,
+   "grade": "C-",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "onyc-onre",
+   "score": null,
+   "grade": "NR",
+   "ratingStatus": "not-rated",
+   "partialEvidence": {
+    "reasonCode": "partial-evidence-pipeline-gap",
+    "excludedPillars": [],
+    "causes": [
+     "B"
+    ]
+   },
+   "notRatedReason": "tokenized-fund-not-graded",
+   "listingClass": "tokenized-fund"
+  },
+  {
+   "id": "ousd-open-standard",
+   "score": 63,
+   "grade": "C+",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "ousd-origin-protocol",
+   "score": 67,
+   "grade": "B-",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "pathusd-bridge",
+   "score": 63,
+   "grade": "C+",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "paxg-paxos",
+   "score": 82,
+   "grade": "A-",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "pendleusdc-pendle",
+   "score": 61,
+   "grade": "C+",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "pgold-pleasing",
+   "score": 51,
+   "grade": "C-",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "pmusd-precious-metals",
+   "score": 0,
+   "grade": "F",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "pusd-plume",
+   "score": 56,
+   "grade": "C",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "pusd-polymarket",
+   "score": 76,
+   "grade": "B+",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "pyusd-paypal",
+   "score": 76,
+   "grade": "B+",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "pyusdx-moonpay",
+   "score": 43,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "qcad-stablecorp",
+   "score": 53,
+   "grade": "C-",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "rcusd-r25",
+   "score": 49,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": {
+    "reasonCode": "partial-evidence-pipeline-gap",
+    "excludedPillars": [
+     "backing"
+    ],
+    "causes": []
+   },
+   "listingClass": "review-hold"
+  },
+  {
+   "id": "reusd-re-protocol",
+   "score": null,
+   "grade": "NR",
+   "ratingStatus": "not-rated",
+   "partialEvidence": null,
+   "notRatedReason": "tokenized-fund-not-graded",
+   "listingClass": "tokenized-fund"
+  },
+  {
+   "id": "reusd-resupply",
+   "score": 50,
+   "grade": "C-",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "rlusd-ripple",
+   "score": 84,
+   "grade": "A",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "rusd-reservoir",
+   "score": 62,
+   "grade": "C+",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "said-gaib",
+   "score": 38,
+   "grade": "F",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "satusd-river",
+   "score": 54,
+   "grade": "C-",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "savusd-avant",
+   "score": 43,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "sbc-brale",
+   "score": 59,
+   "grade": "C",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "sbold-k3-capital",
+   "score": 39,
+   "grade": "F",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "scrvusd-curve",
+   "score": 58,
+   "grade": "C",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "scusd-rings",
+   "score": 51,
+   "grade": "C-",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "sdai-gnosis",
+   "score": 59,
+   "grade": "C",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "sdai-sky",
+   "score": 65,
+   "grade": "B-",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "sdlr-doma",
+   "score": 49,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "sdola-inverse-finance",
+   "score": 48,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "senpathusd-sentora",
+   "score": 53,
+   "grade": "C-",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "senpyusdmain-sentora",
+   "score": 62,
+   "grade": "C+",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "senpyusdmwin-sentora",
+   "score": 61,
+   "grade": "C+",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "senpyusdprimev2-sentora",
+   "score": 63,
+   "grade": "C+",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "senpyusdpst-sentora",
+   "score": 61,
+   "grade": "C+",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "senrlusdv2-sentora",
+   "score": 65,
+   "grade": "B-",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "sfrax-frax",
+   "score": 41,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "sfrxusd-frax",
+   "score": 52,
+   "grade": "C-",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "sgho-aave",
+   "score": 63,
+   "grade": "C+",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "sirloinusdc-steakhouse",
+   "score": 62,
+   "grade": "C+",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "siusd-infinifi",
+   "score": 46,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "skymoneyusdsflagship-sky",
+   "score": 64,
+   "grade": "C+",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "skymoneyusdtsavings-sky",
+   "score": 64,
+   "grade": "C+",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "sofid-sofi",
+   "score": 64,
+   "grade": "C+",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "sparkusdc-spark",
+   "score": 72,
+   "grade": "B",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "sparkusdtbc-spark",
+   "score": 66,
+   "grade": "B-",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "sreusd-resupply",
+   "score": 45,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "srusd-reservoir",
+   "score": 57,
+   "grade": "C",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "srusde-strata",
+   "score": 48,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "stbt-matrixdock",
+   "score": 49,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "stcusd-cap",
+   "score": 64,
+   "grade": "C+",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "steakcusdc-steakhouse",
+   "score": 66,
+   "grade": "B-",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "steakeurcv-steakhouse",
+   "score": 66,
+   "grade": "B-",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "steakusdc-steakhouse",
+   "score": 62,
+   "grade": "C+",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "steakusdc-steakhouse-base",
+   "score": 72,
+   "grade": "B",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "steakusdg-steakhouse",
+   "score": 62,
+   "grade": "C+",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "steakusdt-steakhouse",
+   "score": 66,
+   "grade": "B-",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "stkgho-umbrella-aave",
+   "score": 57,
+   "grade": "C",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "strusd-tori",
+   "score": 47,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "stt-silvertimes",
+   "score": 53,
+   "grade": "C-",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "stusd-stoneyield",
+   "score": 18,
+   "grade": "F",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "stusds-sky",
+   "score": 54,
+   "grade": "C-",
+   "ratingStatus": "rated",
+   "partialEvidence": {
+    "reasonCode": "partial-evidence-pipeline-gap",
+    "excludedPillars": [],
+    "causes": [
+     "A"
+    ]
+   },
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "suiusde-sui",
+   "score": 45,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "susd-solayer",
+   "score": 49,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "susd1plus-lorenzo",
+   "score": 45,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "susdai-usd-ai",
+   "score": 54,
+   "grade": "C-",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "susdat-saturn",
+   "score": 46,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "susdc-spark",
+   "score": 69,
+   "grade": "B-",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "susdc-spark-v1",
+   "score": 64,
+   "grade": "C+",
+   "ratingStatus": "rated",
+   "partialEvidence": {
+    "reasonCode": "partial-evidence-pipeline-gap",
+    "excludedPillars": [],
+    "causes": [
+     "A"
+    ]
+   },
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "susdd-tron-dao-reserve",
+   "score": 59,
+   "grade": "C",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "susde-ethena",
+   "score": 53,
+   "grade": "C-",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "susdf-falcon",
+   "score": 48,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "susds-sky",
+   "score": 69,
+   "grade": "B-",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "susdt-spark",
+   "score": 69,
+   "grade": "B-",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "susdx-axis",
+   "score": 43,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "susn-noon",
+   "score": 53,
+   "grade": "C-",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "svzchf-frankencoin",
+   "score": 56,
+   "grade": "C",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "swanusd-swan",
+   "score": 70,
+   "grade": "B",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "sxsrlusd-sentora",
+   "score": 66,
+   "grade": "B-",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "syrupusdc-maple",
+   "score": 51,
+   "grade": "C-",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "syrupusdg-maple",
+   "score": 48,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "syrupusdt-maple",
+   "score": 52,
+   "grade": "C-",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "syusd-aegis",
+   "score": 53,
+   "grade": "C-",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "syzusd-yuzu",
+   "score": 42,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "tbill-openeden",
+   "score": null,
+   "grade": "NR",
+   "ratingStatus": "not-rated",
+   "partialEvidence": null,
+   "notRatedReason": "tokenized-fund-not-graded",
+   "listingClass": "tokenized-fund"
+  },
+  {
+   "id": "tbrl-tenbin",
+   "score": 52,
+   "grade": "C-",
+   "ratingStatus": "rated",
+   "partialEvidence": {
+    "reasonCode": "partial-evidence-pipeline-gap",
+    "excludedPillars": [
+     "backing"
+    ],
+    "causes": []
+   },
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "tgbp-tokenised",
+   "score": 64,
+   "grade": "C+",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "thbill-theo",
+   "score": null,
+   "grade": "NR",
+   "ratingStatus": "not-rated",
+   "partialEvidence": null,
+   "notRatedReason": "tokenized-fund-not-graded",
+   "listingClass": "tokenized-fund"
+  },
+  {
+   "id": "thusd-theo",
+   "score": 51,
+   "grade": "C-",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "tmxn-tenbin",
+   "score": 52,
+   "grade": "C-",
+   "ratingStatus": "rated",
+   "partialEvidence": {
+    "reasonCode": "partial-evidence-pipeline-gap",
+    "excludedPillars": [
+     "backing"
+    ],
+    "causes": []
+   },
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "trusd-tori",
+   "score": 52,
+   "grade": "C-",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "tryb-bilira",
+   "score": 55,
+   "grade": "C",
+   "ratingStatus": "rated",
+   "partialEvidence": {
+    "reasonCode": "partial-evidence-pipeline-gap",
+    "excludedPillars": [],
+    "causes": [
+     "A"
+    ]
+   },
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "tusd-trueusd",
+   "score": 60,
+   "grade": "C+",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "u-united-stables",
+   "score": 51,
+   "grade": "C-",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "usat-tether",
+   "score": 75,
+   "grade": "B+",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "usbd-bima",
+   "score": 57,
+   "grade": "C",
+   "ratingStatus": "rated",
+   "partialEvidence": {
+    "reasonCode": "partial-evidence-pipeline-gap",
+    "excludedPillars": [],
+    "causes": [
+     "A"
+    ]
+   },
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "usd0-usual",
+   "score": 52,
+   "grade": "C-",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "usd1-world-liberty-financial",
+   "score": 59,
+   "grade": "C",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "usd3-3jane",
+   "score": 54,
+   "grade": "C-",
+   "ratingStatus": "rated",
+   "partialEvidence": {
+    "reasonCode": "partial-evidence-pipeline-gap",
+    "excludedPillars": [],
+    "causes": [
+     "A"
+    ]
+   },
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "usda-alpha-partner",
+   "score": 43,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "usda-anzens",
+   "score": 49,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "usdaf-asymmetry",
+   "score": 68,
+   "grade": "B-",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "usdai-usd-ai",
+   "score": 73,
+   "grade": "B",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "usdat-saturn",
+   "score": 66,
+   "grade": "B-",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "usdc-circle",
+   "score": 88,
+   "grade": "A+",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "usdcv-societe-generale-forge",
+   "score": 81,
+   "grade": "A-",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "usdcx-movement",
+   "score": 63,
+   "grade": "C+",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "usdd-tron-dao-reserve",
+   "score": 64,
+   "grade": "C+",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "usde-ethena",
+   "score": 58,
+   "grade": "C",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "usdf-astherus",
+   "score": 43,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "usdf-falcon",
+   "score": 53,
+   "grade": "C-",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "usdfc-secured-finance",
+   "score": 53,
+   "grade": "C-",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "usdfr-forest-road",
+   "score": 58,
+   "grade": "C",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "usdg-paxos",
+   "score": 91,
+   "grade": "A+",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "usdglo-glo",
+   "score": 59,
+   "grade": "C",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "usdgo-osl",
+   "score": 62,
+   "grade": "C+",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "usdh-hermetica",
+   "score": 46,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "usdh-hubble",
+   "score": 44,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "usdhl-felix",
+   "score": 49,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "usdk-kast",
+   "score": 49,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "usdm-mega",
+   "score": 51,
+   "grade": "C-",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "usdm-moneta",
+   "score": 49,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "usdm-monetrix",
+   "score": 57,
+   "grade": "C",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "usdn-smardex",
+   "score": 60,
+   "grade": "C+",
+   "ratingStatus": "rated",
+   "partialEvidence": {
+    "reasonCode": "partial-evidence-pipeline-gap",
+    "excludedPillars": [],
+    "causes": [
+     "A"
+    ]
+   },
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "usdnr-nerona",
+   "score": 49,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "usdo-openeden",
+   "score": 46,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "usdon-ondo",
+   "score": 59,
+   "grade": "C",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "usdp-parallel",
+   "score": 61,
+   "grade": "C+",
+   "ratingStatus": "rated",
+   "partialEvidence": {
+    "reasonCode": "partial-evidence-pipeline-gap",
+    "excludedPillars": [],
+    "causes": [
+     "B"
+    ]
+   },
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "usdp-paxos",
+   "score": 78,
+   "grade": "B+",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "usdplus-streamflow",
+   "score": 49,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": {
+    "reasonCode": "partial-evidence-pipeline-gap",
+    "excludedPillars": [
+     "exit"
+    ],
+    "causes": [
+     "A"
+    ]
+   },
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "usdpt-western-union",
+   "score": 66,
+   "grade": "B-",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "usdq-quantoz",
+   "score": 59,
+   "grade": "C",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "usdq-quill",
+   "score": 41,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": {
+    "reasonCode": "partial-evidence-pipeline-gap",
+    "excludedPillars": [],
+    "causes": [
+     "A"
+    ]
+   },
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "usdr-rise",
+   "score": 49,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "usdrf-realfi",
+   "score": 44,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "usdrif-rif",
+   "score": 71,
+   "grade": "B",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "usds-sky",
+   "score": 74,
+   "grade": "B",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "usdsc-startale",
+   "score": 49,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "usdsm-stable-mint",
+   "score": 55,
+   "grade": "C",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "usdso-somnia",
+   "score": 54,
+   "grade": "C-",
+   "ratingStatus": "rated",
+   "partialEvidence": {
+    "reasonCode": "partial-evidence-pipeline-gap",
+    "excludedPillars": [],
+    "causes": [
+     "B"
+    ]
+   },
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "usdsui-sui",
+   "score": 60,
+   "grade": "C+",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "usdt-tether",
+   "score": 87,
+   "grade": "A+",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "usdtb-ethena",
+   "score": 54,
+   "grade": "C-",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "usdu-unitas",
+   "score": 54,
+   "grade": "C-",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "usdu-universal",
+   "score": 74,
+   "grade": "B",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "usdu-usdu-finance",
+   "score": 42,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "usdv-delpho",
+   "score": 55,
+   "grade": "C",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "usdv-solomon-v2",
+   "score": 42,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "usdx-axis",
+   "score": 48,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "usdx-hex-trust",
+   "score": 41,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "usdx-kava",
+   "score": 25,
+   "grade": "F",
+   "ratingStatus": "rated",
+   "partialEvidence": {
+    "reasonCode": "partial-evidence-pipeline-gap",
+    "excludedPillars": [
+     "exit"
+    ],
+    "causes": []
+   },
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "usdxl-last",
+   "score": 46,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "usdz-anzen",
+   "score": 39,
+   "grade": "F",
+   "ratingStatus": "rated",
+   "partialEvidence": {
+    "reasonCode": "partial-evidence-pipeline-gap",
+    "excludedPillars": [],
+    "causes": [
+     "A"
+    ]
+   },
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "usg-tangent",
+   "score": 66,
+   "grade": "B-",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "usn-noon",
+   "score": 59,
+   "grade": "C",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "ussd-sonic-labs",
+   "score": 54,
+   "grade": "C-",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "ustb-superstate",
+   "score": null,
+   "grade": "NR",
+   "ratingStatus": "not-rated",
+   "partialEvidence": null,
+   "notRatedReason": "tokenized-fund-not-graded",
+   "listingClass": "tokenized-fund"
+  },
+  {
+   "id": "ustbl-spiko",
+   "score": null,
+   "grade": "NR",
+   "ratingStatus": "not-rated",
+   "partialEvidence": null,
+   "notRatedReason": "tokenized-fund-not-graded",
+   "listingClass": "tokenized-fund"
+  },
+  {
+   "id": "usx-solstice",
+   "score": 64,
+   "grade": "C+",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "usyc-hashnote",
+   "score": null,
+   "grade": "NR",
+   "ratingStatus": "not-rated",
+   "partialEvidence": null,
+   "notRatedReason": "tokenized-fund-not-graded",
+   "listingClass": "tokenized-fund"
+  },
+  {
+   "id": "uty-xsy",
+   "score": 53,
+   "grade": "C-",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "uusd-anything-labs",
+   "score": 45,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": {
+    "reasonCode": "partial-evidence-pipeline-gap",
+    "excludedPillars": [
+     "exit"
+    ],
+    "causes": []
+   },
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "uusd-youves",
+   "score": 37,
+   "grade": "F",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "vbill-vaneck",
+   "score": null,
+   "grade": "NR",
+   "ratingStatus": "not-rated",
+   "partialEvidence": null,
+   "notRatedReason": "tokenized-fund-not-graded",
+   "listingClass": "tokenized-fund"
+  },
+  {
+   "id": "vchf-vnx",
+   "score": 48,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "vgbp-vnx",
+   "score": 59,
+   "grade": "C",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "vnxau-vnx",
+   "score": 56,
+   "grade": "C",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "wars-argentine-peso",
+   "score": 48,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "wbrl-ripio",
+   "score": 48,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "wclp-ripio",
+   "score": 43,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "wcop-ripio",
+   "score": 45,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "weusd-picwe",
+   "score": 43,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "witry-brix",
+   "score": 43,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "wm-m0",
+   "score": 49,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "wmxn-ripio",
+   "score": 45,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "wpen-ripio",
+   "score": 43,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "wsrusd-reservoir",
+   "score": 57,
+   "grade": "C",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "wtgxx-wisdomtree",
+   "score": null,
+   "grade": "NR",
+   "ratingStatus": "not-rated",
+   "partialEvidence": {
+    "reasonCode": "partial-evidence-pipeline-gap",
+    "excludedPillars": [],
+    "causes": [
+     "A"
+    ]
+   },
+   "notRatedReason": "tokenized-fund-not-graded",
+   "listingClass": "tokenized-fund"
+  },
+  {
+   "id": "xagm-matrixdock",
+   "score": 49,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "xauh-herculis",
+   "score": 58,
+   "grade": "C",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "xaum-matrixdock",
+   "score": 51,
+   "grade": "C-",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "xaut-tether",
+   "score": 81,
+   "grade": "A-",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "xdai-gnosis",
+   "score": 64,
+   "grade": "C+",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "xgld-unitas",
+   "score": 45,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "xgz-goldzip",
+   "score": 43,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "xmd-metal-dollar",
+   "score": 61,
+   "grade": "C+",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "xo-exodus",
+   "score": 42,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "xofm-mento",
+   "score": 57,
+   "grade": "C",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "xsgd-straitsx",
+   "score": 80,
+   "grade": "A-",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "xusd-babelfish",
+   "score": 56,
+   "grade": "C",
+   "ratingStatus": "rated",
+   "partialEvidence": {
+    "reasonCode": "partial-evidence-pipeline-gap",
+    "excludedPillars": [],
+    "causes": [
+     "A"
+    ]
+   },
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "xusd-straitsx",
+   "score": 67,
+   "grade": "B-",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "ybold-yearn",
+   "score": 74,
+   "grade": "B",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "ylds-figure",
+   "score": 62,
+   "grade": "C+",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "yousd-yield-optimizer",
+   "score": 49,
+   "grade": "D",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "yusd-aegis",
+   "score": 58,
+   "grade": "C",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "yusd-yieldfi",
+   "score": 51,
+   "grade": "C-",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "yvusdc-yearn",
+   "score": 71,
+   "grade": "B",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "stablecoin-variant"
+  },
+  {
+   "id": "yzusd-yuzu",
+   "score": 52,
+   "grade": "C-",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "zarm-mento",
+   "score": 57,
+   "grade": "C",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "zarp-zarp",
+   "score": 56,
+   "grade": "C",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "zarsc-supercoin",
+   "score": 59,
+   "grade": "C",
+   "ratingStatus": "rated",
+   "partialEvidence": {
+    "reasonCode": "partial-evidence-pipeline-gap",
+    "excludedPillars": [
+     "exit"
+    ],
+    "causes": [
+     "A"
+    ]
+   },
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "zaru-blocktower",
+   "score": 54,
+   "grade": "C-",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "zchf-frankencoin",
+   "score": 84,
+   "grade": "A",
+   "ratingStatus": "rated",
+   "partialEvidence": null,
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "zsd-zephyr-protocol",
+   "score": 58,
+   "grade": "C",
+   "ratingStatus": "rated",
+   "partialEvidence": {
+    "reasonCode": "partial-evidence-pipeline-gap",
+    "excludedPillars": [],
+    "causes": [
+     "A"
+    ]
+   },
+   "listingClass": "core-stablecoin"
+  },
+  {
+   "id": "zys-zephyr-protocol",
+   "score": 51,
+   "grade": "C-",
+   "ratingStatus": "rated",
+   "partialEvidence": {
+    "reasonCode": "partial-evidence-pipeline-gap",
+    "excludedPillars": [],
+    "causes": [
+     "A"
+    ]
+   },
+   "listingClass": "stablecoin-variant"
+  }
+ ]
+}

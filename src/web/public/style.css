@@ -1,0 +1,63 @@
+:root {
+  color-scheme: light dark;
+  --fg: #1b1d21;
+  --muted: #6b7280;
+  --bg: #ffffff;
+  --card: #f5f6f8;
+  --accent: #2f6fed;
+  --warn: #b45309;
+  --ok: #15803d;
+  --err: #b91c1c;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fg: #e6e7ea;
+    --muted: #9aa1ad;
+    --bg: #15171b;
+    --card: #1f2228;
+    --accent: #6b9bff;
+    --warn: #f0a44b;
+    --ok: #4ade80;
+    --err: #f87171;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font: 15px/1.45 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--fg);
+  background: var(--bg);
+}
+main { max-width: 560px; margin: 0 auto; padding: 24px 16px 48px; }
+h1 { font-size: 20px; margin: 0 0 4px; }
+h2 { font-size: 16px; margin: 20px 0 8px; }
+section { background: var(--card); border-radius: 10px; padding: 12px 14px; margin-top: 14px; }
+.grid { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; margin: 0; }
+.grid dt { color: var(--muted); }
+.grid dd { margin: 0; font-variant-numeric: tabular-nums; }
+.mono { font-family: ui-monospace, Consolas, monospace; font-size: 13px; word-break: break-all; }
+.muted { color: var(--muted); }
+#status.ok { color: var(--ok); }
+#status.err { color: var(--err); }
+.small { font-size: 13px; margin-top: 24px; }
+.note { margin-top: 10px; font-size: 14px; }
+.warn { color: var(--warn); padding-left: 18px; margin: 8px 0 0; }
+.warn:empty { display: none; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+button {
+  font: inherit;
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--muted);
+  background: transparent;
+  color: var(--fg);
+  cursor: pointer;
+}
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+button.ghost { border-color: transparent; color: var(--muted); }
+button:disabled { opacity: 0.5; cursor: default; }
+.log { padding-left: 20px; margin: 16px 0 0; }
+.log li { margin: 4px 0; }
+.log .ok { color: var(--ok); }
+.log .err { color: var(--err); }
+.log a { color: var(--accent); }

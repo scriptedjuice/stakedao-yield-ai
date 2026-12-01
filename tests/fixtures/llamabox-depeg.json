@@ -1,0 +1,213 @@
+{
+ "updated_ts": 1796059201,
+ "band": 0.05,
+ "source": "https://coins.llama.fi/prices/current/",
+ "assets_usd": 493,
+ "priced": 261,
+ "coins": {
+  "0x17eafd08994305d8ace37efb82f1523177ec70ee": {
+   "symbol": "USDA",
+   "price": 0.88158,
+   "confidence": 0.99,
+   "ts": 1796057567
+  },
+  "0xab5eb14c09d416f0ac63661e57edb7aecdb9befa": {
+   "symbol": "MSUSD",
+   "price": 0.818551,
+   "confidence": 0.99,
+   "ts": 1796057567
+  },
+  "0x9dabae7274d28a45f0b65bf8ed201a5731492ca0": {
+   "symbol": "MSUSD",
+   "price": 0.818551,
+   "confidence": 0.99,
+   "ts": 1796057567
+  },
+  "0x526728dbc96689597f85ae4cd716d4f7fccbae9d": {
+   "symbol": "MSUSD",
+   "price": 0.818551,
+   "confidence": 0.99,
+   "ts": 1796057567
+  },
+  "0x3ea24e3727a85a479e29e02cc70e792936fbbcad": {
+   "symbol": "MSUSD",
+   "price": 0.818551,
+   "confidence": 0.99,
+   "ts": 1796057567
+  },
+  "0x29ad7fe4516909b9e498b5a65339e54791293234": {
+   "symbol": "MSUSD",
+   "price": 0.818551,
+   "confidence": 0.99,
+   "ts": 1796057567
+  },
+  "0x4ba01f22827018b4772cd326c7627fb4956a7c00": {
+   "symbol": "MSUSD",
+   "price": 0.544537,
+   "confidence": 0.99,
+   "ts": 1796057567
+  },
+  "0xe5fb2ed6832def99dde57c0b9d9a56537c89121d": {
+   "symbol": "MSUSD",
+   "price": 0.544537,
+   "confidence": 0.99,
+   "ts": 1796057567
+  },
+  "0xc0c17dd08263c16f6b64e772fb9b723bf1344ddf": {
+   "symbol": "pmUSD",
+   "price": 0.385331,
+   "confidence": 0.99,
+   "ts": 1796057567
+  },
+  "0xa469b7ee9ee773642b3e93e842e5d9b5baa10067": {
+   "symbol": "USDz",
+   "price": 0.947006,
+   "confidence": 0.99,
+   "ts": 1796057567
+  },
+  "0x04d5ddf5f3a8939889f11e97f8c4bb48317f1938": {
+   "symbol": "USDz",
+   "price": 0.947006,
+   "confidence": 0.99,
+   "ts": 1796057567
+  },
+  "0x5018609ab477cc502e170a5accf5312b86a4b94f": {
+   "symbol": "USDz",
+   "price": 0.947006,
+   "confidence": 0.99,
+   "ts": 1796057567
+  },
+  "0x52056ed29fe015f4ba2e3b079d10c0b87f46e8c6": {
+   "symbol": "USDz",
+   "price": 0.947006,
+   "confidence": 0.99,
+   "ts": 1796057567
+  },
+  "0x73d23f3778a90be8846e172354a115543df2a7e4": {
+   "symbol": "USDz",
+   "price": 0.947006,
+   "confidence": 0.99,
+   "ts": 1796057567
+  },
+  "0x49d3f7543335cf38fa10889ccff10207e22110b5": {
+   "symbol": "FXD",
+   "price": 0.635282,
+   "confidence": 0.99,
+   "ts": 1796054883
+  },
+  "0x99d8a9c45b2eca8864373a26d1459e3dff1e17f3": {
+   "symbol": "MIM",
+   "price": 0.01698,
+   "confidence": 0.99,
+   "ts": 1796054883
+  },
+  "0xfea7a6a0b346362bf88a9e4a88416b77a57d6c2a": {
+   "symbol": "MIM",
+   "price": 0.01698,
+   "confidence": 0.99,
+   "ts": 1796054883
+  },
+  "0x130966628846bfd36ff31a822705796e8cb8c18d": {
+   "symbol": "MIM",
+   "price": 0.01698,
+   "confidence": 0.99,
+   "ts": 1796054883
+  },
+  "0x82f0b8b456c1a451378467398982d4834b6829c1": {
+   "symbol": "MIM",
+   "price": 0.01698,
+   "confidence": 0.99,
+   "ts": 1796054883
+  },
+  "0xfe19f0b51438fd612f6fd59c1dbb3ea319f433ba": {
+   "symbol": "MIM",
+   "price": 0.01698,
+   "confidence": 0.99,
+   "ts": 1796054883
+  },
+  "0xb153fb3d196a8eb25522705560ac152eeec57901": {
+   "symbol": "MIM",
+   "price": 0.01698,
+   "confidence": 0.99,
+   "ts": 1796054883
+  },
+  "0x49a0400587a7f65072c87c4910449fdcc5c47242": {
+   "symbol": "MIM",
+   "price": 0.01698,
+   "confidence": 0.99,
+   "ts": 1796054883
+  },
+  "0x471ee749ba270eb4c1165b5ad95e614947f6fceb": {
+   "symbol": "MIM",
+   "price": 0.01698,
+   "confidence": 0.99,
+   "ts": 1796054883
+  },
+  "0x76da31d7c9cbeae102aff34d3398bc450c8374c1": {
+   "symbol": "MIM",
+   "price": 0.01698,
+   "confidence": 0.99,
+   "ts": 1796054883
+  },
+  "0x0cae51e1032e8461f4806e26332c030e34de3adb": {
+   "symbol": "MIM",
+   "price": 0.01698,
+   "confidence": 0.99,
+   "ts": 1796054883
+  },
+  "0xfcfc58685101e2914cbcf7551b432500db84eaa8": {
+   "symbol": "MIM",
+   "price": 0.01698,
+   "confidence": 0.99,
+   "ts": 1796054883
+  },
+  "0x4a3a6dd60a34bb2aba60d73b4c88315e9ceb6a3d": {
+   "symbol": "MIM",
+   "price": 0.01698,
+   "confidence": 0.99,
+   "ts": 1796054883
+  },
+  "0xdd3b8084af79b9bae3d1b668c0de08ccc2c9429a": {
+   "symbol": "MIM",
+   "price": 0.01698,
+   "confidence": 0.99,
+   "ts": 1796054883
+  },
+  "0x5b82028cfc477c4e7dda7ff33d59a23fa7be002a": {
+   "symbol": "MIM",
+   "price": 0.01698,
+   "confidence": 0.99,
+   "ts": 1796054883
+  },
+  "0x66a1e37c9b0eaddca17d3662d6c05f4decf3e110": {
+   "symbol": "USR",
+   "price": 0.033361,
+   "confidence": 0.99,
+   "ts": 1796059143
+  },
+  "0x35e5db674d8e93a03d814fa0ada70731efe8a4b9": {
+   "symbol": "USR",
+   "price": 0.033361,
+   "confidence": 0.99,
+   "ts": 1796059143
+  },
+  "0x2492d0006411af6c8bbb1c8afc1b0197350a79e9": {
+   "symbol": "USR",
+   "price": 0.033361,
+   "confidence": 0.99,
+   "ts": 1796059143
+  },
+  "0x0ad339d66bf4aed5ce31c64bc37b3244b6394a77": {
+   "symbol": "USR",
+   "price": 0.033361,
+   "confidence": 0.99,
+   "ts": 1796059143
+  },
+  "0xb1b385542b6e80f77b94393ba8342c3af699f15c": {
+   "symbol": "USR",
+   "price": 0.033361,
+   "confidence": 0.99,
+   "ts": 1796059143
+  }
+ }
+}

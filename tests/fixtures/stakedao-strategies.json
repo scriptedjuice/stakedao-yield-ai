@@ -1,0 +1,4548 @@
+[
+ {
+  "key": "1-0x0f67c05a034fec0183ad74d3be42c8ba27f6c4c4",
+  "name": "PYUSD/crvUSD",
+  "type": "",
+  "version": 2,
+  "protocol": "curve",
+  "chainId": 1,
+  "vault": "0x0F67C05A034fEC0183ad74d3be42c8Ba27F6c4c4",
+  "gaugeAddress": "0xf69Fb60B79E463384b40dbFDFB633AB5a863C9A2",
+  "isLending": false,
+  "streaming": true,
+  "tokensFilter": [
+   "usd",
+   "crvusd"
+  ],
+  "lpToken": {
+   "address": "0x625E92624Bc2D88619ACCc1788365A69767f6200",
+   "name": "pyUSD/crvUSD",
+   "symbol": "PYcrvUSD",
+   "decimals": 18
+  },
+  "gauge": {
+   "address": "0xf69Fb60B79E463384b40dbFDFB633AB5a863C9A2",
+   "totalSupply": "30139039814783804341740721",
+   "totalSupplyUsd": 30336500.64585057
+  },
+  "coins": [
+   {
+    "id": "1-0x6c3ea9036406852006290770bedfcaba0e23a0e8",
+    "name": "PayPal USD",
+    "symbol": "PYUSD",
+    "address": "0x6c3ea9036406852006290770BEdFcAbA0e23A0e8",
+    "decimals": 6,
+    "logoURI": "/assets/1/0x6c3ea9036406852006290770bedfcaba0e23a0e8.svg",
+    "price": 0.99993104
+   },
+   {
+    "id": "1-0xf939e0a03fb07f59a73314e73794be0e57ac1b4e",
+    "name": "Curve.Fi USD Stablecoin",
+    "symbol": "crvUSD",
+    "address": "0xf939E0A03FB07F59A73314E73794Be0E57ac1b4E",
+    "decimals": 18,
+    "logoURI": "/assets/1/0xf939e0a03fb07f59a73314e73794be0e57ac1b4e.svg",
+    "price": 0.99724954
+   }
+  ],
+  "underlyingCoins": [],
+  "lpPriceInUsd": 1.0065516629687024,
+  "tvl": 19649732.079071306,
+  "apr": {
+   "boost": 1.5320470215355972,
+   "current": {
+    "total": 25.3131889106484,
+    "details": [
+     {
+      "label": "Trading Fees (APY)",
+      "value": [
+       0.22
+      ]
+     },
+     {
+      "label": "CRV APR (incl. 1.53x boost)",
+      "value": [
+       1.0708966301557599
+      ]
+     },
+     {
+      "label": "ybwcrvUSD APR - Merkl",
+      "value": [
+       24.02229228049264
+      ]
+     }
+    ]
+   }
+  },
+  "rewards": [
+   {
+    "token": {
+     "id": "1-0xd533a949740bb3306d119cc777fa900ba034cd52",
+     "strId": "crv",
+     "address": "0xD533a949740bb3306d119CC777fa900bA034cd52",
+     "chainId": 1,
+     "name": "Curve DAO Token",
+     "symbol": "CRV",
+     "decimals": 18,
+     "price": 0.16842289,
+     "logoURI": "/assets/1/0xd533a949740bb3306d119cc777fa900ba034cd52.svg",
+     "tags": [],
+     "extensions": {
+      "onChainPrice": {
+       "to": "0xCd627aA160A6fA45Eb793D19Ef54f5062F20f33f",
+       "data": "0x50d25bcd",
+       "decimals": 8
+      },
+      "coingeckoId": "curve-dao-token"
+     }
+    },
+    "end": 0,
+    "rate": "0",
+    "apr": 0
+   },
+   {
+    "token": {
+     "id": "1-0x01791f726b4103694969820be083196cc7c045ff",
+     "strId": "yb",
+     "address": "0x01791F726B4103694969820be083196cC7c045fF",
+     "chainId": 1,
+     "name": "Yield Basis",
+     "symbol": "YB",
+     "decimals": 18,
+     "price": 0.061901,
+     "logoURI": "/assets/1/0x01791f726b4103694969820be083196cc7c045ff.svg",
+     "tags": [],
+     "extensions": {
+      "coingeckoId": "yield-basis"
+     }
+    },
+    "end": 1776354179,
+    "rate": "661375661375661375",
+    "apr": 0,
+    "source": "gauge"
+   },
+   {
+    "token": {
+     "id": "1-0xd533a949740bb3306d119cc777fa900ba034cd52",
+     "strId": "crv",
+     "address": "0xD533a949740bb3306d119CC777fa900bA034cd52",
+     "chainId": 1,
+     "name": "Curve DAO Token",
+     "symbol": "CRV",
+     "decimals": 18,
+     "price": 0.16842289,
+     "logoURI": "/assets/1/0xd533a949740bb3306d119cc777fa900ba034cd52.svg",
+     "tags": [],
+     "extensions": {
+      "onChainPrice": {
+       "to": "0xCd627aA160A6fA45Eb793D19Ef54f5062F20f33f",
+       "data": "0x50d25bcd",
+       "decimals": 8
+      },
+      "coingeckoId": "curve-dao-token"
+     }
+    },
+    "end": 0,
+    "rate": "0",
+    "apr": 0,
+    "source": "gauge"
+   },
+   {
+    "token": {
+     "address": "0x5D29949F8e64fA2f9cB2B1Fa190244b9413bc3Ea",
+     "chainId": 1,
+     "name": "Yield Basis crvUSD (Merkl wrapper)",
+     "symbol": "ybwcrvUSD",
+     "decimals": 18,
+     "price": 0.9971126702627717,
+     "logoURI": "https://coin-images.coingecko.com/coins/images/30118/large/crvusd.jpg?1746670973"
+    },
+    "end": 1816459079,
+    "rate": "150047857672498635",
+    "apr": 24.02229228049264,
+    "source": "merkl"
+   }
+  ],
+  "tradingApy": 0.22,
+  "minApr": 0.837122435728371,
+  "maxApr": 2.0928060893209275,
+  "totalSupply": "19521831617779853515259991",
+  "onlyboost": {
+   "active": true,
+   "implementations": [
+    {
+     "key": "convex",
+     "address": "0x7fe388771A242aC210C00004a16257F3BF179a03"
+    }
+   ],
+   "totalSupply": "19521831617779853515259991",
+   "boost": 1.5320470215355972,
+   "optimalBoost": 1.532045216885376,
+   "stakeDao": {
+    "tvl": 19649732.079071306,
+    "supply": "19521831617779853515259991",
+    "boost": 1.5320470215355972,
+    "share": 1,
+    "workingBalance": "11963345593975630376788403",
+    "workingBalanceShare": "11963345593975630376788403",
+    "optimal": {
+     "tvl": 19649732.079071306,
+     "supply": "19521831617779853515259991",
+     "boost": 1.532045216885376,
+     "share": 1
+    }
+   },
+   "sidecar": {
+    "tvl": 0,
+    "supply": "0",
+    "boost": 2.5,
+    "share": 0,
+    "workingBalance": "679097820131955672323730",
+    "workingBalanceShare": "0",
+    "optimal": {
+     "tvl": 0,
+     "supply": "0",
+     "boost": 2.5,
+     "share": 0
+    }
+   },
+   "fixedLockerWeight": 1
+  },
+  "sidecarPool": {
+   "id": 289,
+   "address": "0x79579633029a61963eDfbA1C0BE22498b6e0D33D"
+  },
+  "rewardReceiver": "0x14a1da7d30ea67789c4a32b6ab70049446e85d76"
+ },
+ {
+  "key": "1-0x017ec76d2f32d018cbb0f9ae507d5e5f9bdcee3c",
+  "name": "scrvUSD/sDOLA",
+  "type": "",
+  "version": 2,
+  "protocol": "curve",
+  "chainId": 1,
+  "vault": "0x017EC76D2f32D018CbB0f9Ae507d5E5F9BdCeE3c",
+  "gaugeAddress": "0xDa0C79988b30d07857994e2C2650FCe644b690E1",
+  "isLending": false,
+  "streaming": true,
+  "tokensFilter": [
+   "usd",
+   "crvusd"
+  ],
+  "lpToken": {
+   "address": "0x76A962BA6770068bCF454D34dDE17175611e6637",
+   "name": "SaveDola",
+   "symbol": "savedola",
+   "decimals": 18
+  },
+  "gauge": {
+   "address": "0xDa0C79988b30d07857994e2C2650FCe644b690E1",
+   "totalSupply": "6242661302627846729953585",
+   "totalSupplyUsd": 7297904.82712016
+  },
+  "coins": [
+   {
+    "id": "1-0x0655977feb2f289a4ab78af67bab0d17aab84367",
+    "name": "Savings crvUSD",
+    "symbol": "scrvUSD",
+    "address": "0x0655977FEb2f289A4aB78af67BAB0d17aAb84367",
+    "decimals": 18,
+    "logoURI": "/assets/1/0x0655977feb2f289a4ab78af67bab0d17aab84367.svg",
+    "price": 1.11
+   },
+   {
+    "id": "1-0xb45ad160634c528cc3d2926d9807104fa3157305",
+    "name": "Staked Dola",
+    "symbol": "sDOLA",
+    "address": "0xb45ad160634c528Cc3D2926d9807104FA3157305",
+    "decimals": 18,
+    "logoURI": "/assets/1/0xb45ad160634c528cc3d2926d9807104fa3157305.svg",
+    "price": 1.43
+   }
+  ],
+  "underlyingCoins": [],
+  "lpPriceInUsd": 1.1690374462648019,
+  "tvl": 7174248.923049862,
+  "apr": {
+   "boost": 1.3505679127073411,
+   "current": {
+    "total": 7.060651709444217,
+    "details": [
+     {
+      "label": "Trading Fees (APY)",
+      "value": [
+       6.57
+      ]
+     },
+     {
+      "label": "CRV APR (incl. 1.35x boost)",
+      "value": [
+       0.4906517094442167
+      ]
+     }
+    ]
+   }
+  },
+  "rewards": [
+   {
+    "token": {
+     "id": "1-0xd533a949740bb3306d119cc777fa900ba034cd52",
+     "strId": "crv",
+     "address": "0xD533a949740bb3306d119CC777fa900bA034cd52",
+     "chainId": 1,
+     "name": "Curve DAO Token",
+     "symbol": "CRV",
+     "decimals": 18,
+     "price": 0.16842289,
+     "logoURI": "/assets/1/0xd533a949740bb3306d119cc777fa900ba034cd52.svg",
+     "tags": [],
+     "extensions": {
+      "onChainPrice": {
+       "to": "0xCd627aA160A6fA45Eb793D19Ef54f5062F20f33f",
+       "data": "0x50d25bcd",
+       "decimals": 8
+      },
+      "coingeckoId": "curve-dao-token"
+     }
+    },
+    "end": 0,
+    "rate": "0",
+    "apr": 0
+   }
+  ],
+  "tradingApy": 6.57,
+  "minApr": 0.43508129589709493,
+  "maxApr": 1.0877032397427373,
+  "totalSupply": "6136885474432272905005421",
+  "onlyboost": {
+   "active": true,
+   "implementations": [
+    {
+     "key": "convex",
+     "address": "0xddc9EB82B95E1E022453127c070C8c34144AbDDc"
+    }
+   ],
+   "totalSupply": "6136885474432272905005421",
+   "boost": 1.3505679127073411,
+   "optimalBoost": 1.3647225241052507,
+   "stakeDao": {
+    "tvl": 7174248.923049862,
+    "supply": "6136885474432272905005421",
+    "boost": 1.3505679127073411,
+    "share": 1,
+    "workingBalance": "3315312242291198020532563",
+    "workingBalanceShare": "3315312242291198020532563",
+    "optimal": {
+     "tvl": 7106508.417874114,
+     "supply": "6078939935226334532859349",
+     "boost": 1.3539008568096307,
+     "share": 0.9905578262055967
+    }
+   },
+   "sidecar": {
+    "tvl": 0,
+    "supply": "0",
+    "boost": 2.5,
+    "share": 0,
+    "workingBalance": "54255070583910130802327",
+    "workingBalanceShare": "0",
+    "optimal": {
+     "tvl": 67740.50517574715,
+     "supply": "57945539205938372146072",
+     "boost": 2.5,
+     "share": 0.00944217379440325
+    }
+   },
+   "fixedLockerWeight": 1
+  },
+  "sidecarPool": {
+   "id": 400,
+   "address": "0x731868E273CDD4fC2dDC91c7E9553986355B5C3a"
+  },
+  "rewardReceiver": "0xaa8582aa0d801ae37a9ee8c4a48e26587991476b"
+ },
+ {
+  "key": "1-0xf980f195a93577dcce48e91e98124d3b71c4a066",
+  "name": "USDT/crvUSD",
+  "type": "",
+  "version": 2,
+  "protocol": "curve",
+  "chainId": 1,
+  "vault": "0xF980f195A93577DcCe48e91e98124D3B71C4a066",
+  "gaugeAddress": "0x4e6bB6B7447B7B2Aa268C16AB87F4Bb48BF57939",
+  "isLending": false,
+  "streaming": true,
+  "tokensFilter": [
+   "usd",
+   "crvusd"
+  ],
+  "lpToken": {
+   "address": "0x390f3595bCa2Df7d23783dFd126427CCeb997BF4",
+   "name": "Curve.fi Factory Plain Pool: crvUSD/USDT",
+   "symbol": "crvUSDUSDT-f",
+   "decimals": 18
+  },
+  "gauge": {
+   "address": "0x4e6bB6B7447B7B2Aa268C16AB87F4Bb48BF57939",
+   "totalSupply": "8369692091881771896777243",
+   "totalSupplyUsd": 8595239.551561404
+  },
+  "coins": [
+   {
+    "id": "1-0xdac17f958d2ee523a2206206994597c13d831ec7",
+    "name": "Tether USD",
+    "symbol": "USDT",
+    "address": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+    "decimals": 6,
+    "logoURI": "/assets/1/0xdac17f958d2ee523a2206206994597c13d831ec7.svg",
+    "price": 0.99880281
+   },
+   {
+    "id": "1-0xf939e0a03fb07f59a73314e73794be0e57ac1b4e",
+    "name": "Curve.Fi USD Stablecoin",
+    "symbol": "crvUSD",
+    "address": "0xf939E0A03FB07F59A73314E73794Be0E57ac1b4E",
+    "decimals": 18,
+    "logoURI": "/assets/1/0xf939e0a03fb07f59a73314e73794be0e57ac1b4e.svg",
+    "price": 0.99724954
+   }
+  ],
+  "underlyingCoins": [],
+  "lpPriceInUsd": 1.0269481191426866,
+  "tvl": 4189772.5972257224,
+  "apr": {
+   "boost": 2.246327159324281,
+   "current": {
+    "total": 4.3140719322726735,
+    "details": [
+     {
+      "label": "Trading Fees (APY)",
+      "value": [
+       1.36
+      ]
+     },
+     {
+      "label": "CRV APR (incl. 2.25x boost)",
+      "value": [
+       2.954071932272673
+      ]
+     }
+    ]
+   }
+  },
+  "rewards": [
+   {
+    "token": {
+     "id": "1-0xd533a949740bb3306d119cc777fa900ba034cd52",
+     "strId": "crv",
+     "address": "0xD533a949740bb3306d119CC777fa900bA034cd52",
+     "chainId": 1,
+     "name": "Curve DAO Token",
+     "symbol": "CRV",
+     "decimals": 18,
+     "price": 0.16842289,
+     "logoURI": "/assets/1/0xd533a949740bb3306d119cc777fa900ba034cd52.svg",
+     "tags": [],
+     "extensions": {
+      "onChainPrice": {
+       "to": "0xCd627aA160A6fA45Eb793D19Ef54f5062F20f33f",
+       "data": "0x50d25bcd",
+       "decimals": 8
+      },
+      "coingeckoId": "curve-dao-token"
+     }
+    },
+    "end": 0,
+    "rate": "0",
+    "apr": 0
+   },
+   {
+    "token": {
+     "id": "1-0xd533a949740bb3306d119cc777fa900ba034cd52",
+     "strId": "crv",
+     "address": "0xD533a949740bb3306d119CC777fa900bA034cd52",
+     "chainId": 1,
+     "name": "Curve DAO Token",
+     "symbol": "CRV",
+     "decimals": 18,
+     "price": 0.16842289,
+     "logoURI": "/assets/1/0xd533a949740bb3306d119cc777fa900ba034cd52.svg",
+     "tags": [],
+     "extensions": {
+      "onChainPrice": {
+       "to": "0xCd627aA160A6fA45Eb793D19Ef54f5062F20f33f",
+       "data": "0x50d25bcd",
+       "decimals": 8
+      },
+      "coingeckoId": "curve-dao-token"
+     }
+    },
+    "end": 1685775083,
+    "rate": "6613756613756613",
+    "apr": 0,
+    "source": "gauge"
+   },
+   {
+    "token": {
+     "id": "1-0x01791f726b4103694969820be083196cc7c045ff",
+     "strId": "yb",
+     "address": "0x01791F726B4103694969820be083196cC7c045fF",
+     "chainId": 1,
+     "name": "Yield Basis",
+     "symbol": "YB",
+     "decimals": 18,
+     "price": 0.061901,
+     "logoURI": "/assets/1/0x01791f726b4103694969820be083196cc7c045ff.svg",
+     "tags": [],
+     "extensions": {
+      "coingeckoId": "yield-basis"
+     }
+    },
+    "end": 0,
+    "rate": "0",
+    "apr": 0,
+    "source": "gauge"
+   }
+  ],
+  "tradingApy": 1.36,
+  "minApr": 1.5749311860685307,
+  "maxApr": 3.9373279651713267,
+  "totalSupply": "4079828882420481464624522",
+  "onlyboost": {
+   "active": true,
+   "implementations": [
+    {
+     "key": "convex",
+     "address": "0x94A5D7AC8A67c9D54101843d11972CdC7c90f2e7"
+    }
+   ],
+   "totalSupply": "4079828882420481464624522",
+   "boost": 2.246327159324281,
+   "optimalBoost": 2.2646222939820113,
+   "stakeDao": {
+    "tvl": 2688768.569601505,
+    "supply": "2618212662822863999111345",
+    "boost": 2.104714392848971,
+    "share": 0.6417457050967125,
+    "workingBalance": "2204235949993084859689166",
+    "workingBalanceShare": "2204235949993084859689166",
+    "optimal": {
+     "tvl": 2085992.5363261306,
+     "supply": "2031254059910593907707030",
+     "boost": 2.419988830963333,
+     "share": 0.4978772684959991
+    }
+   },
+   "sidecar": {
+    "tvl": 1501004.027624217,
+    "supply": "1461616219597617465513177",
+    "boost": 2.226305232020948,
+    "share": 0.35825429490328764,
+    "workingBalance": "5014167849486972452691163",
+    "workingBalanceShare": "1301601534758742048605655",
+    "optimal": {
+     "tvl": 2103780.060899592,
+     "supply": "2048574822509887556917492",
+     "boost": 2.110569385809048,
+     "share": 0.502122731504001
+    }
+   }
+  },
+  "sidecarPool": {
+   "id": 179,
+   "address": "0xD1DdB0a0815fD28932fBb194C84003683AF8a824"
+  },
+  "rewardReceiver": "0x7803185b6d2ec50bb49b3199a2d3359074fdbc69"
+ },
+ {
+  "key": "1-0x4fdb3cb3dbd6d24b64276645c1adcb85cbb39dc6",
+  "name": "frxUSD/msUSD",
+  "type": "",
+  "version": 2,
+  "protocol": "curve",
+  "chainId": 1,
+  "vault": "0x4fdb3cb3DBD6D24B64276645c1ADCb85cbB39dC6",
+  "gaugeAddress": "0x6a253c9fe5AaFF662e072Aa694CE53b917aDb278",
+  "isLending": false,
+  "streaming": true,
+  "tokensFilter": [
+   "usd"
+  ],
+  "lpToken": {
+   "address": "0x9A9e2e70919c75D80aAaA1D483c46CdBb8ac4d1b",
+   "name": "frxUSD/msUSD",
+   "symbol": "FrxMsUSD",
+   "decimals": 18
+  },
+  "gauge": {
+   "address": "0x6a253c9fe5AaFF662e072Aa694CE53b917aDb278",
+   "totalSupply": "7912955246985257144028239",
+   "totalSupplyUsd": 6743918.646120252
+  },
+  "coins": [
+   {
+    "id": "1-0xcacd6fd266af91b8aed52accc382b4e165586e29",
+    "name": "Frax USD",
+    "symbol": "frxUSD",
+    "address": "0xCAcd6fd266aF91b8AeD52aCCc382b4e165586E29",
+    "decimals": 18,
+    "logoURI": "/assets/1/0xcacd6fd266af91b8aed52accc382b4e165586e29.svg",
+    "price": 0.99975925
+   },
+   {
+    "id": "1-0xab5eb14c09d416f0ac63661e57edb7aecdb9befa",
+    "name": "Metronome Synth USD",
+    "symbol": "msUSD",
+    "address": "0xab5eB14c09D416F0aC63661E57EDB7AEcDb9BEfA",
+    "decimals": 18,
+    "logoURI": "/assets/1/0xab5eb14c09d416f0ac63661e57edb7aecdb9befa.svg",
+    "price": 0.818141
+   }
+  ],
+  "underlyingCoins": [],
+  "lpPriceInUsd": 0.8522629581014761,
+  "tvl": 4020328.9411234967,
+  "apr": {
+   "boost": 1.798070653659603,
+   "current": {
+    "total": 7.802955785890814,
+    "details": [
+     {
+      "label": "Trading Fees (APY)",
+      "value": [
+       0.05
+      ]
+     },
+     {
+      "label": "CRV APR (incl. 1.80x boost)",
+      "value": [
+       7.752955785890814
+      ]
+     }
+    ]
+   }
+  },
+  "rewards": [
+   {
+    "token": {
+     "id": "1-0xd533a949740bb3306d119cc777fa900ba034cd52",
+     "strId": "crv",
+     "address": "0xD533a949740bb3306d119CC777fa900bA034cd52",
+     "chainId": 1,
+     "name": "Curve DAO Token",
+     "symbol": "CRV",
+     "decimals": 18,
+     "price": 0.16842289,
+     "logoURI": "/assets/1/0xd533a949740bb3306d119cc777fa900ba034cd52.svg",
+     "tags": [],
+     "extensions": {
+      "onChainPrice": {
+       "to": "0xCd627aA160A6fA45Eb793D19Ef54f5062F20f33f",
+       "data": "0x50d25bcd",
+       "decimals": 8
+      },
+      "coingeckoId": "curve-dao-token"
+     }
+    },
+    "end": 0,
+    "rate": "0",
+    "apr": 0
+   }
+  ],
+  "tradingApy": 0.05,
+  "minApr": 5.16385547486309,
+  "maxApr": 12.909638687157726,
+  "totalSupply": "4717240028921695739786981",
+  "onlyboost": {
+   "active": true,
+   "implementations": [
+    {
+     "key": "convex",
+     "address": "0xae82194C82983C1f5AAdAC8938297116E6F94620"
+    }
+   ],
+   "totalSupply": "4717240028921695739786981",
+   "boost": 1.798070653659603,
+   "optimalBoost": 2.0363233925998347,
+   "stakeDao": {
+    "tvl": 3428861.783957603,
+    "supply": "4023243942920888845212824",
+    "boost": 1.6769901957205604,
+    "share": 0.8528809045658323,
+    "workingBalance": "2698776258908184222769503",
+    "workingBalanceShare": "2698776258908184222769503",
+    "optimal": {
+     "tvl": 2776352.7882986465,
+     "supply": "3257624612107188714648812",
+     "boost": 1.837100045429699,
+     "share": 0.690578514583631
+    }
+   },
+   "sidecar": {
+    "tvl": 591467.157165894,
+    "supply": "693996086000806894574157",
+    "boost": 2.500001372689716,
+    "share": 0.14711909543416768,
+    "workingBalance": "3642485760799430815134512",
+    "workingBalanceShare": "693996467057323035284437",
+    "optimal": {
+     "tvl": 1243976.1528248508,
+     "supply": "1459615416814507025138169",
+     "boost": 2.48095755552488,
+     "share": 0.3094214854163691
+    }
+   }
+  },
+  "sidecarPool": {
+   "id": 510,
+   "address": "0x60Aa76b7797644c89EB004b84286B47517a8DDb3"
+  },
+  "rewardReceiver": "0x8ac308bfc0f0fa4b4b44af49a41ab0fd78c31acd"
+ },
+ {
+  "key": "1-0x08c5e4f760cb2efdb69865ed2d3a6eb2796be799",
+  "name": "evaUSDT/evaUSDC",
+  "type": "",
+  "version": 2,
+  "protocol": "curve",
+  "chainId": 1,
+  "vault": "0x08C5e4F760cb2eFDb69865ED2D3a6eB2796bE799",
+  "gaugeAddress": "0xbE6228125448E40F5DCBB2DbdF7fF3F5721000B4",
+  "isLending": false,
+  "streaming": true,
+  "tokensFilter": [
+   "usd"
+  ],
+  "lpToken": {
+   "address": "0x3C0965582dB7A0F660D491aA6174B9438f911c21",
+   "name": "evaUSDC/evaUSDT",
+   "symbol": "evaUSDMAIN",
+   "decimals": 18
+  },
+  "gauge": {
+   "address": "0xbE6228125448E40F5DCBB2DbdF7fF3F5721000B4",
+   "totalSupply": "3882085135289093094454665",
+   "totalSupplyUsd": 3871448.1161432713
+  },
+  "coins": [
+   {
+    "id": "1-0x501ebf66d76a96d4fb26ccead42957653e16b8b8",
+    "name": "evaUSDT",
+    "symbol": "evaUSDT",
+    "address": "0x501eBf66d76A96D4FB26ccead42957653e16B8B8",
+    "decimals": 6,
+    "logoURI": "/assets/1/0x501ebf66d76a96d4fb26ccead42957653e16b8b8.svg",
+    "price": 0.9976283843367987
+   },
+   {
+    "id": "1-0x741bd193b6b40f8703d2e116fd1965421f290f58",
+    "name": "evaUSDC",
+    "symbol": "evaUSDC",
+    "address": "0x741bD193B6b40f8703d2e116FD1965421f290F58",
+    "decimals": 6,
+    "logoURI": "/assets/1/0x741bd193b6b40f8703d2e116fd1965421f290f58.svg",
+    "price": 0.9979865248483787
+   }
+  ],
+  "underlyingCoins": [],
+  "lpPriceInUsd": 0.997259972727252,
+  "tvl": 3829758.8062523096,
+  "apr": {
+   "boost": 2.5,
+   "current": {
+    "total": 9.017078819836687,
+    "details": [
+     {
+      "label": "Trading Fees (APY)",
+      "value": [
+       0.01
+      ]
+     },
+     {
+      "label": "CRV APR (incl. 2.50x boost)",
+      "value": [
+       0.3627024007688666
+      ]
+     },
+     {
+      "label": "USDC APR - Onlyboost Extra Rewards",
+      "value": [
+       8.64437641906782
+      ]
+     }
+    ]
+   }
+  },
+  "rewards": [
+   {
+    "token": {
+     "id": "1-0xd533a949740bb3306d119cc777fa900ba034cd52",
+     "strId": "crv",
+     "address": "0xD533a949740bb3306d119CC777fa900bA034cd52",
+     "chainId": 1,
+     "name": "Curve DAO Token",
+     "symbol": "CRV",
+     "decimals": 18,
+     "price": 0.16842289,
+     "logoURI": "/assets/1/0xd533a949740bb3306d119cc777fa900ba034cd52.svg",
+     "tags": [],
+     "extensions": {
+      "onChainPrice": {
+       "to": "0xCd627aA160A6fA45Eb793D19Ef54f5062F20f33f",
+       "data": "0x50d25bcd",
+       "decimals": 8
+      },
+      "coingeckoId": "curve-dao-token"
+     }
+    },
+    "end": 0,
+    "rate": "0",
+    "apr": 0
+   }
+  ],
+  "tradingApy": 0.01,
+  "minApr": 0.17374965306293014,
+  "maxApr": 0.43437413265732533,
+  "totalSupply": "3840281281699188865880588",
+  "onlyboost": {
+   "active": true,
+   "implementations": [
+    {
+     "key": "convex",
+     "address": "0x9D3b01FaAb890A6ef5A965bAF61964aeBF2e9eA1"
+    }
+   ],
+   "totalSupply": "3840281281699188865880588",
+   "boost": 2.5,
+   "optimalBoost": 1.8517386229811308,
+   "stakeDao": {
+    "tvl": 45969.73598147025,
+    "supply": "46096040389302626922433",
+    "boost": 2.5,
+    "share": 0.012003297937828854,
+    "workingBalance": "46096040389302626922433",
+    "workingBalanceShare": "46096040389302626922433",
+    "optimal": {
+     "tvl": 68495.21470536733,
+     "supply": "68683409119540170356898",
+     "boost": 2.5,
+     "share": 0.0178849943744616
+    }
+   },
+   "sidecar": {
+    "tvl": 3783789.070270839,
+    "supply": "3794185241309886238958155",
+    "boost": 1.8349587672407197,
+    "share": 0.9879967020621712,
+    "workingBalance": "2815316366696123585445410",
+    "workingBalanceShare": "2784869389230768606615840",
+    "optimal": {
+     "tvl": 3761263.591546942,
+     "supply": "3771597872579648695523690",
+     "boost": 1.8399333343797428,
+     "share": 0.9821150056255383
+    }
+   }
+  },
+  "sidecarPool": {
+   "id": 559,
+   "address": "0x630491d35e11724CE02117337C4157EAF118bF41"
+  },
+  "rewardReceiver": "0xbca59ad0270f1ece6a671d24dccf54e9d146b5d7"
+ },
+ {
+  "key": "1-0xfb77f231d8006a5da17503aa3ef38bfd2092453f",
+  "name": "DOLA/SwanUSD",
+  "type": "",
+  "version": 2,
+  "protocol": "curve",
+  "chainId": 1,
+  "vault": "0xfb77f231D8006A5da17503aa3EF38bFd2092453F",
+  "gaugeAddress": "0x9D81d64A0e17d02EA8FD962FA13F4B89146d9a43",
+  "isLending": false,
+  "streaming": true,
+  "tokensFilter": [
+   "usd"
+  ],
+  "lpToken": {
+   "address": "0x123B0134930BD5cF8f26b3E3c621acbc791A294b",
+   "name": "DOLA/SwanUSD",
+   "symbol": "DOLAswan",
+   "decimals": 18
+  },
+  "gauge": {
+   "address": "0x9D81d64A0e17d02EA8FD962FA13F4B89146d9a43",
+   "totalSupply": "2779278712329375853057179",
+   "totalSupplyUsd": 2770926.479810427
+  },
+  "coins": [
+   {
+    "id": "1-0x865377367054516e17014ccded1e7d814edc9ce4",
+    "name": "Dola USD Stablecoin",
+    "symbol": "DOLA",
+    "address": "0x865377367054516e17014CcdED1e7d814EDC9ce4",
+    "decimals": 18,
+    "logoURI": "/assets/1/0x865377367054516e17014ccded1e7d814edc9ce4.svg",
+    "price": 0.9954188438582876
+   },
+   {
+    "id": "1-0x9bf2b2f57a2968a0e81546ed50cbbbb7c9d6e05e",
+    "name": "SwanUSD",
+    "symbol": "SwanUSD",
+    "address": "0x9BF2B2F57A2968A0E81546Ed50cBbbb7C9d6e05E",
+    "decimals": 18,
+    "logoURI": "/assets/1/0x9bf2b2f57a2968a0e81546ed50cbbbb7c9d6e05e.svg",
+    "price": 0.9991792170979195
+   }
+  ],
+  "underlyingCoins": [],
+  "lpPriceInUsd": 0.9969948201013821,
+  "tvl": 2770926.479810427,
+  "apr": {
+   "boost": 1.3446312942715428,
+   "current": {
+    "total": 7.782922191290867,
+    "details": [
+     {
+      "label": "Trading Fees (APY)",
+      "value": [
+       0.46
+      ]
+     },
+     {
+      "label": "CRV APR (incl. 1.34x boost)",
+      "value": [
+       7.322922191290867
+      ]
+     }
+    ]
+   }
+  },
+  "rewards": [
+   {
+    "token": {
+     "id": "1-0xd533a949740bb3306d119cc777fa900ba034cd52",
+     "strId": "crv",
+     "address": "0xD533a949740bb3306d119CC777fa900bA034cd52",
+     "chainId": 1,
+     "name": "Curve DAO Token",
+     "symbol": "CRV",
+     "decimals": 18,
+     "price": 0.16842289,
+     "logoURI": "/assets/1/0xd533a949740bb3306d119cc777fa900ba034cd52.svg",
+     "tags": [],
+     "extensions": {
+      "onChainPrice": {
+       "to": "0xCd627aA160A6fA45Eb793D19Ef54f5062F20f33f",
+       "data": "0x50d25bcd",
+       "decimals": 8
+      },
+      "coingeckoId": "curve-dao-token"
+     }
+    },
+    "end": 0,
+    "rate": "0",
+    "apr": 0
+   },
+   {
+    "token": {
+     "id": "1-0x865377367054516e17014ccded1e7d814edc9ce4",
+     "strId": "dola",
+     "address": "0x865377367054516e17014CcdED1e7d814EDC9ce4",
+     "chainId": 1,
+     "name": "Dola USD Stablecoin",
+     "symbol": "DOLA",
+     "decimals": 18,
+     "price": 0.9954188438582876,
+     "logoURI": "/assets/1/0x865377367054516e17014ccded1e7d814edc9ce4.svg",
+     "tags": [],
+     "extensions": {
+      "onChainPrice": {
+       "to": "0x6255981e2a1EBeA600aFC506185590eD383517be",
+       "data": "0x50d25bcd",
+       "decimals": 18
+      },
+      "coingeckoId": "dola-usd"
+     }
+    },
+    "end": 1795705991,
+    "rate": "3858024691358024",
+    "apr": 0,
+    "source": "gauge"
+   },
+   {
+    "token": {
+     "id": "1-0xd0a32f6d4850f9d6df7d4f8f84af1fcd3cf993cc",
+     "strId": null,
+     "address": "0xD0a32F6d4850F9D6DF7d4F8f84af1Fcd3Cf993CC",
+     "chainId": 1,
+     "name": "SwanDAO",
+     "symbol": "SWAN",
+     "decimals": 18,
+     "price": 0.32975719712995877,
+     "logoURI": "/assets/1/0xd0a32f6d4850f9d6df7d4f8f84af1fcd3cf993cc.svg",
+     "tags": [],
+     "extensions": {}
+    },
+    "end": 0,
+    "rate": "0",
+    "apr": 0,
+    "source": "gauge"
+   }
+  ],
+  "tradingApy": 0.46,
+  "minApr": 6.522209272920334,
+  "maxApr": 16.305523182300835,
+  "totalSupply": "2779278712329375853057179",
+  "onlyboost": {
+   "active": false,
+   "implementations": [
+    {
+     "key": "convex",
+     "address": "0x0000000000000000000000000000000000000000"
+    }
+   ],
+   "totalSupply": "2779278712329375853057179",
+   "boost": 1.3446312942715428,
+   "optimalBoost": 1.3446193774224582,
+   "stakeDao": {
+    "tvl": 2770926.479810427,
+    "supply": "2779278712329375853057179",
+    "boost": 1.3446312942715428,
+    "share": 1,
+    "workingBalance": "1494842052840318301675087",
+    "workingBalanceShare": "1494842052840318301675087",
+    "optimal": {
+     "tvl": 2770926.479810427,
+     "supply": "2779278712329375853057179",
+     "boost": 1.3446193774224582,
+     "share": 1
+    }
+   },
+   "sidecar": {
+    "tvl": 0,
+    "supply": "0",
+    "boost": 2.5,
+    "share": 0,
+    "workingBalance": "0",
+    "workingBalanceShare": "0",
+    "optimal": {
+     "tvl": 0,
+     "supply": "0",
+     "boost": 2.5,
+     "share": 0
+    }
+   }
+  },
+  "rewardReceiver": "0xb8294f51d4e71c9b66c517f80fa34a80e6d18ad3"
+ },
+ {
+  "key": "1-0x912ad922be2899c5160bf2cd1ea62071f387f608",
+  "name": "MUSD/crv2pool",
+  "type": "",
+  "version": 2,
+  "protocol": "curve",
+  "chainId": 1,
+  "vault": "0x912Ad922be2899c5160bF2cd1Ea62071F387F608",
+  "gaugeAddress": "0x7D6b0D7e8F5E78c0890F9e512eD70F57fd225cac",
+  "isLending": false,
+  "streaming": true,
+  "tokensFilter": [
+   "usd"
+  ],
+  "lpToken": {
+   "address": "0xB5571E76693ba60110B5811DD650FFefce1C955f",
+   "name": "MUSD/USDC/USDT",
+   "symbol": "MUSD/2pool",
+   "decimals": 18
+  },
+  "gauge": {
+   "address": "0x7D6b0D7e8F5E78c0890F9e512eD70F57fd225cac",
+   "totalSupply": "2540820821188152419838405",
+   "totalSupplyUsd": 2535497.8239765842
+  },
+  "coins": [
+   {
+    "id": "1-0xdd468a1ddc392dcdbef6db6e34e89aa338f9f186",
+    "name": "Mezo USD",
+    "symbol": "MUSD",
+    "address": "0xdD468A1DDc392dcdbEf6db6e34E89AA338F9F186",
+    "decimals": 18,
+    "logoURI": "/assets/1/0xdd468a1ddc392dcdbef6db6e34e89aa338f9f186.svg",
+    "price": 0.989189
+   },
+   {
+    "id": "1-0x4f493b7de8aac7d55f71853688b1f7c8f0243c85",
+    "name": "Curve.fi Strategic USD Reserves",
+    "symbol": "crv2pool",
+    "address": "0x4f493B7dE8aAC7d55F71853688b1F7C8F0243C85",
+    "decimals": 18,
+    "logoURI": "/assets/1/0x4f493b7de8aac7d55f71853688b1f7c8f0243c85.svg",
+    "price": 1.0190268444370876
+   }
+  ],
+  "underlyingCoins": [],
+  "lpPriceInUsd": 0.9979050088195205,
+  "tvl": 2202300.757257673,
+  "apr": {
+   "boost": 1.7534040397527997,
+   "current": {
+    "total": 8.45667814450257,
+    "details": [
+     {
+      "label": "Trading Fees (APY)",
+      "value": [
+       0.14
+      ]
+     },
+     {
+      "label": "CRV APR (incl. 1.75x boost)",
+      "value": [
+       7.101725381243099
+      ]
+     },
+     {
+      "label": "veMEZO APR - Merkl",
+      "value": [
+       1.214952763259471
+      ]
+     }
+    ]
+   }
+  },
+  "rewards": [
+   {
+    "token": {
+     "id": "1-0xd533a949740bb3306d119cc777fa900ba034cd52",
+     "strId": "crv",
+     "address": "0xD533a949740bb3306d119CC777fa900bA034cd52",
+     "chainId": 1,
+     "name": "Curve DAO Token",
+     "symbol": "CRV",
+     "decimals": 18,
+     "price": 0.16842289,
+     "logoURI": "/assets/1/0xd533a949740bb3306d119cc777fa900ba034cd52.svg",
+     "tags": [],
+     "extensions": {
+      "onChainPrice": {
+       "to": "0xCd627aA160A6fA45Eb793D19Ef54f5062F20f33f",
+       "data": "0x50d25bcd",
+       "decimals": 8
+      },
+      "coingeckoId": "curve-dao-token"
+     }
+    },
+    "end": 0,
+    "rate": "0",
+    "apr": 0
+   },
+   {
+    "token": {
+     "address": "0x089A6af90041c3ac734cbdeFa84832Aa7fBF67C8",
+     "chainId": 31612,
+     "name": "veMEZO (wrapped)",
+     "symbol": "veMEZO",
+     "decimals": 18,
+     "price": 0.0024600554461358002,
+     "logoURI": "https://storage.googleapis.com/merkl-static-assets/chains/31612.svg"
+    },
+    "end": 1796378400,
+    "rate": "99691464194525696",
+    "apr": 1.214952763259471,
+    "source": "merkl"
+   }
+  ],
+  "tradingApy": 0.14,
+  "minApr": 4.850599259493638,
+  "maxApr": 12.126498148734095,
+  "totalSupply": "2206924244085017587506881",
+  "onlyboost": {
+   "active": true,
+   "implementations": [
+    {
+     "key": "convex",
+     "address": "0x8BDFfB50041A3A16a631a90ED9c0f09b3b1fF413"
+    }
+   ],
+   "totalSupply": "2206924244085017587506881",
+   "boost": 1.7534040397527997,
+   "optimalBoost": 2.1322212430075917,
+   "stakeDao": {
+    "tvl": 1678738.1335946606,
+    "supply": "1682262458608697527105382",
+    "boost": 1.5205566814061926,
+    "share": 0.7622656115711652,
+    "workingBalance": "1023190168526505476835170",
+    "workingBalanceShare": "1023190168526505476835170",
+    "optimal": {
+     "tvl": 1122494.07772165,
+     "supply": "1124850629870585581624633",
+     "boost": 1.7784287675961208,
+     "share": 0.509691545999099
+    }
+   },
+   "sidecar": {
+    "tvl": 523562.6236630126,
+    "supply": "524661785476320060401499",
+    "boost": 2.5,
+    "share": 0.23773438842883474,
+    "workingBalance": "835843562994239115736621",
+    "workingBalanceShare": "524661785476320059807531",
+    "optimal": {
+     "tvl": 1079806.6795360232,
+     "supply": "1082073614214432005882248",
+     "boost": 2.5,
+     "share": 0.490308454000901
+    }
+   }
+  },
+  "sidecarPool": {
+   "id": 511,
+   "address": "0xC14aD130D6d2cf3F5CDD6E9b7A5B65115183F3cb"
+  },
+  "rewardReceiver": "0x7ea2b1653151c6876d55887639e06b32c773c5de"
+ },
+ {
+  "key": "1-0xca137e3853eab95541290b372223e7f2ee4c0cfa",
+  "name": "frxUSD/crvUSD",
+  "type": "",
+  "version": 2,
+  "protocol": "curve",
+  "chainId": 1,
+  "vault": "0xCA137e3853Eab95541290B372223e7F2ee4c0cFa",
+  "gaugeAddress": "0x22804B0F6bE741a9Fa1BbaEcDD6c8D4116E96944",
+  "isLending": false,
+  "streaming": true,
+  "tokensFilter": [
+   "usd",
+   "crvusd"
+  ],
+  "lpToken": {
+   "address": "0x13e12BB0E6A2f1A3d6901a59a9d585e89A6243e1",
+   "name": "crvUSD/frxUSD",
+   "symbol": "crvfrxUSD",
+   "decimals": 18
+  },
+  "gauge": {
+   "address": "0x22804B0F6bE741a9Fa1BbaEcDD6c8D4116E96944",
+   "totalSupply": "8318342917486624332542889",
+   "totalSupplyUsd": 8347994.062445178
+  },
+  "coins": [
+   {
+    "id": "1-0xcacd6fd266af91b8aed52accc382b4e165586e29",
+    "name": "Frax USD",
+    "symbol": "frxUSD",
+    "address": "0xCAcd6fd266aF91b8AeD52aCCc382b4e165586E29",
+    "decimals": 18,
+    "logoURI": "/assets/1/0xcacd6fd266af91b8aed52accc382b4e165586e29.svg",
+    "price": 0.99975925
+   },
+   {
+    "id": "1-0xf939e0a03fb07f59a73314e73794be0e57ac1b4e",
+    "name": "Curve.Fi USD Stablecoin",
+    "symbol": "crvUSD",
+    "address": "0xf939E0A03FB07F59A73314E73794Be0E57ac1b4E",
+    "decimals": 18,
+    "logoURI": "/assets/1/0xf939e0a03fb07f59a73314e73794be0e57ac1b4e.svg",
+    "price": 0.99724954
+   }
+  ],
+  "underlyingCoins": [],
+  "lpPriceInUsd": 1.0035645494845158,
+  "tvl": 1651350.067811308,
+  "apr": {
+   "boost": 2.5,
+   "current": {
+    "total": 5.860839797374961,
+    "details": [
+     {
+      "label": "Trading Fees (APY)",
+      "value": [
+       0.24
+      ]
+     },
+     {
+      "label": "CRV APR (incl. 2.50x boost)",
+      "value": [
+       5.620839797374961
+      ]
+     }
+    ]
+   }
+  },
+  "rewards": [
+   {
+    "token": {
+     "id": "1-0xd533a949740bb3306d119cc777fa900ba034cd52",
+     "strId": "crv",
+     "address": "0xD533a949740bb3306d119CC777fa900bA034cd52",
+     "chainId": 1,
+     "name": "Curve DAO Token",
+     "symbol": "CRV",
+     "decimals": 18,
+     "price": 0.16842289,
+     "logoURI": "/assets/1/0xd533a949740bb3306d119cc777fa900ba034cd52.svg",
+     "tags": [],
+     "extensions": {
+      "onChainPrice": {
+       "to": "0xCd627aA160A6fA45Eb793D19Ef54f5062F20f33f",
+       "data": "0x50d25bcd",
+       "decimals": 8
+      },
+      "coingeckoId": "curve-dao-token"
+     }
+    },
+    "end": 0,
+    "rate": "0",
+    "apr": 0
+   },
+   {
+    "token": {
+     "id": "1-0xd533a949740bb3306d119cc777fa900ba034cd52",
+     "strId": "crv",
+     "address": "0xD533a949740bb3306d119CC777fa900bA034cd52",
+     "chainId": 1,
+     "name": "Curve DAO Token",
+     "symbol": "CRV",
+     "decimals": 18,
+     "price": 0.16842289,
+     "logoURI": "/assets/1/0xd533a949740bb3306d119cc777fa900ba034cd52.svg",
+     "tags": [],
+     "extensions": {
+      "onChainPrice": {
+       "to": "0xCd627aA160A6fA45Eb793D19Ef54f5062F20f33f",
+       "data": "0x50d25bcd",
+       "decimals": 8
+      },
+      "coingeckoId": "curve-dao-token"
+     }
+    },
+    "end": 0,
+    "rate": "0",
+    "apr": 0,
+    "source": "gauge"
+   },
+   {
+    "token": {
+     "id": "1-0x01791f726b4103694969820be083196cc7c045ff",
+     "strId": "yb",
+     "address": "0x01791F726B4103694969820be083196cC7c045fF",
+     "chainId": 1,
+     "name": "Yield Basis",
+     "symbol": "YB",
+     "decimals": 18,
+     "price": 0.061901,
+     "logoURI": "/assets/1/0x01791f726b4103694969820be083196cc7c045ff.svg",
+     "tags": [],
+     "extensions": {
+      "coingeckoId": "yield-basis"
+     }
+    },
+    "end": 0,
+    "rate": "0",
+    "apr": 0,
+    "source": "gauge"
+   }
+  ],
+  "tradingApy": 0.24,
+  "minApr": 2.6926178670059695,
+  "maxApr": 6.731544667514924,
+  "totalSupply": "1645484656327815877938307",
+  "onlyboost": {
+   "active": true,
+   "implementations": [
+    {
+     "key": "convex",
+     "address": "0xb65692b823Eaaacb24dA3814Ae8CaC09F90d55D1"
+    }
+   ],
+   "totalSupply": "1645484656327815877938307",
+   "boost": 2.5,
+   "optimalBoost": 2.5,
+   "stakeDao": {
+    "tvl": 1651350.067811308,
+    "supply": "1645484656327815877938307",
+    "boost": 2.5,
+    "share": 1,
+    "workingBalance": "1645484656327815877938307",
+    "workingBalanceShare": "1645484656327815877938307",
+    "optimal": {
+     "tvl": 1651350.067811308,
+     "supply": "1645484656327815877938307",
+     "boost": 2.5,
+     "share": 1
+    }
+   },
+   "sidecar": {
+    "tvl": 0,
+    "supply": "0",
+    "boost": 2.0452104466679546,
+    "share": 0,
+    "workingBalance": "5382656640442684298277255",
+    "workingBalanceShare": "0",
+    "optimal": {
+     "tvl": 0,
+     "supply": "0",
+     "boost": 2.0430227507192584,
+     "share": 0
+    }
+   }
+  },
+  "sidecarPool": {
+   "id": 480,
+   "address": "0xBB8494177E2A846E233ec7D56944F0D15E697eE2"
+  },
+  "rewardReceiver": "0x8770376404279b6af4ab8d1393e2b5ab69a50db7"
+ },
+ {
+  "key": "1-0xc5f79c63715cc7f3d65818b6b7b585eb5b00aa74",
+  "name": "reUSD/scrvUSD",
+  "type": "",
+  "version": 2,
+  "protocol": "curve",
+  "chainId": 1,
+  "vault": "0xC5F79C63715cc7F3d65818b6b7B585Eb5b00AA74",
+  "gaugeAddress": "0xaF01d68714E7eA67f43f08b5947e367126B889b1",
+  "isLending": false,
+  "streaming": true,
+  "tokensFilter": [
+   "usd",
+   "crvusd"
+  ],
+  "lpToken": {
+   "address": "0xc522A6606BBA746d7960404F22a3DB936B6F4F50",
+   "name": "reUSD/scrvUSD",
+   "symbol": "reusdscrv",
+   "decimals": 18
+  },
+  "gauge": {
+   "address": "0xaF01d68714E7eA67f43f08b5947e367126B889b1",
+   "totalSupply": "4879445674190760689909321",
+   "totalSupplyUsd": 4972200.766352726
+  },
+  "coins": [
+   {
+    "id": "1-0x57ab1e0003f623289cd798b1824be09a793e4bec",
+    "name": "Resupply USD",
+    "symbol": "reUSD",
+    "address": "0x57aB1E0003F623289CD798B1824Be09a793e4Bec",
+    "decimals": 18,
+    "logoURI": "/assets/1/0x57ab1e0003f623289cd798b1824be09a793e4bec.svg",
+    "price": 0.989082
+   },
+   {
+    "id": "1-0x0655977feb2f289a4ab78af67bab0d17aab84367",
+    "name": "Savings crvUSD",
+    "symbol": "scrvUSD",
+    "address": "0x0655977FEb2f289A4aB78af67BAB0d17aAb84367",
+    "decimals": 18,
+    "logoURI": "/assets/1/0x0655977feb2f289a4ab78af67bab0d17aab84367.svg",
+    "price": 1.11
+   }
+  ],
+  "underlyingCoins": [],
+  "lpPriceInUsd": 1.0190093503146438,
+  "tvl": 1074911.884228391,
+  "apr": {
+   "boost": 2.5,
+   "current": {
+    "total": 6.767320329383201,
+    "details": [
+     {
+      "label": "Trading Fees (APY)",
+      "value": [
+       2.17
+      ]
+     },
+     {
+      "label": "CRV APR (incl. 2.50x boost)",
+      "value": [
+       4.5973203293832015
+      ]
+     }
+    ]
+   }
+  },
+  "rewards": [
+   {
+    "token": {
+     "id": "1-0xd533a949740bb3306d119cc777fa900ba034cd52",
+     "strId": "crv",
+     "address": "0xD533a949740bb3306d119CC777fa900bA034cd52",
+     "chainId": 1,
+     "name": "Curve DAO Token",
+     "symbol": "CRV",
+     "decimals": 18,
+     "price": 0.16842289,
+     "logoURI": "/assets/1/0xd533a949740bb3306d119cc777fa900ba034cd52.svg",
+     "tags": [],
+     "extensions": {
+      "onChainPrice": {
+       "to": "0xCd627aA160A6fA45Eb793D19Ef54f5062F20f33f",
+       "data": "0x50d25bcd",
+       "decimals": 8
+      },
+      "coingeckoId": "curve-dao-token"
+     }
+    },
+    "end": 0,
+    "rate": "0",
+    "apr": 0
+   }
+  ],
+  "tradingApy": 2.17,
+  "minApr": 2.202309139824288,
+  "maxApr": 5.505772849560721,
+  "totalSupply": "1054859686907177056061152",
+  "onlyboost": {
+   "active": true,
+   "implementations": [
+    {
+     "key": "convex",
+     "address": "0xb5358c4E4Ab8D645983d74EaE405d9A2b5A6eb9E"
+    }
+   ],
+   "totalSupply": "1054859686907177056061152",
+   "boost": 2.5,
+   "optimalBoost": 2.5,
+   "stakeDao": {
+    "tvl": 1074911.884228391,
+    "supply": "1054859686907177056061152",
+    "boost": 2.5,
+    "share": 1,
+    "workingBalance": "1054859686907177056061152",
+    "workingBalanceShare": "1054859686907177056061152",
+    "optimal": {
+     "tvl": 1074911.884228391,
+     "supply": "1054859686907177056061152",
+     "boost": 2.5,
+     "share": 1
+    }
+   },
+   "sidecar": {
+    "tvl": 0,
+    "supply": "0",
+    "boost": 2.3463427568634536,
+    "share": 0,
+    "workingBalance": "2805801732990767622758826",
+    "workingBalanceShare": "0",
+    "optimal": {
+     "tvl": 0,
+     "supply": "0",
+     "boost": 2.3465441547795782,
+     "share": 0
+    }
+   }
+  },
+  "sidecarPool": {
+   "id": 440,
+   "address": "0x7Fafc1876970dBD9F6568586EFa7d0FAc0FE8EA8"
+  },
+  "rewardReceiver": "0x11c464dc2b319d7ebc929798c1b5933d3ff23c37"
+ },
+ {
+  "key": "1-0xcad206958a16080ede0b1e9245d6689554ed5600",
+  "name": "frxUSD/USD3",
+  "type": "",
+  "version": 2,
+  "protocol": "curve",
+  "chainId": 1,
+  "vault": "0xcad206958a16080eDe0b1e9245D6689554Ed5600",
+  "gaugeAddress": "0xe73d3f4e660830e7ED4650F881FD7e55350f66F9",
+  "isLending": false,
+  "streaming": true,
+  "tokensFilter": [
+   "usd"
+  ],
+  "lpToken": {
+   "address": "0x7BA89Bc658c07569cfa6d7947adAA80181a24568",
+   "name": "USD3/frxUSD",
+   "symbol": "USD3frxUSD",
+   "decimals": 18
+  },
+  "gauge": {
+   "address": "0xe73d3f4e660830e7ED4650F881FD7e55350f66F9",
+   "totalSupply": "1479519042986479928882363",
+   "totalSupplyUsd": 1492253.5431595366
+  },
+  "coins": [
+   {
+    "id": "1-0xcacd6fd266af91b8aed52accc382b4e165586e29",
+    "name": "Frax USD",
+    "symbol": "frxUSD",
+    "address": "0xCAcd6fd266aF91b8AeD52aCCc382b4e165586E29",
+    "decimals": 18,
+    "logoURI": "/assets/1/0xcacd6fd266af91b8aed52accc382b4e165586e29.svg",
+    "price": 0.99975925
+   },
+   {
+    "id": "1-0x056b269eb1f75477a8666ae8c7fe01b64dd55ecc",
+    "name": "USD3",
+    "symbol": "USD3",
+    "address": "0x056B269Eb1f75477a8666ae8C7fE01b64dD55eCc",
+    "decimals": 6,
+    "logoURI": "/assets/1/0x056b269eb1f75477a8666ae8c7fe01b64dd55ecc.svg",
+    "price": 1.1927125794110827
+   }
+  ],
+  "underlyingCoins": [],
+  "lpPriceInUsd": 1.008607189095283,
+  "tvl": 984534.957546104,
+  "apr": {
+   "boost": 2.246932827538888,
+   "current": {
+    "total": 22.083676558480832,
+    "details": [
+     {
+      "label": "Trading Fees (APY)",
+      "value": [
+       11.83
+      ]
+     },
+     {
+      "label": "CRV APR (incl. 2.25x boost)",
+      "value": [
+       10.253676558480832
+      ]
+     }
+    ]
+   }
+  },
+  "rewards": [
+   {
+    "token": {
+     "id": "1-0xd533a949740bb3306d119cc777fa900ba034cd52",
+     "strId": "crv",
+     "address": "0xD533a949740bb3306d119CC777fa900bA034cd52",
+     "chainId": 1,
+     "name": "Curve DAO Token",
+     "symbol": "CRV",
+     "decimals": 18,
+     "price": 0.16842289,
+     "logoURI": "/assets/1/0xd533a949740bb3306d119cc777fa900ba034cd52.svg",
+     "tags": [],
+     "extensions": {
+      "onChainPrice": {
+       "to": "0xCd627aA160A6fA45Eb793D19Ef54f5062F20f33f",
+       "data": "0x50d25bcd",
+       "decimals": 8
+      },
+      "coingeckoId": "curve-dao-token"
+     }
+    },
+    "end": 0,
+    "rate": "0",
+    "apr": 0
+   },
+   {
+    "token": {
+     "id": "1-0x04acaf8d2865c0714f79da09645c13fd2888977f",
+     "strId": "wfrax",
+     "address": "0x04ACaF8D2865c0714F79da09645C13FD2888977f",
+     "chainId": 1,
+     "name": "Wrapped Frax",
+     "symbol": "WFRAX",
+     "decimals": 18,
+     "price": 0.19152475,
+     "logoURI": "/assets/252/0xfc00000000000000000000000000000000000002.svg",
+     "tags": [],
+     "extensions": {
+      "onChainPrice": {
+       "to": "0x6Ebc52C8C1089be9eB3945C4350B68B8E4C2233f",
+       "data": "0x50d25bcd",
+       "decimals": 8
+      },
+      "coingeckoId": "frax-share"
+     }
+    },
+    "end": 0,
+    "rate": "0",
+    "apr": 0,
+    "source": "gauge"
+   }
+  ],
+  "tradingApy": 11.83,
+  "minApr": 5.4651621158144215,
+  "maxApr": 13.662905289536054,
+  "totalSupply": "976133194558357464549646",
+  "onlyboost": {
+   "active": true,
+   "implementations": [
+    {
+     "key": "convex",
+     "address": "0x21E1189e35d783Be9eD7bc8Cc176549AA22431a9"
+    }
+   ],
+   "totalSupply": "976133194558357464549646",
+   "boost": 2.246932827538888,
+   "optimalBoost": 2.151622941798087,
+   "stakeDao": {
+    "tvl": 508969.6479532149,
+    "supply": "504626234530173062510690",
+    "boost": 2.010474781949638,
+    "share": 0.5169645262995964,
+    "workingBalance": "405815327533246626964693",
+    "workingBalanceShare": "405815327533246626964693",
+    "optimal": {
+     "tvl": 471679.22909659747,
+     "supply": "467654042323148650544037",
+     "boost": 2.090273760803614,
+     "share": 0.4790883507805863
+    }
+   },
+   "sidecar": {
+    "tvl": 475565.30959288904,
+    "supply": "471506960028184402038956",
+    "boost": 2.253915870748679,
+    "share": 0.48303547370040356,
+    "workingBalance": "877608123887528302759343",
+    "workingBalanceShare": "425094808150395162974937",
+    "optimal": {
+     "tvl": 512855.72844950645,
+     "supply": "508479152235208814005609",
+     "boost": 2.2080464792413856,
+     "share": 0.5209116492194137
+    }
+   }
+  },
+  "sidecarPool": {
+   "id": 568,
+   "address": "0x8f0e6e5caeB692e6037373de17Eb30b4FE3286d9"
+  },
+  "rewardReceiver": "0x93d41c00238310443febdffd05241d1db2de426b"
+ },
+ {
+  "key": "1-0x4375b0eeba3a5985ea5bab9f0aec0ae56fb5ffbf",
+  "name": "Llamalend v2 reusdsfrx",
+  "type": "",
+  "version": 2,
+  "protocol": "curve",
+  "chainId": 1,
+  "vault": "0x4375b0EEba3A5985eA5Bab9f0Aec0ae56fB5FFbF",
+  "gaugeAddress": "0x36935206C00CF46f3cE60643034a025557aA5E8e",
+  "isLending": true,
+  "streaming": true,
+  "tokensFilter": [
+   "usd",
+   "usd",
+   "crvusd"
+  ],
+  "lpToken": {
+   "address": "0xFe33BB533bb51E8b36a3AFd160bdC4F80ADcCA40",
+   "name": "Llamalend reusdsfrx",
+   "symbol": "llreusdsfrx",
+   "decimals": 18
+  },
+  "gauge": {
+   "address": "0x36935206C00CF46f3cE60643034a025557aA5E8e",
+   "totalSupply": "1104889873536717770730295785",
+   "totalSupplyUsd": 1109490.2085783267
+  },
+  "coins": [
+   {
+    "id": "1-0xf939e0a03fb07f59a73314e73794be0e57ac1b4e",
+    "name": "Curve.Fi USD Stablecoin",
+    "symbol": "crvUSD",
+    "address": "0xf939E0A03FB07F59A73314E73794Be0E57ac1b4E",
+    "decimals": 18,
+    "logoURI": "/assets/1/0xf939e0a03fb07f59a73314e73794be0e57ac1b4e.svg",
+    "price": 0.99724954
+   },
+   {
+    "id": "1-0xed785af60bed688baa8990cd5c4166221599a441",
+    "name": "reusdsfrx",
+    "symbol": "reusdsfrx",
+    "address": "0xed785Af60bEd688baa8990cD5c4166221599A441",
+    "decimals": 18,
+    "logoURI": "",
+    "price": 0
+   }
+  ],
+  "underlyingCoins": [],
+  "lpPriceInUsd": 0.001004163614086609,
+  "tvl": 939599.1605997331,
+  "apr": {
+   "boost": 1.4561343480453006,
+   "current": {
+    "total": 15.629775880711438,
+    "details": [
+     {
+      "label": "Lending",
+      "value": [
+       8.247
+      ]
+     },
+     {
+      "label": "CRV APR (incl. 1.46x boost)",
+      "value": [
+       7.382775880711439
+      ]
+     }
+    ]
+   }
+  },
+  "rewards": [
+   {
+    "token": {
+     "id": "1-0xd533a949740bb3306d119cc777fa900ba034cd52",
+     "strId": "crv",
+     "address": "0xD533a949740bb3306d119CC777fa900bA034cd52",
+     "chainId": 1,
+     "name": "Curve DAO Token",
+     "symbol": "CRV",
+     "decimals": 18,
+     "price": 0.16842289,
+     "logoURI": "/assets/1/0xd533a949740bb3306d119cc777fa900ba034cd52.svg",
+     "tags": [],
+     "extensions": {
+      "onChainPrice": {
+       "to": "0xCd627aA160A6fA45Eb793D19Ef54f5062F20f33f",
+       "data": "0x50d25bcd",
+       "decimals": 8
+      },
+      "coingeckoId": "curve-dao-token"
+     }
+    },
+    "end": 0,
+    "rate": "0",
+    "apr": 0
+   }
+  ],
+  "tradingApy": 8.247,
+  "minApr": 6.072,
+  "maxApr": 15.18,
+  "totalSupply": "935703253353185945615485093",
+  "onlyboost": {
+   "active": true,
+   "implementations": [
+    {
+     "key": "convex",
+     "address": "0x930BD4A91Dca40E0349B8a713E6602BEa9ce3aFB"
+    }
+   ],
+   "totalSupply": "935703253353185945615485093",
+   "boost": 1.4561343480453006,
+   "optimalBoost": 1.4549606239229207,
+   "stakeDao": {
+    "tvl": 908786.3973538172,
+    "supply": "905018250616910419802522137",
+    "boost": 1.420741669096893,
+    "share": 0.9672064806589986,
+    "workingBalance": "514318855977847815283747299",
+    "workingBalanceShare": "514318855977847815283747299",
+    "optimal": {
+     "tvl": 909513.296994846,
+     "supply": "905742136277406024341482196",
+     "boost": 1.4203916822325942,
+     "share": 0.9679801080434302
+    }
+   },
+   "sidecar": {
+    "tvl": 30812.76324591592,
+    "supply": "30685002736275525812962956",
+    "boost": 2.5,
+    "share": 0.032793519341001276,
+    "workingBalance": "113080688406102181457748951",
+    "workingBalanceShare": "30685002736275525802986271",
+    "optimal": {
+     "tvl": 30085.86360488718,
+     "supply": "29961117075779921274002897",
+     "boost": 2.5,
+     "share": 0.032019891956569846
+    }
+   }
+  },
+  "sidecarPool": {
+   "id": 598,
+   "address": "0x10C2a5b632D41090Cc3740A2cb4479eb36d72b84"
+  },
+  "rewardReceiver": "0x379caf2d5b2792b6d0b941c6141df1a60bc36513"
+ },
+ {
+  "key": "1-0x7d3cde9ccf0109423e672c17bd36481cf8ce437d",
+  "name": "pmUSD/crvUSD",
+  "type": "",
+  "version": 2,
+  "protocol": "curve",
+  "chainId": 1,
+  "vault": "0x7d3CDe9cCf0109423E672c17bD36481CF8CE437D",
+  "gaugeAddress": "0xF3c43E7D722963b9569d1E39873dF9E2dFE8C087",
+  "isLending": false,
+  "streaming": true,
+  "tokensFilter": [
+   "usd",
+   "crvusd"
+  ],
+  "lpToken": {
+   "address": "0xEcb0F0d68C19BdAaDAEbE24f6752A4Db34e2c2cb",
+   "name": "pmUSD/crvUSD",
+   "symbol": "pmcrvUSD",
+   "decimals": 18
+  },
+  "gauge": {
+   "address": "0xF3c43E7D722963b9569d1E39873dF9E2dFE8C087",
+   "totalSupply": "3437059561676067127449201",
+   "totalSupplyUsd": 1406141.5433361179
+  },
+  "coins": [
+   {
+    "id": "1-0xc0c17dd08263c16f6b64e772fb9b723bf1344ddf",
+    "name": "Precious Metals USD",
+    "symbol": "pmUSD",
+    "address": "0xC0c17dD08263C16f6b64E772fB9B723Bf1344DdF",
+    "decimals": 18,
+    "logoURI": "/assets/1/0xc0c17dd08263c16f6b64e772fb9b723bf1344ddf.svg",
+    "price": 0.385316
+   },
+   {
+    "id": "1-0xf939e0a03fb07f59a73314e73794be0e57ac1b4e",
+    "name": "Curve.Fi USD Stablecoin",
+    "symbol": "crvUSD",
+    "address": "0xf939E0A03FB07F59A73314E73794Be0E57ac1b4E",
+    "decimals": 18,
+    "logoURI": "/assets/1/0xf939e0a03fb07f59a73314e73794be0e57ac1b4e.svg",
+    "price": 0.99724954
+   }
+  ],
+  "underlyingCoins": [],
+  "lpPriceInUsd": 0.409111776535644,
+  "tvl": 923149.2500534351,
+  "apr": {
+   "boost": 2.2147629021672612,
+   "current": {
+    "total": 13.78289149244621,
+    "details": [
+     {
+      "label": "Trading Fees (APY)",
+      "value": [
+       0.03
+      ]
+     },
+     {
+      "label": "CRV APR (incl. 2.21x boost)",
+      "value": [
+       13.75289149244621
+      ]
+     }
+    ]
+   }
+  },
+  "rewards": [
+   {
+    "token": {
+     "id": "1-0xd533a949740bb3306d119cc777fa900ba034cd52",
+     "strId": "crv",
+     "address": "0xD533a949740bb3306d119CC777fa900bA034cd52",
+     "chainId": 1,
+     "name": "Curve DAO Token",
+     "symbol": "CRV",
+     "decimals": 18,
+     "price": 0.16842289,
+     "logoURI": "/assets/1/0xd533a949740bb3306d119cc777fa900ba034cd52.svg",
+     "tags": [],
+     "extensions": {
+      "onChainPrice": {
+       "to": "0xCd627aA160A6fA45Eb793D19Ef54f5062F20f33f",
+       "data": "0x50d25bcd",
+       "decimals": 8
+      },
+      "coingeckoId": "curve-dao-token"
+     }
+    },
+    "end": 0,
+    "rate": "0",
+    "apr": 0
+   },
+   {
+    "token": {
+     "id": "1-0xc0c17dd08263c16f6b64e772fb9b723bf1344ddf",
+     "strId": "pmusd",
+     "address": "0xC0c17dD08263C16f6b64E772fB9B723Bf1344DdF",
+     "chainId": 1,
+     "name": "Precious Metals USD",
+     "symbol": "pmUSD",
+     "decimals": 18,
+     "price": 0.385316,
+     "logoURI": "/assets/1/0xc0c17dd08263c16f6b64e772fb9b723bf1344ddf.svg",
+     "tags": [],
+     "extensions": {
+      "coingeckoId": "precious-metals-usd"
+     }
+    },
+    "end": 1773696503,
+    "rate": "99206349206349206",
+    "apr": 0,
+    "source": "gauge"
+   },
+   {
+    "token": {
+     "id": "1-0xf939e0a03fb07f59a73314e73794be0e57ac1b4e",
+     "strId": "crvusd",
+     "address": "0xf939E0A03FB07F59A73314E73794Be0E57ac1b4E",
+     "chainId": 1,
+     "name": "Curve.Fi USD Stablecoin",
+     "symbol": "crvUSD",
+     "decimals": 18,
+     "price": 0.99724954,
+     "logoURI": "/assets/1/0xf939e0a03fb07f59a73314e73794be0e57ac1b4e.svg",
+     "tags": [],
+     "extensions": {
+      "onChainPrice": {
+       "to": "0xEEf0C605546958c1f899b6fB336C20671f9cD49F",
+       "data": "0x50d25bcd",
+       "decimals": 8
+      },
+      "coingeckoId": "crvusd"
+     }
+    },
+    "end": 1775158043,
+    "rate": "18515211640211640",
+    "apr": 0,
+    "source": "gauge"
+   }
+  ],
+  "tradingApy": 0.03,
+  "minApr": 7.4367006587257,
+  "maxApr": 18.59175164681425,
+  "totalSupply": "2256471954610197578083794",
+  "onlyboost": {
+   "active": true,
+   "implementations": [
+    {
+     "key": "convex",
+     "address": "0x84Cb73650BC2dd85CF3062f0b36DEf67C03A09a7"
+    }
+   ],
+   "totalSupply": "2256471954610197578083794",
+   "boost": 2.2147629021672612,
+   "optimalBoost": 2.142356478155585,
+   "stakeDao": {
+    "tvl": 498635.7495277212,
+    "supply": "1218825216301925153823773",
+    "boost": 1.9719263245743837,
+    "share": 0.5401464059022508,
+    "workingBalance": "961373411632333323461265",
+    "workingBalanceShare": "961373411632333323461265",
+    "optimal": {
+     "tvl": 458427.94243556063,
+     "supply": "1120544478864738810749154",
+     "boost": 2.0570551626016194,
+     "share": 0.4965913609408504
+    }
+   },
+   "sidecar": {
+    "tvl": 424513.50052571384,
+    "supply": "1037646738308272424260021",
+    "boost": 2.2809203521916976,
+    "share": 0.4598535940977491,
+    "workingBalance": "2019660834246381106427670",
+    "workingBalanceShare": "946715825517068387320069",
+    "optimal": {
+     "tvl": 464721.30761787435,
+     "supply": "1135927475745458767334640",
+     "boost": 2.2265026232439125,
+     "share": 0.5034086390591496
+    }
+   }
+  },
+  "sidecarPool": {
+   "id": 518,
+   "address": "0xC75C8C6d2D47AAa711d79E1FE20D4cb1AD147702"
+  },
+  "rewardReceiver": "0x6ff2f64f01077d317add9db1ddc4c1c35d728a33"
+ },
+ {
+  "key": "1-0xd4467fbcbd3511112d2fd1af667e745d4987c8eb",
+  "name": "USDC/crvUSD",
+  "type": "",
+  "version": 2,
+  "protocol": "curve",
+  "chainId": 1,
+  "vault": "0xD4467fBCBd3511112D2FD1af667E745D4987C8eb",
+  "gaugeAddress": "0x95f00391cB5EebCd190EB58728B4CE23DbFa6ac1",
+  "isLending": false,
+  "streaming": true,
+  "tokensFilter": [
+   "usd",
+   "crvusd"
+  ],
+  "lpToken": {
+   "address": "0x4DEcE678ceceb27446b35C672dC7d61F30bAD69E",
+   "name": "Curve.fi Factory Plain Pool: crvUSD/USDC",
+   "symbol": "crvUSDUSDC-f",
+   "decimals": 18
+  },
+  "gauge": {
+   "address": "0x95f00391cB5EebCd190EB58728B4CE23DbFa6ac1",
+   "totalSupply": "7460135452851013427690169",
+   "totalSupplyUsd": 7654771.97170563
+  },
+  "coins": [
+   {
+    "id": "1-0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+    "name": "USD Coin",
+    "symbol": "USDC",
+    "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+    "decimals": 6,
+    "logoURI": "/assets/1/0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48.svg",
+    "price": 0.99985
+   },
+   {
+    "id": "1-0xf939e0a03fb07f59a73314e73794be0e57ac1b4e",
+    "name": "Curve.Fi USD Stablecoin",
+    "symbol": "crvUSD",
+    "address": "0xf939E0A03FB07F59A73314E73794Be0E57ac1b4E",
+    "decimals": 18,
+    "logoURI": "/assets/1/0xf939e0a03fb07f59a73314e73794be0e57ac1b4e.svg",
+    "price": 0.99724954
+   }
+  ],
+  "underlyingCoins": [],
+  "lpPriceInUsd": 1.0260902124478495,
+  "tvl": 842073.1490179573,
+  "apr": {
+   "boost": 2.5,
+   "current": {
+    "total": 5.045531053083216,
+    "details": [
+     {
+      "label": "Trading Fees (APY)",
+      "value": [
+       0.96
+      ]
+     },
+     {
+      "label": "CRV APR (incl. 2.50x boost)",
+      "value": [
+       4.085531053083216
+      ]
+     }
+    ]
+   }
+  },
+  "rewards": [
+   {
+    "token": {
+     "id": "1-0xd533a949740bb3306d119cc777fa900ba034cd52",
+     "strId": "crv",
+     "address": "0xD533a949740bb3306d119CC777fa900bA034cd52",
+     "chainId": 1,
+     "name": "Curve DAO Token",
+     "symbol": "CRV",
+     "decimals": 18,
+     "price": 0.16842289,
+     "logoURI": "/assets/1/0xd533a949740bb3306d119cc777fa900ba034cd52.svg",
+     "tags": [],
+     "extensions": {
+      "onChainPrice": {
+       "to": "0xCd627aA160A6fA45Eb793D19Ef54f5062F20f33f",
+       "data": "0x50d25bcd",
+       "decimals": 8
+      },
+      "coingeckoId": "curve-dao-token"
+     }
+    },
+    "end": 0,
+    "rate": "0",
+    "apr": 0
+   },
+   {
+    "token": {
+     "id": "1-0xd533a949740bb3306d119cc777fa900ba034cd52",
+     "strId": "crv",
+     "address": "0xD533a949740bb3306d119CC777fa900bA034cd52",
+     "chainId": 1,
+     "name": "Curve DAO Token",
+     "symbol": "CRV",
+     "decimals": 18,
+     "price": 0.16842289,
+     "logoURI": "/assets/1/0xd533a949740bb3306d119cc777fa900ba034cd52.svg",
+     "tags": [],
+     "extensions": {
+      "onChainPrice": {
+       "to": "0xCd627aA160A6fA45Eb793D19Ef54f5062F20f33f",
+       "data": "0x50d25bcd",
+       "decimals": 8
+      },
+      "coingeckoId": "curve-dao-token"
+     }
+    },
+    "end": 1685775119,
+    "rate": "6613756613756613",
+    "apr": 0,
+    "source": "gauge"
+   },
+   {
+    "token": {
+     "id": "1-0x01791f726b4103694969820be083196cc7c045ff",
+     "strId": "yb",
+     "address": "0x01791F726B4103694969820be083196cC7c045fF",
+     "chainId": 1,
+     "name": "Yield Basis",
+     "symbol": "YB",
+     "decimals": 18,
+     "price": 0.061901,
+     "logoURI": "/assets/1/0x01791f726b4103694969820be083196cc7c045ff.svg",
+     "tags": [],
+     "extensions": {
+      "coingeckoId": "yield-basis"
+     }
+    },
+    "end": 0,
+    "rate": "0",
+    "apr": 0,
+    "source": "gauge"
+   }
+  ],
+  "tradingApy": 0.96,
+  "minApr": 1.9571406242314808,
+  "maxApr": 4.892851560578702,
+  "totalSupply": "820661905554191453005672",
+  "onlyboost": {
+   "active": true,
+   "implementations": [
+    {
+     "key": "convex",
+     "address": "0xBDF7f41e0ffeaA220fa49c4E89490cC6B1d2A961"
+    }
+   ],
+   "totalSupply": "820661905554191453005672",
+   "boost": 2.5,
+   "optimalBoost": 2.5,
+   "stakeDao": {
+    "tvl": 842073.1490179573,
+    "supply": "820661905554191453005672",
+    "boost": 2.5,
+    "share": 1,
+    "workingBalance": "820661905554191453005672",
+    "workingBalanceShare": "820661905554191453005672",
+    "optimal": {
+     "tvl": 842073.1490179573,
+     "supply": "820661905554191453005672",
+     "boost": 2.5,
+     "share": 1
+    }
+   },
+   "sidecar": {
+    "tvl": 0,
+    "supply": "0",
+    "boost": 1.9618952489361399,
+    "share": 0,
+    "workingBalance": "5053970427453498675374605",
+    "workingBalanceShare": "0",
+    "optimal": {
+     "tvl": 0,
+     "supply": "0",
+     "boost": 1.9556645325057047,
+     "share": 0
+    }
+   }
+  },
+  "sidecarPool": {
+   "id": 182,
+   "address": "0x44D8FaB7CD8b7877D5F79974c2F501aF6E65AbBA"
+  },
+  "rewardReceiver": "0x98f38dddea5c07bb934e8c9211b93effc17b57bf"
+ },
+ {
+  "key": "1-0xd4f41ef4127f07335024278433f928b6bab023d4",
+  "name": "sUSG/reUSD",
+  "type": "",
+  "version": 2,
+  "protocol": "curve",
+  "chainId": 1,
+  "vault": "0xD4F41eF4127F07335024278433f928B6bAb023D4",
+  "gaugeAddress": "0xc58fb163359b8e53C628868BA6C9335D1A6fD16B",
+  "isLending": false,
+  "streaming": true,
+  "tokensFilter": [
+   "usd"
+  ],
+  "lpToken": {
+   "address": "0xC6ac08424eE6D1373F03611b96f5Da849594B6D8",
+   "name": "sUSG/reUSD",
+   "symbol": "sUSDreUSD",
+   "decimals": 18
+  },
+  "gauge": {
+   "address": "0xc58fb163359b8e53C628868BA6C9335D1A6fD16B",
+   "totalSupply": "950402507992209548157564",
+   "totalSupplyUsd": 991880.003963552
+  },
+  "coins": [
+   {
+    "id": "1-0xf17d6f98a5c6eaa99d149079984119e0a4ef6900",
+    "name": "Savings USG",
+    "symbol": "sUSG",
+    "address": "0xF17D6f98A5C6EAA99d149079984119e0A4EF6900",
+    "decimals": 18,
+    "logoURI": "/assets/1/0xf17d6f98a5c6eaa99d149079984119e0a4ef6900.svg",
+    "price": 1.0541826606666365
+   },
+   {
+    "id": "1-0x5086bf358635b81d8c47c66d1c8b9e567db70c72",
+    "name": "Re Protocol Deposit Token",
+    "symbol": "reUSD",
+    "address": "0x5086bf358635B81D8C47C66d1C8b9E567Db70c72",
+    "decimals": 18,
+    "logoURI": "/assets/1/0x5086bf358635b81d8c47c66d1c8b9e567db70c72.svg",
+    "price": 1.1161559982470979
+   }
+  ],
+  "underlyingCoins": [],
+  "lpPriceInUsd": 1.0436420312683796,
+  "tvl": 709245.5362340512,
+  "apr": {
+   "boost": 2.24490465396689,
+   "current": {
+    "total": 14.399412190576614,
+    "details": [
+     {
+      "label": "Trading Fees (APY)",
+      "value": [
+       9.07
+      ]
+     },
+     {
+      "label": "CRV APR (incl. 2.24x boost)",
+      "value": [
+       5.329412190576614
+      ]
+     }
+    ]
+   }
+  },
+  "rewards": [
+   {
+    "token": {
+     "id": "1-0xd533a949740bb3306d119cc777fa900ba034cd52",
+     "strId": "crv",
+     "address": "0xD533a949740bb3306d119CC777fa900bA034cd52",
+     "chainId": 1,
+     "name": "Curve DAO Token",
+     "symbol": "CRV",
+     "decimals": 18,
+     "price": 0.16842289,
+     "logoURI": "/assets/1/0xd533a949740bb3306d119cc777fa900ba034cd52.svg",
+     "tags": [],
+     "extensions": {
+      "onChainPrice": {
+       "to": "0xCd627aA160A6fA45Eb793D19Ef54f5062F20f33f",
+       "data": "0x50d25bcd",
+       "decimals": 8
+      },
+      "coingeckoId": "curve-dao-token"
+     }
+    },
+    "end": 0,
+    "rate": "0",
+    "apr": 0
+   }
+  ],
+  "tradingApy": 9.07,
+  "minApr": 2.843118329446417,
+  "maxApr": 7.107795823616042,
+  "totalSupply": "679586980003169307562697",
+  "onlyboost": {
+   "active": true,
+   "implementations": [
+    {
+     "key": "convex",
+     "address": "0x1156D21b8D5548e1Aa1f98B046Cb21C95275E68D"
+    }
+   ],
+   "totalSupply": "679586980003169307562697",
+   "boost": 2.24490465396689,
+   "optimalBoost": 2.1497620061349862,
+   "stakeDao": {
+    "tvl": 348501.828730462,
+    "supply": "333928510244948539878424",
+    "boost": 1.9808485334290884,
+    "share": 0.49136978793118025,
+    "workingBalance": "264584719915546662756188",
+    "workingBalanceShare": "264584719915546662756188",
+    "optimal": {
+     "tvl": 324140.57728780876,
+     "supply": "310585974478114774601511",
+     "boost": 2.054545753894296,
+     "share": 0.4570216670081971
+    }
+   },
+   "sidecar": {
+    "tvl": 360743.7075035893,
+    "supply": "345658469758220767684273",
+    "boost": 2.2766430718733397,
+    "share": 0.5086302120688198,
+    "workingBalance": "559302273514956456337959",
+    "workingBalanceShare": "314776384163757425379355",
+    "optimal": {
+     "tvl": 385104.95894624246,
+     "supply": "369001005525054532961186",
+     "boost": 2.229904965220557,
+     "share": 0.5429783329918029
+    }
+   }
+  },
+  "sidecarPool": {
+   "id": 573,
+   "address": "0x4e813D7eD3A794dcC40F65c4cf0b2E8c3994a1d9"
+  },
+  "rewardReceiver": "0x5383d078cb07c28fd03576a1ea37c4ad8fe2cf35"
+ },
+ {
+  "key": "1-0xde380abfb5a7117b92a868ebe828e560bebd1ecc",
+  "name": "reUSD/sDOLA",
+  "type": "",
+  "version": 2,
+  "protocol": "curve",
+  "chainId": 1,
+  "vault": "0xDe380abFB5a7117B92A868Ebe828E560BeBd1ECC",
+  "gaugeAddress": "0xCB25249bFA8CdB6012a75070E5C2885151368Bef",
+  "isLending": false,
+  "streaming": true,
+  "tokensFilter": [
+   "usd"
+  ],
+  "lpToken": {
+   "address": "0x48d670D189B4b48757992D36897bCa6E3f889040",
+   "name": "reUSD/sDola",
+   "symbol": "reusdsdola",
+   "decimals": 18
+  },
+  "gauge": {
+   "address": "0xCB25249bFA8CdB6012a75070E5C2885151368Bef",
+   "totalSupply": "1563428043044226828282150",
+   "totalSupplyUsd": 1684603.9561590627
+  },
+  "coins": [
+   {
+    "id": "1-0x57ab1e0003f623289cd798b1824be09a793e4bec",
+    "name": "Resupply USD",
+    "symbol": "reUSD",
+    "address": "0x57aB1E0003F623289CD798B1824Be09a793e4Bec",
+    "decimals": 18,
+    "logoURI": "/assets/1/0x57ab1e0003f623289cd798b1824be09a793e4bec.svg",
+    "price": 0.989082
+   },
+   {
+    "id": "1-0xb45ad160634c528cc3d2926d9807104fa3157305",
+    "name": "Staked Dola",
+    "symbol": "sDOLA",
+    "address": "0xb45ad160634c528Cc3D2926d9807104FA3157305",
+    "decimals": 18,
+    "logoURI": "/assets/1/0xb45ad160634c528cc3d2926d9807104fa3157305.svg",
+    "price": 1.43
+   }
+  ],
+  "underlyingCoins": [],
+  "lpPriceInUsd": 1.077506549568401,
+  "tvl": 527861.0148859603,
+  "apr": {
+   "boost": 2.0999032739778225,
+   "current": {
+    "total": 6.238948034232631,
+    "details": [
+     {
+      "label": "Trading Fees (APY)",
+      "value": [
+       1.89
+      ]
+     },
+     {
+      "label": "CRV APR (incl. 2.10x boost)",
+      "value": [
+       4.348948034232631
+      ]
+     }
+    ]
+   }
+  },
+  "rewards": [
+   {
+    "token": {
+     "id": "1-0xd533a949740bb3306d119cc777fa900ba034cd52",
+     "strId": "crv",
+     "address": "0xD533a949740bb3306d119CC777fa900bA034cd52",
+     "chainId": 1,
+     "name": "Curve DAO Token",
+     "symbol": "CRV",
+     "decimals": 18,
+     "price": 0.16842289,
+     "logoURI": "/assets/1/0xd533a949740bb3306d119cc777fa900ba034cd52.svg",
+     "tags": [],
+     "extensions": {
+      "onChainPrice": {
+       "to": "0xCd627aA160A6fA45Eb793D19Ef54f5062F20f33f",
+       "data": "0x50d25bcd",
+       "decimals": 8
+      },
+      "coingeckoId": "curve-dao-token"
+     }
+    },
+    "end": 0,
+    "rate": "0",
+    "apr": 0
+   }
+  ],
+  "tradingApy": 1.89,
+  "minApr": 2.4802670978339556,
+  "maxApr": 6.200667744584889,
+  "totalSupply": "489891235554342356700388",
+  "onlyboost": {
+   "active": true,
+   "implementations": [
+    {
+     "key": "convex",
+     "address": "0x5Bc6Ddb2938e40B49f936481Fb59C5cCB1d7Fe77"
+    }
+   ],
+   "totalSupply": "489891235554342356700388",
+   "boost": 2.0999032739778225,
+   "optimalBoost": 2.2791708742110757,
+   "stakeDao": {
+    "tvl": 527861.0148859603,
+    "supply": "489891235554342356700388",
+    "boost": 2.0999032739778225,
+    "share": 1,
+    "workingBalance": "411489683773441683434042",
+    "workingBalanceShare": "411489683773441683434042",
+    "optimal": {
+     "tvl": 464742.83535351144,
+     "supply": "431313234745223359104006",
+     "boost": 2.249179379243893,
+     "share": 0.8804265180559224
+    }
+   },
+   "sidecar": {
+    "tvl": 0,
+    "supply": "0",
+    "boost": 2.5000000032706784,
+    "share": 0,
+    "workingBalance": "764367467476621788640976",
+    "workingBalanceShare": "0",
+    "optimal": {
+     "tvl": 63118.17953244882,
+     "supply": "58578000809118997596382",
+     "boost": 2.5,
+     "share": 0.11957348194407755
+    }
+   }
+  },
+  "sidecarPool": {
+   "id": 446,
+   "address": "0x2042468f1D356F78717818531958d744114347B4"
+  },
+  "rewardReceiver": "0xfdf6fdee2b800fe16f5739ca686baca7a12752ff"
+ },
+ {
+  "key": "1-0x67ea89d21d449bf9183c0773f0d02af8545f810c",
+  "name": "frxUSD/sDOLA",
+  "type": "",
+  "version": 2,
+  "protocol": "curve",
+  "chainId": 1,
+  "vault": "0x67Ea89D21d449bf9183c0773f0d02af8545F810c",
+  "gaugeAddress": "0xbD6d1A33A6FA37379eCc89b6CFf7c7d7F8C305eC",
+  "isLending": false,
+  "streaming": true,
+  "tokensFilter": [
+   "usd"
+  ],
+  "lpToken": {
+   "address": "0x9D8AFD5Ce19A3b948049468188f1De13951A4383",
+   "name": "frxUSD/sDOLA",
+   "symbol": "frxUsDOLA",
+   "decimals": 18
+  },
+  "gauge": {
+   "address": "0xbD6d1A33A6FA37379eCc89b6CFf7c7d7F8C305eC",
+   "totalSupply": "500904136811738736313250",
+   "totalSupplyUsd": 520325.6385423332
+  },
+  "coins": [
+   {
+    "id": "1-0xcacd6fd266af91b8aed52accc382b4e165586e29",
+    "name": "Frax USD",
+    "symbol": "frxUSD",
+    "address": "0xCAcd6fd266aF91b8AeD52aCCc382b4e165586E29",
+    "decimals": 18,
+    "logoURI": "/assets/1/0xcacd6fd266af91b8aed52accc382b4e165586e29.svg",
+    "price": 0.99975925
+   },
+   {
+    "id": "1-0xb45ad160634c528cc3d2926d9807104fa3157305",
+    "name": "Staked Dola",
+    "symbol": "sDOLA",
+    "address": "0xb45ad160634c528Cc3D2926d9807104FA3157305",
+    "decimals": 18,
+    "logoURI": "/assets/1/0xb45ad160634c528cc3d2926d9807104fa3157305.svg",
+    "price": 1.43
+   }
+  ],
+  "underlyingCoins": [],
+  "lpPriceInUsd": 1.0387728914642482,
+  "tvl": 520325.5868306661,
+  "apr": {
+   "boost": 2.5,
+   "current": {
+    "total": 4.88,
+    "details": [
+     {
+      "label": "Trading Fees (APY)",
+      "value": [
+       4.88
+      ]
+     },
+     {
+      "label": "CRV APR (incl. 2.50x boost)",
+      "value": [
+       0
+      ]
+     }
+    ]
+   }
+  },
+  "rewards": [
+   {
+    "token": {
+     "id": "1-0xd533a949740bb3306d119cc777fa900ba034cd52",
+     "strId": "crv",
+     "address": "0xD533a949740bb3306d119CC777fa900bA034cd52",
+     "chainId": 1,
+     "name": "Curve DAO Token",
+     "symbol": "CRV",
+     "decimals": 18,
+     "price": 0.16842289,
+     "logoURI": "/assets/1/0xd533a949740bb3306d119cc777fa900ba034cd52.svg",
+     "tags": [],
+     "extensions": {
+      "onChainPrice": {
+       "to": "0xCd627aA160A6fA45Eb793D19Ef54f5062F20f33f",
+       "data": "0x50d25bcd",
+       "decimals": 8
+      },
+      "coingeckoId": "curve-dao-token"
+     }
+    },
+    "end": 0,
+    "rate": "0",
+    "apr": 0
+   }
+  ],
+  "tradingApy": 4.88,
+  "minApr": 0,
+  "maxApr": 0,
+  "totalSupply": "500904087030244111014167",
+  "onlyboost": {
+   "active": true,
+   "implementations": [
+    {
+     "key": "convex",
+     "address": "0x88C1DCc5A53fED7da78F94Cca2c8839f103ab526"
+    }
+   ],
+   "totalSupply": "500904087030244111014167",
+   "boost": 2.5,
+   "optimalBoost": 2.5,
+   "stakeDao": {
+    "tvl": 520325.5868306661,
+    "supply": "500904087030244111014167",
+    "boost": 1.3467069616737084,
+    "share": 1,
+    "workingBalance": "269828408453777159024079",
+    "workingBalanceShare": "269828408453777159024079",
+    "optimal": {
+     "tvl": 520325.5868306661,
+     "supply": "500904087030244111014167",
+     "boost": 1.3446194116718646,
+     "share": 1
+    }
+   },
+   "sidecar": {
+    "tvl": 0,
+    "supply": "0",
+    "boost": 2.5,
+    "share": 0,
+    "workingBalance": "0",
+    "workingBalanceShare": "0",
+    "optimal": {
+     "tvl": 0,
+     "supply": "0",
+     "boost": 2.5,
+     "share": 0
+    }
+   },
+   "fixedLockerWeight": 1
+  },
+  "sidecarPool": {
+   "id": 558,
+   "address": "0x6EcEd38927AD507366d2e4a83AC524aD62965458"
+  },
+  "rewardReceiver": "0xfa28895f7b2a2ecbab21cb7e60d42e09284d73fc"
+ },
+ {
+  "key": "1-0xabf0973ec993be9f0151cfe4cd03a87c3cc7f638",
+  "name": "scrvUSD/sUSDe",
+  "type": "",
+  "version": 2,
+  "protocol": "curve",
+  "chainId": 1,
+  "vault": "0xABf0973EC993be9F0151cFe4CD03A87c3CC7f638",
+  "gaugeAddress": "0x4fcd885B3070D5a44D22B2A4b443b67Fa95E0d8F",
+  "isLending": false,
+  "streaming": true,
+  "tokensFilter": [
+   "usd",
+   "crvusd"
+  ],
+  "lpToken": {
+   "address": "0xd29f8980852c2c76fC3f6E96a7Aa06E0BedCC1B1",
+   "name": "LlamaThena",
+   "symbol": "llamathena",
+   "decimals": 18
+  },
+  "gauge": {
+   "address": "0x4fcd885B3070D5a44D22B2A4b443b67Fa95E0d8F",
+   "totalSupply": "1194042891547083248025051",
+   "totalSupplyUsd": 1351364.6567952065
+  },
+  "coins": [
+   {
+    "id": "1-0x0655977feb2f289a4ab78af67bab0d17aab84367",
+    "name": "Savings crvUSD",
+    "symbol": "scrvUSD",
+    "address": "0x0655977FEb2f289A4aB78af67BAB0d17aAb84367",
+    "decimals": 18,
+    "logoURI": "/assets/1/0x0655977feb2f289a4ab78af67bab0d17aab84367.svg",
+    "price": 1.11
+   },
+   {
+    "id": "1-0x9d39a5de30e57443bff2a8307a4256c8797a3497",
+    "name": "Staked USDe",
+    "symbol": "sUSDe",
+    "address": "0x9D39A5DE30e57443BfF2A8307A4256c8797A3497",
+    "decimals": 18,
+    "logoURI": "/assets/1/0x9d39a5de30e57443bff2a8307a4256c8797a3497.svg",
+    "price": 1.26056733
+   }
+  ],
+  "underlyingCoins": [],
+  "lpPriceInUsd": 1.1317555394046914,
+  "tvl": 497978.04781226424,
+  "apr": {
+   "boost": 2.202329149005413,
+   "current": {
+    "total": 7.854263199452747,
+    "details": [
+     {
+      "label": "Trading Fees (APY)",
+      "value": [
+       6.86
+      ]
+     },
+     {
+      "label": "CRV APR (incl. 2.20x boost)",
+      "value": [
+       0.9942631994527472
+      ]
+     }
+    ]
+   }
+  },
+  "rewards": [
+   {
+    "token": {
+     "id": "1-0xd533a949740bb3306d119cc777fa900ba034cd52",
+     "strId": "crv",
+     "address": "0xD533a949740bb3306d119CC777fa900bA034cd52",
+     "chainId": 1,
+     "name": "Curve DAO Token",
+     "symbol": "CRV",
+     "decimals": 18,
+     "price": 0.16842289,
+     "logoURI": "/assets/1/0xd533a949740bb3306d119cc777fa900ba034cd52.svg",
+     "tags": [],
+     "extensions": {
+      "onChainPrice": {
+       "to": "0xCd627aA160A6fA45Eb793D19Ef54f5062F20f33f",
+       "data": "0x50d25bcd",
+       "decimals": 8
+      },
+      "coingeckoId": "curve-dao-token"
+     }
+    },
+    "end": 0,
+    "rate": "0",
+    "apr": 0
+   }
+  ],
+  "tradingApy": 6.86,
+  "minApr": 0.5406704856718789,
+  "maxApr": 1.3516762141796974,
+  "totalSupply": "440004957319849270553847",
+  "onlyboost": {
+   "active": true,
+   "implementations": [
+    {
+     "key": "convex",
+     "address": "0x638407E124742Ee4e947a4E378deFfD484Df1B4b"
+    }
+   ],
+   "totalSupply": "440004957319849270553847",
+   "boost": 2.202329149005413,
+   "optimalBoost": 2.186289328150727,
+   "stakeDao": {
+    "tvl": 409336.951941669,
+    "supply": "361683188365026298934963",
+    "boost": 2.13786912330841,
+    "share": 0.8219979851320421,
+    "workingBalance": "309292528330131689837814",
+    "workingBalanceShare": "309292528330131689837814",
+    "optimal": {
+     "tvl": 393653.64583385637,
+     "supply": "347825685077644938191223",
+     "boost": 2.183036030846344,
+     "share": 0.7905040143100089
+    }
+   },
+   "sidecar": {
+    "tvl": 88641.09587059528,
+    "supply": "78321768954822971618884",
+    "boost": 2.2190765237101853,
+    "share": 0.1780020148679579,
+    "workingBalance": "717234737682775490521759",
+    "workingBalanceShare": "69520799513240352127122",
+    "optimal": {
+     "tvl": 104324.40197840786,
+     "supply": "92179272242204332362624",
+     "boost": 2.1985651938213167,
+     "share": 0.20949598568999123
+    }
+   }
+  },
+  "sidecarPool": {
+   "id": 401,
+   "address": "0x11fD8801a051b296E337a3e1168839fb346D5940"
+  },
+  "rewardReceiver": "0xfd6d62fa6729c40706ff91a84a3b2f269f73782e"
+ },
+ {
+  "key": "1-0xee4a4cd4ebcb57ebbc7e4df451f090896c6f88df",
+  "name": "sDUSD/frxUSD",
+  "type": "",
+  "version": 2,
+  "protocol": "curve",
+  "chainId": 1,
+  "vault": "0xEe4A4cd4eBcb57EBbC7e4DF451F090896c6F88DF",
+  "gaugeAddress": "0xF56E9E4351Ee8c67176e37aaF7Bc4dA174f8A633",
+  "isLending": false,
+  "streaming": true,
+  "tokensFilter": [
+   "usd"
+  ],
+  "lpToken": {
+   "address": "0x6cfD300bF4e3F879ba0C33c800eaA0B54f310578",
+   "name": "sDUSDfrxUSD",
+   "symbol": "sDUSDfrx",
+   "decimals": 18
+  },
+  "gauge": {
+   "address": "0xF56E9E4351Ee8c67176e37aaF7Bc4dA174f8A633",
+   "totalSupply": "498302596404709693992557",
+   "totalSupplyUsd": 498159.3486515967
+  },
+  "coins": [
+   {
+    "id": "1-0x4e4b899fbc7cda4de894873b82c0012052f0a019",
+    "name": "Staked DUSD",
+    "symbol": "sDUSD",
+    "address": "0x4E4B899fbc7cda4dE894873B82C0012052f0a019",
+    "decimals": 18,
+    "logoURI": "",
+    "price": 0
+   },
+   {
+    "id": "1-0xcacd6fd266af91b8aed52accc382b4e165586e29",
+    "name": "Frax USD",
+    "symbol": "frxUSD",
+    "address": "0xCAcd6fd266aF91b8AeD52aCCc382b4e165586E29",
+    "decimals": 18,
+    "logoURI": "/assets/1/0xcacd6fd266af91b8aed52accc382b4e165586e29.svg",
+    "price": 0.99975925
+   }
+  ],
+  "underlyingCoins": [],
+  "lpPriceInUsd": 0.999712528583743,
+  "tvl": 496912.4107922897,
+  "apr": {
+   "boost": 1.3479071191669703,
+   "current": {
+    "total": 0.0003632349828464945,
+    "details": [
+     {
+      "label": "Trading Fees (APY)",
+      "value": [
+       0
+      ]
+     },
+     {
+      "label": "CRV APR (incl. 1.35x boost)",
+      "value": [
+       0.0003632349828464945
+      ]
+     }
+    ]
+   }
+  },
+  "rewards": [
+   {
+    "token": {
+     "id": "1-0xd533a949740bb3306d119cc777fa900ba034cd52",
+     "strId": "crv",
+     "address": "0xD533a949740bb3306d119CC777fa900bA034cd52",
+     "chainId": 1,
+     "name": "Curve DAO Token",
+     "symbol": "CRV",
+     "decimals": 18,
+     "price": 0.16842289,
+     "logoURI": "/assets/1/0xd533a949740bb3306d119cc777fa900ba034cd52.svg",
+     "tags": [],
+     "extensions": {
+      "onChainPrice": {
+       "to": "0xCd627aA160A6fA45Eb793D19Ef54f5062F20f33f",
+       "data": "0x50d25bcd",
+       "decimals": 8
+      },
+      "coingeckoId": "curve-dao-token"
+     }
+    },
+    "end": 0,
+    "rate": "0",
+    "apr": 0
+   }
+  ],
+  "tradingApy": 0,
+  "minApr": 0.00032273140286819517,
+  "maxApr": 0.0008068285071704879,
+  "totalSupply": "497055299983333946107231",
+  "onlyboost": {
+   "active": true,
+   "implementations": [
+    {
+     "key": "convex",
+     "address": "0x53483331AA665522b054bC3BecD22E20a369D1d5"
+    }
+   ],
+   "totalSupply": "497055299983333946107231",
+   "boost": 1.3479071191669703,
+   "optimalBoost": 1.3454841554787633,
+   "stakeDao": {
+    "tvl": 496857.12670612027,
+    "supply": "497000000000000000000000",
+    "boost": 1.3477789285892856,
+    "share": 0.9998887448069947,
+    "workingBalance": "267938451003549988407120",
+    "workingBalanceShare": "267938451003549988407120",
+    "optimal": {
+     "tvl": 496912.4107922897,
+     "supply": "497055299983333946107231",
+     "boost": 1.3454841554787633,
+     "share": 1
+    }
+   },
+   "sidecar": {
+    "tvl": 55.28408616941811,
+    "supply": "55299983333946107231",
+    "boost": 2.5,
+    "share": 0.00011125519300528591,
+    "workingBalance": "1302596404709693992557",
+    "workingBalanceShare": "55299983333946106064",
+    "optimal": {
+     "tvl": 0,
+     "supply": "0",
+     "boost": 2.5,
+     "share": 0
+    }
+   }
+  },
+  "sidecarPool": {
+   "id": 593,
+   "address": "0x97F029a72A5498d5A0F2d12D3FA89a134199706F"
+  },
+  "rewardReceiver": "0x74612f77e1bc983dba5c99ddb5d26be230e6ebfe"
+ },
+ {
+  "key": "1-0x8841909aef61357d7a05e7f24f40f0adc8b28150",
+  "name": "USDC/USDT",
+  "type": "",
+  "version": 2,
+  "protocol": "curve",
+  "chainId": 1,
+  "vault": "0x8841909AEf61357d7a05e7F24F40F0adC8b28150",
+  "gaugeAddress": "0x479dFB03cdDEa20dC4e8788B81Fd7C7A08FD3555",
+  "isLending": false,
+  "streaming": true,
+  "tokensFilter": [
+   "usd"
+  ],
+  "lpToken": {
+   "address": "0x4f493B7dE8aAC7d55F71853688b1F7C8F0243C85",
+   "name": "Curve.fi Strategic USD Reserves",
+   "symbol": "crv2pool",
+   "decimals": 18
+  },
+  "gauge": {
+   "address": "0x479dFB03cdDEa20dC4e8788B81Fd7C7A08FD3555",
+   "totalSupply": "1550367643995711088591778",
+   "totalSupplyUsd": 1581063.0895919432
+  },
+  "coins": [
+   {
+    "id": "1-0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+    "name": "USD Coin",
+    "symbol": "USDC",
+    "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+    "decimals": 6,
+    "logoURI": "/assets/1/0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48.svg",
+    "price": 0.99985
+   },
+   {
+    "id": "1-0xdac17f958d2ee523a2206206994597c13d831ec7",
+    "name": "Tether USD",
+    "symbol": "USDT",
+    "address": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+    "decimals": 6,
+    "logoURI": "/assets/1/0xdac17f958d2ee523a2206206994597c13d831ec7.svg",
+    "price": 0.99880281
+   }
+  ],
+  "underlyingCoins": [],
+  "lpPriceInUsd": 1.0197988172128785,
+  "tvl": 479295.3064526267,
+  "apr": {
+   "boost": 2.1696904130668804,
+   "current": {
+    "total": 2.150674808156757,
+    "details": [
+     {
+      "label": "Trading Fees (APY)",
+      "value": [
+       0.33
+      ]
+     },
+     {
+      "label": "CRV APR (incl. 2.17x boost)",
+      "value": [
+       1.8206748081567572
+      ]
+     }
+    ]
+   }
+  },
+  "rewards": [
+   {
+    "token": {
+     "id": "1-0xd533a949740bb3306d119cc777fa900ba034cd52",
+     "strId": "crv",
+     "address": "0xD533a949740bb3306d119CC777fa900bA034cd52",
+     "chainId": 1,
+     "name": "Curve DAO Token",
+     "symbol": "CRV",
+     "decimals": 18,
+     "price": 0.16842289,
+     "logoURI": "/assets/1/0xd533a949740bb3306d119cc777fa900ba034cd52.svg",
+     "tags": [],
+     "extensions": {
+      "onChainPrice": {
+       "to": "0xCd627aA160A6fA45Eb793D19Ef54f5062F20f33f",
+       "data": "0x50d25bcd",
+       "decimals": 8
+      },
+      "coingeckoId": "curve-dao-token"
+     }
+    },
+    "end": 0,
+    "rate": "0",
+    "apr": 0
+   }
+  ],
+  "tradingApy": 0.33,
+  "minApr": 1.0049585226133406,
+  "maxApr": 2.5123963065333514,
+  "totalSupply": "469990059179070334291952",
+  "onlyboost": {
+   "active": true,
+   "implementations": [
+    {
+     "key": "convex",
+     "address": "0xDE70B4117986c098C17abF4729068297688c6444"
+    }
+   ],
+   "totalSupply": "469990059179070334291952",
+   "boost": 2.1696904130668804,
+   "optimalBoost": 2.268674004293542,
+   "stakeDao": {
+    "tvl": 468867.4761825039,
+    "supply": "459764679335404515664219",
+    "boost": 2.162344174557916,
+    "share": 0.9782434125063699,
+    "workingBalance": "397667790411360114973630",
+    "workingBalanceShare": "397667790411360114973630",
+    "optimal": {
+     "tvl": 430902.58596844715,
+     "supply": "422536855990977437466737",
+     "boost": 2.2644736776787444,
+     "share": 0.8990336023894225
+    }
+   },
+   "sidecar": {
+    "tvl": 10427.83027012281,
+    "supply": "10225379843665818627733",
+    "boost": 2.351643710589718,
+    "share": 0.021756587493630075,
+    "workingBalance": "886181030527435705951235",
+    "workingBalanceShare": "9618580079099037616822",
+    "optimal": {
+     "tvl": 48392.72048417953,
+     "supply": "47453203188092896825215",
+     "boost": 2.306074910506695,
+     "share": 0.10096639761057757
+    }
+   }
+  },
+  "sidecarPool": {
+   "id": 425,
+   "address": "0x83644fa70538e5251D125205186B14A76cA63606"
+  },
+  "rewardReceiver": "0x979209bd57d60c3748bb87fedb24986d9a2da829"
+ },
+ {
+  "key": "1-0xd0fd4b4141de8d021df1c15e6eafde2d276fe116",
+  "name": "pmUSD/frxUSD",
+  "type": "",
+  "version": 2,
+  "protocol": "curve",
+  "chainId": 1,
+  "vault": "0xD0fD4B4141dE8D021Df1C15e6eAFde2d276fe116",
+  "gaugeAddress": "0x81d837437fD18736ffD3B5C9A5a2aA835c7637e7",
+  "isLending": false,
+  "streaming": true,
+  "tokensFilter": [
+   "usd"
+  ],
+  "lpToken": {
+   "address": "0xBf5047039F2980C21eB5692c790BAd8A9533b900",
+   "name": "pmUSD/frxUSD",
+   "symbol": "pmfrxUSD",
+   "decimals": 18
+  },
+  "gauge": {
+   "address": "0x81d837437fD18736ffD3B5C9A5a2aA835c7637e7",
+   "totalSupply": "3199970702730453426149653",
+   "totalSupplyUsd": 1309023.3480472607
+  },
+  "coins": [
+   {
+    "id": "1-0xc0c17dd08263c16f6b64e772fb9b723bf1344ddf",
+    "name": "Precious Metals USD",
+    "symbol": "pmUSD",
+    "address": "0xC0c17dD08263C16f6b64E772fB9B723Bf1344DdF",
+    "decimals": 18,
+    "logoURI": "/assets/1/0xc0c17dd08263c16f6b64e772fb9b723bf1344ddf.svg",
+    "price": 0.385316
+   },
+   {
+    "id": "1-0xcacd6fd266af91b8aed52accc382b4e165586e29",
+    "name": "Frax USD",
+    "symbol": "frxUSD",
+    "address": "0xCAcd6fd266aF91b8AeD52aCCc382b4e165586E29",
+    "decimals": 18,
+    "logoURI": "/assets/1/0xcacd6fd266af91b8aed52accc382b4e165586e29.svg",
+    "price": 0.99975925
+   }
+  ],
+  "underlyingCoins": [],
+  "lpPriceInUsd": 0.4090735414953344,
+  "tvl": 474612.58726361906,
+  "apr": {
+   "boost": 2.089274476266915,
+   "current": {
+    "total": 12.961228487861613,
+    "details": [
+     {
+      "label": "Trading Fees (APY)",
+      "value": [
+       0.03
+      ]
+     },
+     {
+      "label": "CRV APR (incl. 2.09x boost)",
+      "value": [
+       12.931228487861613
+      ]
+     }
+    ]
+   }
+  },
+  "rewards": [
+   {
+    "token": {
+     "id": "1-0xd533a949740bb3306d119cc777fa900ba034cd52",
+     "strId": "crv",
+     "address": "0xD533a949740bb3306d119CC777fa900bA034cd52",
+     "chainId": 1,
+     "name": "Curve DAO Token",
+     "symbol": "CRV",
+     "decimals": 18,
+     "price": 0.16842289,
+     "logoURI": "/assets/1/0xd533a949740bb3306d119cc777fa900ba034cd52.svg",
+     "tags": [],
+     "extensions": {
+      "onChainPrice": {
+       "to": "0xCd627aA160A6fA45Eb793D19Ef54f5062F20f33f",
+       "data": "0x50d25bcd",
+       "decimals": 8
+      },
+      "coingeckoId": "curve-dao-token"
+     }
+    },
+    "end": 0,
+    "rate": "0",
+    "apr": 0
+   },
+   {
+    "token": {
+     "id": "1-0xc0c17dd08263c16f6b64e772fb9b723bf1344ddf",
+     "strId": "pmusd",
+     "address": "0xC0c17dD08263C16f6b64E772fB9B723Bf1344DdF",
+     "chainId": 1,
+     "name": "Precious Metals USD",
+     "symbol": "pmUSD",
+     "decimals": 18,
+     "price": 0.385316,
+     "logoURI": "/assets/1/0xc0c17dd08263c16f6b64e772fb9b723bf1344ddf.svg",
+     "tags": [],
+     "extensions": {
+      "coingeckoId": "precious-metals-usd"
+     }
+    },
+    "end": 1773696707,
+    "rate": "99206349206349206",
+    "apr": 0,
+    "source": "gauge"
+   },
+   {
+    "token": {
+     "id": "1-0xf939e0a03fb07f59a73314e73794be0e57ac1b4e",
+     "strId": "crvusd",
+     "address": "0xf939E0A03FB07F59A73314E73794Be0E57ac1b4E",
+     "chainId": 1,
+     "name": "Curve.Fi USD Stablecoin",
+     "symbol": "crvUSD",
+     "decimals": 18,
+     "price": 0.99724954,
+     "logoURI": "/assets/1/0xf939e0a03fb07f59a73314e73794be0e57ac1b4e.svg",
+     "tags": [],
+     "extensions": {
+      "onChainPrice": {
+       "to": "0xEEf0C605546958c1f899b6fB336C20671f9cD49F",
+       "data": "0x50d25bcd",
+       "decimals": 8
+      },
+      "coingeckoId": "crvusd"
+     }
+    },
+    "end": 1775158247,
+    "rate": "18500174660913747",
+    "apr": 0,
+    "source": "gauge"
+   }
+  ],
+  "tradingApy": 0.03,
+  "minApr": 7.412382316917428,
+  "maxApr": 18.53095579229357,
+  "totalSupply": "1160213358040004524992549",
+  "onlyboost": {
+   "active": true,
+   "implementations": [
+    {
+     "key": "convex",
+     "address": "0xb0c30621cA00d23c82a35e167e4A0e3684dF23A0"
+    }
+   ],
+   "totalSupply": "1160213358040004524992549",
+   "boost": 2.089274476266915,
+   "optimalBoost": 2.1119674173221212,
+   "stakeDao": {
+    "tvl": 431139.96934946766,
+    "supply": "1053942447056026259813942",
+    "boost": 2.0478602835912056,
+    "share": 0.9084039928970427,
+    "workingBalance": "863330751406785285275317",
+    "workingBalanceShare": "863330751406785285275317",
+    "optimal": {
+     "tvl": 416609.7577589776,
+     "supply": "1018422644094983790867360",
+     "boost": 2.0828234404833443,
+     "share": 0.8777891040794829
+    }
+   },
+   "sidecar": {
+    "tvl": 43472.61791415142,
+    "supply": "106270910983978265178607",
+    "boost": 2.344828377171607,
+    "share": 0.09159600710295736,
+    "workingBalance": "1840697410386972102669463",
+    "workingBalanceShare": "99674819097244017753351",
+    "optimal": {
+     "tvl": 58002.82950464154,
+     "supply": "141790713945020734125189",
+     "boost": 2.3212962592877444,
+     "share": 0.12221089592051719
+    }
+   }
+  },
+  "sidecarPool": {
+   "id": 519,
+   "address": "0x76468E4ec9eAdc70599502D2Da330BB22fea1202"
+  },
+  "rewardReceiver": "0x9acdd89927c700753e6380c132ff2cf08a6a72ef"
+ },
+ {
+  "key": "1-0x6ea128d83bc4223a0d1e6e475cee85998acb6337",
+  "name": "frxUSD/DUSD",
+  "type": "",
+  "version": 2,
+  "protocol": "curve",
+  "chainId": 1,
+  "vault": "0x6ea128D83bc4223A0d1e6E475CEE85998AcB6337",
+  "gaugeAddress": "0xA41eb3062FD68B6Fa9f11439C86503913806761D",
+  "isLending": false,
+  "streaming": true,
+  "tokensFilter": [
+   "usd"
+  ],
+  "lpToken": {
+   "address": "0x104d6a1b97A6CEf88D905d7b865A378d90be932A",
+   "name": "DUSD/frxUSD",
+   "symbol": "frxUSDDUSD",
+   "decimals": 18
+  },
+  "gauge": {
+   "address": "0xA41eb3062FD68B6Fa9f11439C86503913806761D",
+   "totalSupply": "3386067772648561401692028",
+   "totalSupplyUsd": 3386885.824717113
+  },
+  "coins": [
+   {
+    "id": "1-0xcacd6fd266af91b8aed52accc382b4e165586e29",
+    "name": "Frax USD",
+    "symbol": "frxUSD",
+    "address": "0xCAcd6fd266aF91b8AeD52aCCc382b4e165586E29",
+    "decimals": 18,
+    "logoURI": "/assets/1/0xcacd6fd266af91b8aed52accc382b4e165586e29.svg",
+    "price": 0.99975925
+   },
+   {
+    "id": "1-0x63d74d22e689c715a04f2c13962b1f77f443d35b",
+    "name": "Alto DUSD",
+    "symbol": "DUSD",
+    "address": "0x63d74d22E689C715a04F2C13962b1f77F443d35b",
+    "decimals": 18,
+    "logoURI": "/assets/1/0x63d74d22e689c715a04f2c13962b1f77f443d35b.svg",
+    "price": 1.001
+   }
+  ],
+  "underlyingCoins": [],
+  "lpPriceInUsd": 1.0002415935307496,
+  "tvl": 460735.420752271,
+  "apr": {
+   "boost": 2.4999999999999996,
+   "current": {
+    "total": 3.700958089672411,
+    "details": [
+     {
+      "label": "Trading Fees (APY)",
+      "value": [
+       0.02
+      ]
+     },
+     {
+      "label": "CRV APR (incl. 2.50x boost)",
+      "value": [
+       3.680958089672411
+      ]
+     }
+    ]
+   }
+  },
+  "rewards": [
+   {
+    "token": {
+     "id": "1-0xd533a949740bb3306d119cc777fa900ba034cd52",
+     "strId": "crv",
+     "address": "0xD533a949740bb3306d119CC777fa900bA034cd52",
+     "chainId": 1,
+     "name": "Curve DAO Token",
+     "symbol": "CRV",
+     "decimals": 18,
+     "price": 0.16842289,
+     "logoURI": "/assets/1/0xd533a949740bb3306d119cc777fa900ba034cd52.svg",
+     "tags": [],
+     "extensions": {
+      "onChainPrice": {
+       "to": "0xCd627aA160A6fA45Eb793D19Ef54f5062F20f33f",
+       "data": "0x50d25bcd",
+       "decimals": 8
+      },
+      "coingeckoId": "curve-dao-token"
+     }
+    },
+    "end": 0,
+    "rate": "0",
+    "apr": 0
+   },
+   {
+    "token": {
+     "id": "1-0x04acaf8d2865c0714f79da09645c13fd2888977f",
+     "strId": "wfrax",
+     "address": "0x04ACaF8D2865c0714F79da09645C13FD2888977f",
+     "chainId": 1,
+     "name": "Wrapped Frax",
+     "symbol": "WFRAX",
+     "decimals": 18,
+     "price": 0.19152475,
+     "logoURI": "/assets/252/0xfc00000000000000000000000000000000000002.svg",
+     "tags": [],
+     "extensions": {
+      "onChainPrice": {
+       "to": "0x6Ebc52C8C1089be9eB3945C4350B68B8E4C2233f",
+       "data": "0x50d25bcd",
+       "decimals": 8
+      },
+      "coingeckoId": "frax-share"
+     }
+    },
+    "end": 1781228783,
+    "rate": "2384259259259259",
+    "apr": 0,
+    "source": "gauge"
+   }
+  ],
+  "tradingApy": 0.02,
+  "minApr": 1.7633332166095386,
+  "maxApr": 4.408333041523846,
+  "totalSupply": "460624136940679063574882",
+  "onlyboost": {
+   "active": true,
+   "implementations": [
+    {
+     "key": "convex",
+     "address": "0x36FE99Bd352154F489Da50771196a8C09A6F619d"
+    }
+   ],
+   "totalSupply": "460624136940679063574882",
+   "boost": 2.4999999999999996,
+   "optimalBoost": 2.3779349533498393,
+   "stakeDao": {
+    "tvl": 457732.90801133635,
+    "supply": "457622349412191930897263",
+    "boost": 2.5,
+    "share": 0.993483217035859,
+    "workingBalance": "457622349412191930897263",
+    "workingBalanceShare": "457622349412191930897263",
+    "optimal": {
+     "tvl": 345033.2095508093,
+     "supply": "344949871893326970704717",
+     "boost": 2.5,
+     "share": 0.7488749377841459
+    }
+   },
+   "sidecar": {
+    "tvl": 3002.5127409346997,
+    "supply": "3001787528487132677619",
+    "boost": 2.135289657934404,
+    "share": 0.006516782964140922,
+    "workingBalance": "2256977867066983880634840",
+    "workingBalanceShare": "2563874345958017915735",
+    "optimal": {
+     "tvl": 115702.21120146175,
+     "supply": "115674265047352092870165",
+     "boost": 2.013927261687486,
+     "share": 0.251125062215854
+    }
+   }
+  },
+  "sidecarPool": {
+   "id": 565,
+   "address": "0x0E80Fe9D6F6dF530ab2Ff69ad0259e77E2ffEdeb"
+  },
+  "rewardReceiver": "0xd7bdc12e9138b6463b35b77155768c3d8fb53085"
+ },
+ {
+  "key": "1-0x247e3d3a476a537e740e90a04bc5327663a303e2",
+  "name": "frxUSD/USG",
+  "type": "",
+  "version": 2,
+  "protocol": "curve",
+  "chainId": 1,
+  "vault": "0x247E3D3A476a537E740E90a04BC5327663a303e2",
+  "gaugeAddress": "0x39b1df92f9485A73cAdF4846aBDe59eac0901A94",
+  "isLending": false,
+  "streaming": true,
+  "tokensFilter": [
+   "usd"
+  ],
+  "lpToken": {
+   "address": "0xEfc056790bb19702b2164ec6Ea6bA3AE01d81195",
+   "name": "USG/frxUSD",
+   "symbol": "USGfrxUSD",
+   "decimals": 18
+  },
+  "gauge": {
+   "address": "0x39b1df92f9485A73cAdF4846aBDe59eac0901A94",
+   "totalSupply": "964947342969869715105272",
+   "totalSupplyUsd": 963312.8520981006
+  },
+  "coins": [
+   {
+    "id": "1-0xcacd6fd266af91b8aed52accc382b4e165586e29",
+    "name": "Frax USD",
+    "symbol": "frxUSD",
+    "address": "0xCAcd6fd266aF91b8AeD52aCCc382b4e165586E29",
+    "decimals": 18,
+    "logoURI": "/assets/1/0xcacd6fd266af91b8aed52accc382b4e165586e29.svg",
+    "price": 0.99975925
+   },
+   {
+    "id": "1-0xb1c2db5d6ca03fce73dbd304d320bf76c55ae1b1",
+    "name": "Tangent USD",
+    "symbol": "USG",
+    "address": "0xB1c2Db5d6cA03FCe73dBd304d320bF76C55Ae1B1",
+    "decimals": 18,
+    "logoURI": "/assets/1/0xb1c2db5d6ca03fce73dbd304d320bf76c55ae1b1.svg",
+    "price": 0.9938528777022301
+   }
+  ],
+  "underlyingCoins": [],
+  "lpPriceInUsd": 0.9983061346469554,
+  "tvl": 428556.0132043578,
+  "apr": {
+   "boost": 1.9673502979858994,
+   "current": {
+    "total": 13.028964869331865,
+    "details": [
+     {
+      "label": "Trading Fees (APY)",
+      "value": [
+       1.56
+      ]
+     },
+     {
+      "label": "CRV APR (incl. 1.97x boost)",
+      "value": [
+       11.468964869331865
+      ]
+     }
+    ]
+   }
+  },
+  "rewards": [
+   {
+    "token": {
+     "id": "1-0xd533a949740bb3306d119cc777fa900ba034cd52",
+     "strId": "crv",
+     "address": "0xD533a949740bb3306d119CC777fa900bA034cd52",
+     "chainId": 1,
+     "name": "Curve DAO Token",
+     "symbol": "CRV",
+     "decimals": 18,
+     "price": 0.16842289,
+     "logoURI": "/assets/1/0xd533a949740bb3306d119cc777fa900ba034cd52.svg",
+     "tags": [],
+     "extensions": {
+      "onChainPrice": {
+       "to": "0xCd627aA160A6fA45Eb793D19Ef54f5062F20f33f",
+       "data": "0x50d25bcd",
+       "decimals": 8
+      },
+      "coingeckoId": "curve-dao-token"
+     }
+    },
+    "end": 0,
+    "rate": "0",
+    "apr": 0
+   }
+  ],
+  "tradingApy": 1.56,
+  "minApr": 6.981617499802956,
+  "maxApr": 17.45404374950739,
+  "totalSupply": "429283161077552509099089",
+  "onlyboost": {
+   "active": true,
+   "implementations": [
+    {
+     "key": "convex",
+     "address": "0xF49C02627335346C451Be6b8Ab35e63f91F4Fd6A"
+    }
+   ],
+   "totalSupply": "429283161077552509099089",
+   "boost": 1.9673502979858994,
+   "optimalBoost": 2.02120501423504,
+   "stakeDao": {
+    "tvl": 389583.8882319462,
+    "supply": "390244910565154520814913",
+    "boost": 1.9140665473471863,
+    "share": 0.9090617707566091,
+    "workingBalance": "298781891434102723703643",
+    "workingBalanceShare": "298781891434102723703643",
+    "optimal": {
+     "tvl": 347416.049823324,
+     "supply": "348005524323643945198411",
+     "boost": 1.9555582579501558,
+     "share": 0.8106666086088915
+    }
+   },
+   "sidecar": {
+    "tvl": 38972.12497241156,
+    "supply": "39038250512397988284176",
+    "boost": 2.39894308179694,
+    "share": 0.09093822924339093,
+    "workingBalance": "546056483402041103554668",
+    "workingBalanceShare": "37460216396869198613842",
+    "optimal": {
+     "tvl": 81139.96338103377,
+     "supply": "81277636753908563900678",
+     "boost": 2.3022839770774093,
+     "share": 0.18933339139110858
+    }
+   }
+  },
+  "sidecarPool": {
+   "id": 542,
+   "address": "0x8D79FA117C3B3a4da1D3F1c037f2e500a2f6D70D"
+  },
+  "rewardReceiver": "0x4e9c33f487f97c5156017451a8b71ab7c1afb64f"
+ },
+ {
+  "key": "1-0x102a475c8d660fde678d108dcc6d4a2227661af2",
+  "name": "VUSD/crvUSD",
+  "type": "",
+  "version": 2,
+  "protocol": "curve",
+  "chainId": 1,
+  "vault": "0x102A475c8d660fDe678D108DCc6D4A2227661AF2",
+  "gaugeAddress": "0x737e7700e03A8c451C9B72103554a40760F1B57A",
+  "isLending": false,
+  "streaming": true,
+  "tokensFilter": [
+   "usd",
+   "crvusd"
+  ],
+  "lpToken": {
+   "address": "0xAFbA5800252530CE71b03Ba2BCa2Dd5aE44a7F3d",
+   "name": "VUSD/crvUSD",
+   "symbol": "VUSDcrvUSD",
+   "decimals": 18
+  },
+  "gauge": {
+   "address": "0x737e7700e03A8c451C9B72103554a40760F1B57A",
+   "totalSupply": "494439253368710737794017",
+   "totalSupplyUsd": 493479.53426712175
+  },
+  "coins": [
+   {
+    "id": "1-0xca83dde9c22254f58e771be5e157773212acbac3",
+    "name": "Vetro USD",
+    "symbol": "VUSD",
+    "address": "0xCa83DDE9c22254f58e771bE5E157773212AcBAc3",
+    "decimals": 18,
+    "logoURI": "/assets/1/0xca83dde9c22254f58e771be5e157773212acbac3.svg",
+    "price": 0.9986455465329638
+   },
+   {
+    "id": "1-0xf939e0a03fb07f59a73314e73794be0e57ac1b4e",
+    "name": "Curve.Fi USD Stablecoin",
+    "symbol": "crvUSD",
+    "address": "0xf939E0A03FB07F59A73314E73794Be0E57ac1b4E",
+    "decimals": 18,
+    "logoURI": "/assets/1/0xf939e0a03fb07f59a73314e73794be0e57ac1b4e.svg",
+    "price": 0.99724954
+   }
+  ],
+  "underlyingCoins": [],
+  "lpPriceInUsd": 0.9980589746969921,
+  "tvl": 357749.0269014488,
+  "apr": {
+   "boost": 1.4927978557026822,
+   "current": {
+    "total": 12.178233894933,
+    "details": [
+     {
+      "label": "Trading Fees (APY)",
+      "value": [
+       0.04
+      ]
+     },
+     {
+      "label": "CRV APR (incl. 1.49x boost)",
+      "value": [
+       12.138233894933
+      ]
+     }
+    ]
+   }
+  },
+  "rewards": [
+   {
+    "token": {
+     "id": "1-0xd533a949740bb3306d119cc777fa900ba034cd52",
+     "strId": "crv",
+     "address": "0xD533a949740bb3306d119CC777fa900bA034cd52",
+     "chainId": 1,
+     "name": "Curve DAO Token",
+     "symbol": "CRV",
+     "decimals": 18,
+     "price": 0.16842289,
+     "logoURI": "/assets/1/0xd533a949740bb3306d119cc777fa900ba034cd52.svg",
+     "tags": [],
+     "extensions": {
+      "onChainPrice": {
+       "to": "0xCd627aA160A6fA45Eb793D19Ef54f5062F20f33f",
+       "data": "0x50d25bcd",
+       "decimals": 8
+      },
+      "coingeckoId": "curve-dao-token"
+     }
+    },
+    "end": 0,
+    "rate": "0",
+    "apr": 0
+   }
+  ],
+  "tradingApy": 0.04,
+  "minApr": 9.737960839284103,
+  "maxApr": 24.344902098210255,
+  "totalSupply": "358444777283887815542120",
+  "onlyboost": {
+   "active": true,
+   "implementations": [
+    {
+     "key": "convex",
+     "address": "0x2DE8e8b1e957bBe49fE23113a249B4E088a3b835"
+    }
+   ],
+   "totalSupply": "358444777283887815542120",
+   "boost": 1.4927978557026822,
+   "optimalBoost": 1.5164250244893867,
+   "stakeDao": {
+    "tvl": 353605.6980229982,
+    "supply": "354293390458566738821211",
+    "boost": 1.4809960952835586,
+    "share": 0.9884183364121576,
+    "workingBalance": "209882851141564216055346",
+    "workingBalanceShare": "209882851141564216055346",
+    "optimal": {
+     "tvl": 347957.06682893215,
+     "supply": "348633773805371511304371",
+     "boost": 1.488745957711699,
+     "share": 0.9726289679742047
+    }
+   },
+   "sidecar": {
+    "tvl": 4143.328878450555,
+    "supply": "4151386825321076720909",
+    "boost": 2.5,
+    "share": 0.011581663587842385,
+    "workingBalance": "46822824419148120063995",
+    "workingBalanceShare": "4151386825321076713124",
+    "optimal": {
+     "tvl": 9791.960072516606,
+     "supply": "9811003478516304237749",
+     "boost": 2.5,
+     "share": 0.027371032025795154
+    }
+   }
+  },
+  "sidecarPool": {
+   "id": 583,
+   "address": "0xF77C9512B26e563Dbdfa1c0402bb272F70A2b879"
+  },
+  "rewardReceiver": "0x3da7c724fb3eb078f2ed1ab25fcc7e661fc6b277"
+ },
+ {
+  "key": "1-0x238a772cf271eb8bb7b75b91f102fc854f043542",
+  "name": "USDT/USDe",
+  "type": "",
+  "version": 2,
+  "protocol": "curve",
+  "chainId": 1,
+  "vault": "0x238A772cf271eb8bB7b75B91F102FC854F043542",
+  "gaugeAddress": "0x1C94126F29A9d6F9Ef3CCB1D5D58EbcaCC519F85",
+  "isLending": false,
+  "streaming": true,
+  "tokensFilter": [
+   "usd"
+  ],
+  "lpToken": {
+   "address": "0x5B03CcCAb7BA3010fA5CAd23746cbf0794938e96",
+   "name": "Curve Strategic Ethena Reserves",
+   "symbol": "crvUSDe",
+   "decimals": 18
+  },
+  "gauge": {
+   "address": "0x1C94126F29A9d6F9Ef3CCB1D5D58EbcaCC519F85",
+   "totalSupply": "614709078516638582742845",
+   "totalSupplyUsd": 642499.0719025962
+  },
+  "coins": [
+   {
+    "id": "1-0xdac17f958d2ee523a2206206994597c13d831ec7",
+    "name": "Tether USD",
+    "symbol": "USDT",
+    "address": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+    "decimals": 6,
+    "logoURI": "/assets/1/0xdac17f958d2ee523a2206206994597c13d831ec7.svg",
+    "price": 0.99880281
+   },
+   {
+    "id": "1-0x4c9edd5852cd905f086c759e8383e09bff1e68b3",
+    "name": "USDe",
+    "symbol": "USDe",
+    "address": "0x4c9EDD5852cd905f086C759E8383e09bff1E68B3",
+    "decimals": 18,
+    "logoURI": "/assets/1/0x4c9edd5852cd905f086c759e8383e09bff1e68b3.svg",
+    "price": 0.99980484
+   }
+  ],
+  "underlyingCoins": [],
+  "lpPriceInUsd": 1.0452083666195688,
+  "tvl": 317828.4681139131,
+  "apr": {
+   "boost": 2.2174253471219183,
+   "current": {
+    "total": 4.49993559352299,
+    "details": [
+     {
+      "label": "Trading Fees (APY)",
+      "value": [
+       0.23
+      ]
+     },
+     {
+      "label": "CRV APR (incl. 2.22x boost)",
+      "value": [
+       4.269935593522989
+      ]
+     }
+    ]
+   }
+  },
+  "rewards": [
+   {
+    "token": {
+     "id": "1-0xd533a949740bb3306d119cc777fa900ba034cd52",
+     "strId": "crv",
+     "address": "0xD533a949740bb3306d119CC777fa900bA034cd52",
+     "chainId": 1,
+     "name": "Curve DAO Token",
+     "symbol": "CRV",
+     "decimals": 18,
+     "price": 0.16842289,
+     "logoURI": "/assets/1/0xd533a949740bb3306d119cc777fa900ba034cd52.svg",
+     "tags": [],
+     "extensions": {
+      "onChainPrice": {
+       "to": "0xCd627aA160A6fA45Eb793D19Ef54f5062F20f33f",
+       "data": "0x50d25bcd",
+       "decimals": 8
+      },
+      "coingeckoId": "curve-dao-token"
+     }
+    },
+    "end": 0,
+    "rate": "0",
+    "apr": 0
+   }
+  ],
+  "tradingApy": 0.23,
+  "minApr": 2.306140916185377,
+  "maxApr": 5.765352290463443,
+  "totalSupply": "304081442767090998690732",
+  "onlyboost": {
+   "active": true,
+   "implementations": [
+    {
+     "key": "convex",
+     "address": "0x61E1626d57174D653B3502774133Da7b5cA58CDF"
+    }
+   ],
+   "totalSupply": "304081442767090998690732",
+   "boost": 2.2174253471219183,
+   "optimalBoost": 2.177182471852686,
+   "stakeDao": {
+    "tvl": 207488.90813872294,
+    "supply": "198514396521515790270278",
+    "boost": 2.067156288701389,
+    "share": 0.6528329868309869,
+    "workingBalance": "164144113266884990748921",
+    "workingBalanceShare": "164144113266884990748921",
+    "optimal": {
+     "tvl": 189061.84393678856,
+     "supply": "180884357583412469759382",
+     "boost": 2.171138636665414,
+     "share": 0.594854970225722
+    }
+   },
+   "sidecar": {
+    "tvl": 110339.55997519016,
+    "supply": "105567046245575208420454",
+    "boost": 2.2799977261340483,
+    "share": 0.3471670131690132,
+    "workingBalance": "373876297617862704696472",
+    "workingBalanceShare": "96277050157839758959033",
+    "optimal": {
+     "tvl": 128766.62417712453,
+     "supply": "123197085183678528931350",
+     "boost": 2.186056344506083,
+     "share": 0.40514502977427813
+    }
+   }
+  },
+  "sidecarPool": {
+   "id": 437,
+   "address": "0x60eF3c53c86E1eCEc76d900B6cf2f0B39ffD98B2"
+  },
+  "rewardReceiver": "0x8308932df3b24def552547386abcd654c66fb77f"
+ },
+ {
+  "key": "1-0xcf07e1c3d91cce3bb36d87bb8e68e30af46cbf6b",
+  "name": "Llamalend v2 sfrxUSD",
+  "type": "",
+  "version": 2,
+  "protocol": "curve",
+  "chainId": 1,
+  "vault": "0xcf07E1c3d91CcE3Bb36d87Bb8e68E30af46CBf6B",
+  "gaugeAddress": "0x6b3A14e237a70c7703A4ac4590c2c254065FB8dd",
+  "isLending": true,
+  "streaming": true,
+  "tokensFilter": [
+   "usd",
+   "usd",
+   "crvusd"
+  ],
+  "lpToken": {
+   "address": "0x3Da0F110079012387F47C6Fc6e878F10262E300a",
+   "name": "Llamalend sfrxUSD",
+   "symbol": "llsfrxusd",
+   "decimals": 18
+  },
+  "gauge": {
+   "address": "0x6b3A14e237a70c7703A4ac4590c2c254065FB8dd",
+   "totalSupply": "11195631172630996265999840866",
+   "totalSupplyUsd": 11303843.402526185
+  },
+  "coins": [
+   {
+    "id": "1-0xf939e0a03fb07f59a73314e73794be0e57ac1b4e",
+    "name": "Curve.Fi USD Stablecoin",
+    "symbol": "crvUSD",
+    "address": "0xf939E0A03FB07F59A73314E73794Be0E57ac1b4E",
+    "decimals": 18,
+    "logoURI": "/assets/1/0xf939e0a03fb07f59a73314e73794be0e57ac1b4e.svg",
+    "price": 0.99724954
+   },
+   {
+    "id": "1-0xcf62f905562626cfcdd2261162a51fd02fc9c5b6",
+    "name": "Staked Frax USD",
+    "symbol": "sfrxUSD",
+    "address": "0xcf62F905562626CfcDD2261162a51fd02Fc9c5b6",
+    "decimals": 18,
+    "logoURI": "/assets/1/0xcf62f905562626cfcdd2261162a51fd02fc9c5b6.svg",
+    "price": 1.22
+   }
+  ],
+  "underlyingCoins": [],
+  "lpPriceInUsd": 0.001009665576529506,
+  "tvl": 307430.4524505242,
+  "apr": {
+   "boost": 2.5,
+   "current": {
+    "total": 4.3627,
+    "details": [
+     {
+      "label": "Lending",
+      "value": [
+       3.4943
+      ]
+     },
+     {
+      "label": "CRV APR (incl. 2.50x boost)",
+      "value": [
+       0.8684
+      ]
+     }
+    ]
+   }
+  },
+  "rewards": [
+   {
+    "token": {
+     "id": "1-0xd533a949740bb3306d119cc777fa900ba034cd52",
+     "strId": "crv",
+     "address": "0xD533a949740bb3306d119CC777fa900bA034cd52",
+     "chainId": 1,
+     "name": "Curve DAO Token",
+     "symbol": "CRV",
+     "decimals": 18,
+     "price": 0.16842289,
+     "logoURI": "/assets/1/0xd533a949740bb3306d119cc777fa900ba034cd52.svg",
+     "tags": [],
+     "extensions": {
+      "onChainPrice": {
+       "to": "0xCd627aA160A6fA45Eb793D19Ef54f5062F20f33f",
+       "data": "0x50d25bcd",
+       "decimals": 8
+      },
+      "coingeckoId": "curve-dao-token"
+     }
+    },
+    "end": 0,
+    "rate": "0",
+    "apr": 0
+   }
+  ],
+  "tradingApy": 3.4943,
+  "minApr": 0.41600000000000004,
+  "maxApr": 1.04,
+  "totalSupply": "304487406124358410957580363",
+  "onlyboost": {
+   "active": true,
+   "implementations": [
+    {
+     "key": "convex",
+     "address": "0x343e7d9037817B08399401e4AbaB4a8064c4c1F2"
+    }
+   ],
+   "totalSupply": "304487406124358410957580363",
+   "boost": 2.5,
+   "optimalBoost": 2.5,
+   "stakeDao": {
+    "tvl": 307430.4524505242,
+    "supply": "304487406124358410957580363",
+    "boost": 2.5,
+    "share": 1,
+    "workingBalance": "304487406124358410957580363",
+    "workingBalanceShare": "304487406124358410957580363",
+    "optimal": {
+     "tvl": 307430.4524505242,
+     "supply": "304487406124358410957580363",
+     "boost": 2.5,
+     "share": 1
+    }
+   },
+   "sidecar": {
+    "tvl": 0,
+    "supply": "0",
+    "boost": 1.8481294541327637,
+    "share": 0,
+    "workingBalance": "8050466654986326163905613647",
+    "workingBalanceShare": "0",
+    "optimal": {
+     "tvl": 0,
+     "supply": "0",
+     "boost": 1.8481556354782598,
+     "share": 0
+    }
+   }
+  },
+  "sidecarPool": {
+   "id": 571,
+   "address": "0x8e4B1B349f1A3731048150648516d8994a910649"
+  },
+  "rewardReceiver": "0xed2af3b5a40aeb74b99d0196fed7e7d60619e2d0"
+ },
+ {
+  "key": "1-0x7053fa875c478045124ce3ef740a189b6037df91",
+  "name": "msETH/WETH",
+  "type": "",
+  "version": 2,
+  "protocol": "curve",
+  "chainId": 1,
+  "vault": "0x7053FA875C478045124CE3Ef740a189b6037DF91",
+  "gaugeAddress": "0x4e227d29b33B77113F84bcC189a6F886755a1f24",
+  "isLending": false,
+  "streaming": true,
+  "tokensFilter": [
+   "eth"
+  ],
+  "lpToken": {
+   "address": "0xa4c567c662349BeC3D0fB94C4e7f85bA95E208e4",
+   "name": "Curve.fi Factory Plain Pool: msETH/WETH",
+   "symbol": "msETHWETH-f",
+   "decimals": 18
+  },
+  "gauge": {
+   "address": "0x4e227d29b33B77113F84bcC189a6F886755a1f24",
+   "totalSupply": "5768668907222361806396",
+   "totalSupplyUsd": 9118393.940414049
+  },
+  "coins": [
+   {
+    "id": "1-0x64351fc9810adad17a690e4e1717df5e7e085160",
+    "name": "Metronome Synth ETH",
+    "symbol": "msETH",
+    "address": "0x64351fC9810aDAd17A690E4e1717Df5e7e085160",
+    "decimals": 18,
+    "logoURI": "/assets/1/0x64351fc9810adad17a690e4e1717df5e7e085160.svg",
+    "price": 1414.99
+   },
+   {
+    "id": "1-0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+    "name": "Wrapped Ether",
+    "symbol": "WETH",
+    "address": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+    "decimals": 18,
+    "logoURI": "/assets/1/0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2.svg",
+    "price": 1630.16
+   }
+  ],
+  "underlyingCoins": [],
+  "lpPriceInUsd": 1580.6755574059448,
+  "tvl": 4777293.933426807,
+  "apr": {
+   "boost": 1.6586817602920092,
+   "current": {
+    "total": 6.739057932479469,
+    "details": [
+     {
+      "label": "Trading Fees (APY)",
+      "value": [
+       0.02
+      ]
+     },
+     {
+      "label": "CRV APR (incl. 1.66x boost)",
+      "value": [
+       6.719057932479469
+      ]
+     }
+    ]
+   }
+  },
+  "rewards": [
+   {
+    "token": {
+     "id": "1-0xd533a949740bb3306d119cc777fa900ba034cd52",
+     "strId": "crv",
+     "address": "0xD533a949740bb3306d119CC777fa900bA034cd52",
+     "chainId": 1,
+     "name": "Curve DAO Token",
+     "symbol": "CRV",
+     "decimals": 18,
+     "price": 0.16842289,
+     "logoURI": "/assets/1/0xd533a949740bb3306d119cc777fa900ba034cd52.svg",
+     "tags": [],
+     "extensions": {
+      "onChainPrice": {
+       "to": "0xCd627aA160A6fA45Eb793D19Ef54f5062F20f33f",
+       "data": "0x50d25bcd",
+       "decimals": 8
+      },
+      "coingeckoId": "curve-dao-token"
+     }
+    },
+    "end": 0,
+    "rate": "0",
+    "apr": 0
+   }
+  ],
+  "tradingApy": 0.02,
+  "minApr": 4.851307923965266,
+  "maxApr": 12.128269809913165,
+  "totalSupply": "3022311511710125525790",
+  "onlyboost": {
+   "active": true,
+   "implementations": [
+    {
+     "key": "convex",
+     "address": "0x55f4A553151EdEa884D1be5699E4eC8CD5d1989C"
+    }
+   ],
+   "totalSupply": "3022311511710125525790",
+   "boost": 1.6586817602920092,
+   "optimalBoost": 1.8934267215896474,
+   "stakeDao": {
+    "tvl": 4773915.609597389,
+    "supply": "3020174245897676606813",
+    "boost": 1.6580863904342733,
+    "share": 0.9992928373517529,
+    "workingBalance": "2003083925545212699238",
+    "workingBalanceShare": "2003083925545212699238",
+    "optimal": {
+     "tvl": 4026769.3906445284,
+     "supply": "2547498992932414944103",
+     "boost": 1.780371294700647,
+     "share": 0.8428975580650699
+    }
+   },
+   "sidecar": {
+    "tvl": 3378.3238294173643,
+    "supply": "2137265812448918977",
+    "boost": 2.5000007822112438,
+    "share": 0.0007071626482471962,
+    "workingBalance": "2119755195326092908035",
+    "workingBalanceShare": "2137266481166256993",
+    "optimal": {
+     "tvl": 750524.5427822783,
+     "supply": "474812518777710581687",
+     "boost": 2.5,
+     "share": 0.15710244193493003
+    }
+   }
+  },
+  "sidecarPool": {
+   "id": 217,
+   "address": "0x442E773FFB0043551417D5A37E10c17990fB075c"
+  },
+  "rewardReceiver": "0xf9bf4fdd64933bb9495b2da93c87f29935deed1f"
+ },
+ {
+  "key": "1-0x543d3ee7cfa494e8ffcc18364d130c8eed4b90ad",
+  "name": "BOLD/USDC",
+  "type": "",
+  "version": 2,
+  "protocol": "curve",
+  "chainId": 1,
+  "vault": "0x543D3Ee7Cfa494E8ffCC18364D130C8eED4B90ad",
+  "gaugeAddress": "0x07a01471fA544D9C6531B631E6A96A79a9AD05E9",
+  "isLending": false,
+  "streaming": true,
+  "tokensFilter": [],
+  "lpToken": {
+   "address": "0xEFc6516323FbD28e80B85A497B65A86243a54B3E",
+   "name": "BOLD/USDC Pool",
+   "symbol": "BOLDUSDC",
+   "decimals": 18
+  },
+  "gauge": {
+   "address": "0x07a01471fA544D9C6531B631E6A96A79a9AD05E9",
+   "totalSupply": "13760679911656206078953600",
+   "totalSupplyUsd": 13909448.974410497
+  },
+  "coins": [
+   {
+    "id": "1-0x6440f144b7e50d6a8439336510312d2f54beb01d",
+    "name": "BOLD Stablecoin",
+    "symbol": "BOLD",
+    "address": "0x6440f144b7e50D6a8439336510312d2F54beB01D",
+    "decimals": 18,
+    "logoURI": "/assets/1/0x6440f144b7e50d6a8439336510312d2f54beb01d.svg",
+    "price": 1.005
+   },
+   {
+    "id": "1-0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+    "name": "USD Coin",
+    "symbol": "USDC",
+    "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+    "decimals": 6,
+    "logoURI": "/assets/1/0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48.svg",
+    "price": 0.99985
+   }
+  ],
+  "underlyingCoins": [],
+  "lpPriceInUsd": 1.0108111709384557,
+  "tvl": 4613017.478071289,
+  "apr": {
+   "boost": 2.039127473426038,
+   "current": {
+    "total": 21.209345799893068,
+    "details": [
+     {
+      "label": "Trading Fees (APY)",
+      "value": [
+       0.37
+      ]
+     },
+     {
+      "label": "CRV APR (incl. 2.04x boost)",
+      "value": [
+       2.023267959589012
+      ]
+     },
+     {
+      "label": "BOLD APR - Curve gauge",
+      "value": [
+       18.816077840304057
+      ]
+     }
+    ]
+   }
+  },
+  "rewards": [
+   {
+    "token": {
+     "id": "1-0xd533a949740bb3306d119cc777fa900ba034cd52",
+     "strId": "crv",
+     "address": "0xD533a949740bb3306d119CC777fa900bA034cd52",
+     "chainId": 1,
+     "name": "Curve DAO Token",
+     "symbol": "CRV",
+     "decimals": 18,
+     "price": 0.16842289,
+     "logoURI": "/assets/1/0xd533a949740bb3306d119cc777fa900ba034cd52.svg",
+     "tags": [],
+     "extensions": {
+      "onChainPrice": {
+       "to": "0xCd627aA160A6fA45Eb793D19Ef54f5062F20f33f",
+       "data": "0x50d25bcd",
+       "decimals": 8
+      },
+      "coingeckoId": "curve-dao-token"
+     }
+    },
+    "end": 0,
+    "rate": "0",
+    "apr": 0
+   },
+   {
+    "token": {
+     "id": "1-0x6440f144b7e50d6a8439336510312d2f54beb01d",
+     "strId": "bold",
+     "address": "0x6440f144b7e50D6a8439336510312d2F54beB01D",
+     "chainId": 1,
+     "name": "BOLD Stablecoin",
+     "symbol": "BOLD",
+     "decimals": 18,
+     "price": 1.005,
+     "logoURI": "/assets/1/0x6440f144b7e50d6a8439336510312d2f54beb01d.svg",
+     "tags": [],
+     "extensions": {
+      "coingeckoId": "liquity-bold-2"
+     }
+    },
+    "end": 1796256167,
+    "rate": "82578379859405842",
+    "apr": 18.816077840304057,
+    "source": "gauge"
+   },
+   {
+    "token": {
+     "id": "1-0x5f98805a4e8be255a32880fdec7f6728c6568ba0",
+     "strId": "lusd",
+     "address": "0x5f98805A4E8be255a32880FDeC7F6728C6568bA0",
+     "chainId": 1,
+     "name": "LUSD Stablecoin",
+     "symbol": "LUSD",
+     "decimals": 18,
+     "price": 1.01,
+     "logoURI": "/assets/1/0x5f98805a4e8be255a32880fdec7f6728c6568ba0.svg",
+     "tags": [],
+     "extensions": {
+      "coingeckoId": "liquity-usd"
+     }
+    },
+    "end": 1747873307,
+    "rate": "74940047961630695",
+    "apr": 0,
+    "source": "gauge"
+   }
+  ],
+  "tradingApy": 0.37,
+  "minApr": 1.1882903017506186,
+  "maxApr": 2.9707257543765464,
+  "totalSupply": "4563678766815050473612788",
+  "onlyboost": {
+   "active": true,
+   "implementations": [
+    {
+     "key": "convex",
+     "address": "0x5AAA6e9B3923Ce3A63Ac7511338bDB27C6EF7e63"
+    }
+   ],
+   "totalSupply": "4563678766815050473612788",
+   "boost": 2.039127473426038,
+   "optimalBoost": 2.0391171654209623,
+   "stakeDao": {
+    "tvl": 4613017.478071289,
+    "supply": "4563678766815050473612788",
+    "boost": 2.039127473426038,
+    "share": 1,
+    "workingBalance": "3722369101321452351325637",
+    "workingBalanceShare": "3722369101321452351325637",
+    "optimal": {
+     "tvl": 4613017.478071289,
+     "supply": "4563678766815050473612788",
+     "boost": 2.0391171654209623,
+     "share": 1
+    }
+   },
+   "sidecar": {
+    "tvl": 0,
+    "supply": "0",
+    "boost": 2.5,
+    "share": 0,
+    "workingBalance": "669199770418688123141746",
+    "workingBalanceShare": "0",
+    "optimal": {
+     "tvl": 0,
+     "supply": "0",
+     "boost": 2.5,
+     "share": 0
+    }
+   }
+  },
+  "sidecarPool": {
+   "id": 481,
+   "address": "0x5451716CB79A51fEA5f8331B028b45f10452f7e8"
+  },
+  "rewardReceiver": "0xaee4d726c1ccdb82e79e7cf9922fa6f5b89320d3"
+ },
+ {
+  "key": "1-0x7d3db01a4ac4aa27534d2951e58d59992686ea5c",
+  "name": "ETH+/WETH",
+  "type": "",
+  "version": 2,
+  "protocol": "curve",
+  "chainId": 1,
+  "vault": "0x7d3dB01a4AC4aa27534d2951e58d59992686EA5C",
+  "gaugeAddress": "0xAD6D1a4B1B2F33712A8b18BeDc95c0A1f9832269",
+  "isLending": false,
+  "streaming": true,
+  "tokensFilter": [
+   "eth"
+  ],
+  "lpToken": {
+   "address": "0x2c683fAd51da2cd17793219CC86439C1875c353e",
+   "name": "ETH+/ETH",
+   "symbol": "ETH+ETH",
+   "decimals": 18
+  },
+  "gauge": {
+   "address": "0xAD6D1a4B1B2F33712A8b18BeDc95c0A1f9832269",
+   "totalSupply": "4609079756674019025202",
+   "totalSupplyUsd": 7790368.72609491
+  },
+  "coins": [
+   {
+    "id": "1-0xe72b141df173b999ae7c1adcbf60cc9833ce56a8",
+    "name": "ETHPlus",
+    "symbol": "ETH+",
+    "address": "0xE72B141DF173b999AE7c1aDcbF60Cc9833Ce56a8",
+    "decimals": 18,
+    "logoURI": "/assets/1/0xe72b141df173b999ae7c1adcbf60cc9833ce56a8.svg",
+    "price": 1798.9789634663439
+   },
+   {
+    "id": "1-0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+    "name": "Wrapped Ether",
+    "symbol": "WETH",
+    "address": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+    "decimals": 18,
+    "logoURI": "/assets/1/0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2.svg",
+    "price": 1630.16
+   }
+  ],
+  "underlyingCoins": [],
+  "lpPriceInUsd": 1690.2221565626705,
+  "tvl": 3584605.7787192594,
+  "apr": {
+   "boost": 2.5,
+   "current": {
+    "total": 1.88,
+    "details": [
+     {
+      "label": "Trading Fees (APY)",
+      "value": [
+       1.88
+      ]
+     },
+     {
+      "label": "CRV APR (incl. 2.50x boost)",
+      "value": [
+       0
+      ]
+     }
+    ]
+   }
+  },
+  "rewards": [
+   {
+    "token": {
+     "id": "1-0xd533a949740bb3306d119cc777fa900ba034cd52",
+     "strId": "crv",
+     "address": "0xD533a949740bb3306d119CC777fa900bA034cd52",
+     "chainId": 1,
+     "name": "Curve DAO Token",
+     "symbol": "CRV",
+     "decimals": 18,
+     "price": 0.16842289,
+     "logoURI": "/assets/1/0xd533a949740bb3306d119cc777fa900ba034cd52.svg",
+     "tags": [],
+     "extensions": {
+      "onChainPrice": {
+       "to": "0xCd627aA160A6fA45Eb793D19Ef54f5062F20f33f",
+       "data": "0x50d25bcd",
+       "decimals": 8
+      },
+      "coingeckoId": "curve-dao-token"
+     }
+    },
+    "end": 0,
+    "rate": "0",
+    "apr": 0
+   }
+  ],
+  "tradingApy": 1.88,
+  "minApr": 0,
+  "maxApr": 0,
+  "totalSupply": "2120789722700779229620",
+  "onlyboost": {
+   "active": true,
+   "implementations": [
+    {
+     "key": "convex",
+     "address": "0x594D92F0eFbE483546A911B85d432c5Ee7eb0458"
+    }
+   ],
+   "totalSupply": "2120789722700779229620",
+   "boost": 2.5,
+   "optimalBoost": 2.5,
+   "stakeDao": {
+    "tvl": 35846.05778719259,
+    "supply": "21207897227007792296",
+    "boost": 2.5,
+    "share": 0.009999999999999998,
+    "workingBalance": "21207897227007792296",
+    "workingBalanceShare": "21207897227007792296",
+    "optimal": {
+     "tvl": 3584605.7787192594,
+     "supply": "2120789722700779229620",
+     "boost": 1.74895600409299,
+     "share": 1
+    }
+   },
+   "sidecar": {
+    "tvl": 3548759.7209320664,
+    "supply": "2099581825473771437324",
+    "boost": 1.8290118692137332,
+    "share": 0.99,
+    "workingBalance": "3355702654235472239888",
+    "workingBalanceShare": "1536064031670785964248",
+    "optimal": {
+     "tvl": 0,
+     "supply": "0",
+     "boost": 2.5,
+     "share": 0
+    }
+   },
+   "fixedLockerWeight": 0.01
+  },
+  "sidecarPool": {
+   "id": 470,
+   "address": "0x9e0A248528Aa933ff1F8f707ea75F61eD780836E"
+  },
+  "rewardReceiver": "0xf542b6a4e3fd9bf63c727f0b75c409b0388482d4"
+ }
+]

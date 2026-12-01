@@ -1,0 +1,1404 @@
+{
+ "success": true,
+ "data": {
+  "USDT+crvUSD (0x390f…7BF4)": {
+   "blockchainId": "ethereum",
+   "isPool": true,
+   "name": "USDT+crvUSD (0x390f…7BF4)",
+   "shortName": "USDT+crvUSD (0x390f…)",
+   "gauge": "0x4e6bb6b7447b7b2aa268c16ab87f4bb48bf57939",
+   "gaugeType": "0",
+   "gauge_data": {
+    "inflation_rate": "3080982847903985532",
+    "working_supply": "7328201508182662772591529"
+   },
+   "gauge_controller": {
+    "gauge_relative_weight": "18127430855502170",
+    "gauge_future_relative_weight": "18118700496524259",
+    "get_gauge_weight": "13770891788034809098339200",
+    "inflation_rate": "3080982847903985532"
+   },
+   "side_chain": false,
+   "is_killed": false,
+   "hasNoCrv": false,
+   "lpTokenPrice": 1.026966199467569,
+   "gaugeCrvApy": [
+    1.5887680471275554,
+    3.9719201178188883
+   ],
+   "gaugeFutureCrvApy": [
+    1.588002879934553,
+    3.9700071998363824
+   ],
+   "poolUrls": {
+    "swap": [
+     "https://www.curve.finance/dex/ethereum/pools/0x390f3595bCa2Df7d23783dFd126427CCeb997BF4",
+     "https://classic.curve.finance/factory-crvusd-1"
+    ],
+    "deposit": [
+     "https://www.curve.finance/dex/ethereum/pools/0x390f3595bCa2Df7d23783dFd126427CCeb997BF4",
+     "https://classic.curve.finance/factory-crvusd-1/deposit"
+    ],
+    "withdraw": [
+     "https://www.curve.finance/dex/ethereum/pools/0x390f3595bCa2Df7d23783dFd126427CCeb997BF4",
+     "https://classic.curve.finance/factory-crvusd-1/withdraw"
+    ]
+   },
+   "swap": "0x390f3595bca2df7d23783dfd126427cceb997bf4",
+   "swap_token": "0x390f3595bca2df7d23783dfd126427cceb997bf4",
+   "swap_data": {
+    "virtual_price": "1029551196897304562"
+   },
+   "type": "stable",
+   "factory": true
+  },
+  "USDC+crvUSD (0x4DEc…D69E)": {
+   "blockchainId": "ethereum",
+   "isPool": true,
+   "name": "USDC+crvUSD (0x4DEc…D69E)",
+   "shortName": "USDC+crvUSD (0x4DEc…)",
+   "gauge": "0x95f00391cb5eebcd190eb58728b4ce23dbfa6ac1",
+   "gaugeType": "0",
+   "gauge_data": {
+    "inflation_rate": "3080982847903985532",
+    "working_supply": "6030456750391522413335314"
+   },
+   "gauge_controller": {
+    "gauge_relative_weight": "18521943348720040",
+    "gauge_future_relative_weight": "18514346879253415",
+    "get_gauge_weight": "14071597874761933767945600",
+    "inflation_rate": "3080982847903985532"
+   },
+   "side_chain": false,
+   "is_killed": false,
+   "hasNoCrv": false,
+   "lpTokenPrice": 1.0261083729073837,
+   "gaugeCrvApy": [
+    1.9743352766234539,
+    4.935838191558634
+   ],
+   "gaugeFutureCrvApy": [
+    1.9735255355847636,
+    4.933813838961909
+   ],
+   "poolUrls": {
+    "swap": [
+     "https://www.curve.finance/dex/ethereum/pools/0x4DEcE678ceceb27446b35C672dC7d61F30bAD69E",
+     "https://classic.curve.finance/factory-crvusd-0"
+    ],
+    "deposit": [
+     "https://www.curve.finance/dex/ethereum/pools/0x4DEcE678ceceb27446b35C672dC7d61F30bAD69E",
+     "https://classic.curve.finance/factory-crvusd-0/deposit"
+    ],
+    "withdraw": [
+     "https://www.curve.finance/dex/ethereum/pools/0x4DEcE678ceceb27446b35C672dC7d61F30bAD69E",
+     "https://classic.curve.finance/factory-crvusd-0/withdraw"
+    ]
+   },
+   "swap": "0x4dece678ceceb27446b35c672dc7d61f30bad69e",
+   "swap_token": "0x4dece678ceceb27446b35c672dc7d61f30bad69e",
+   "swap_data": {
+    "virtual_price": "1028699848914391321"
+   },
+   "type": "stable",
+   "factory": true
+  },
+  "msETH+WETH (0xa4c5…08e4)": {
+   "blockchainId": "ethereum",
+   "isPool": true,
+   "name": "msETH+WETH (0xa4c5…08e4)",
+   "shortName": "msETH+WETH (0xa4c5…)",
+   "gauge": "0x4e227d29b33b77113f84bcc189a6f886755a1f24",
+   "gaugeType": "0",
+   "gauge_data": {
+    "inflation_rate": "3080982847903985532",
+    "working_supply": "4748015347608710827558"
+   },
+   "gauge_controller": {
+    "gauge_relative_weight": "55685543233929765",
+    "gauge_future_relative_weight": "55750085004296586",
+    "get_gauge_weight": "42372155106553312364083200",
+    "inflation_rate": "3080982847903985532"
+   },
+   "side_chain": false,
+   "is_killed": false,
+   "hasNoCrv": false,
+   "lpTokenPrice": 1580.8072565647954,
+   "gaugeCrvApy": [
+    4.8936084583858594,
+    12.234021145964649
+   ],
+   "gaugeFutureCrvApy": [
+    4.89928034618732,
+    12.248200865468299
+   ],
+   "poolUrls": {
+    "swap": [
+     "https://www.curve.finance/dex/ethereum/pools/0xa4c567c662349BeC3D0fB94C4e7f85bA95E208e4",
+     "https://classic.curve.finance/factory/331"
+    ],
+    "deposit": [
+     "https://www.curve.finance/dex/ethereum/pools/0xa4c567c662349BeC3D0fB94C4e7f85bA95E208e4",
+     "https://classic.curve.finance/factory/331/deposit"
+    ],
+    "withdraw": [
+     "https://www.curve.finance/dex/ethereum/pools/0xa4c567c662349BeC3D0fB94C4e7f85bA95E208e4",
+     "https://classic.curve.finance/factory/331/withdraw"
+    ]
+   },
+   "swap": "0xa4c567c662349bec3d0fb94c4e7f85ba95e208e4",
+   "swap_token": "0xa4c567c662349bec3d0fb94c4e7f85ba95e208e4",
+   "swap_data": {
+    "virtual_price": "1079925009400251064"
+   },
+   "type": "stable",
+   "factory": true
+  },
+  "PYUSD+crvUSD (0x625E…6200)": {
+   "blockchainId": "ethereum",
+   "isPool": true,
+   "name": "PYUSD+crvUSD (0x625E…6200)",
+   "shortName": "PYUSD+crvUSD (0x625E…)",
+   "gauge": "0xf69fb60b79e463384b40dbfdfb633ab5a863c9a2",
+   "gaugeType": "0",
+   "gauge_data": {
+    "inflation_rate": "3080982847903985532",
+    "working_supply": "16619191548192526279131504"
+   },
+   "gauge_controller": {
+    "gauge_relative_weight": "21417250360506416",
+    "gauge_future_relative_weight": "21403530536211005",
+    "get_gauge_weight": "16267485791964052906444800",
+    "inflation_rate": "3080982847903985532"
+   },
+   "side_chain": false,
+   "is_killed": false,
+   "hasNoCrv": false,
+   "lpTokenPrice": 1.006579330764465,
+   "gaugeCrvApy": [
+    0.8444687912599523,
+    2.111171978149881
+   ],
+   "gaugeFutureCrvApy": [
+    0.8439278271658681,
+    2.1098195679146703
+   ],
+   "poolUrls": {
+    "swap": [
+     "https://www.curve.finance/dex/ethereum/pools/0x625E92624Bc2D88619ACCc1788365A69767f6200",
+     "https://classic.curve.finance/factory-stable-ng-42"
+    ],
+    "deposit": [
+     "https://www.curve.finance/dex/ethereum/pools/0x625E92624Bc2D88619ACCc1788365A69767f6200",
+     "https://classic.curve.finance/factory-stable-ng-42/deposit"
+    ],
+    "withdraw": [
+     "https://www.curve.finance/dex/ethereum/pools/0x625E92624Bc2D88619ACCc1788365A69767f6200",
+     "https://classic.curve.finance/factory-stable-ng-42/withdraw"
+    ]
+   },
+   "swap": "0x625e92624bc2d88619accc1788365a69767f6200",
+   "swap_token": "0x625e92624bc2d88619accc1788365a69767f6200",
+   "swap_data": {
+    "virtual_price": "1009115094548499310"
+   },
+   "type": "stable",
+   "factory": true
+  },
+  "scrvUSD+sUSDe (0xd29f…C1B1)": {
+   "blockchainId": "ethereum",
+   "isPool": true,
+   "name": "scrvUSD+sUSDe (0xd29f…C1B1)",
+   "shortName": "scrvUSD+sUSDe (0xd29f…)",
+   "gauge": "0x4fcd885b3070d5a44d22b2a4b443b67fa95e0d8f",
+   "gaugeType": "0",
+   "gauge_data": {
+    "inflation_rate": "3080982847903985532",
+    "working_supply": "1036276918574506797985623"
+   },
+   "gauge_controller": {
+    "gauge_relative_weight": "969817204946684",
+    "gauge_future_relative_weight": "966616568181915",
+    "get_gauge_weight": "734664837774002344473600",
+    "inflation_rate": "3080982847903985532"
+   },
+   "side_chain": false,
+   "is_killed": false,
+   "hasNoCrv": false,
+   "lpTokenPrice": 1.1317555337214027,
+   "gaugeCrvApy": [
+    0.5454302556347371,
+    1.3635756390868428
+   ],
+   "gaugeFutureCrvApy": [
+    0.5436302008203889,
+    1.3590755020509724
+   ],
+   "poolUrls": {
+    "swap": [
+     "https://www.curve.finance/dex/ethereum/pools/0xd29f8980852c2c76fC3f6E96a7Aa06E0BedCC1B1",
+     "https://classic.curve.finance/factory-stable-ng-296"
+    ],
+    "deposit": [
+     "https://www.curve.finance/dex/ethereum/pools/0xd29f8980852c2c76fC3f6E96a7Aa06E0BedCC1B1",
+     "https://classic.curve.finance/factory-stable-ng-296/deposit"
+    ],
+    "withdraw": [
+     "https://www.curve.finance/dex/ethereum/pools/0xd29f8980852c2c76fC3f6E96a7Aa06E0BedCC1B1",
+     "https://classic.curve.finance/factory-stable-ng-296/withdraw"
+    ]
+   },
+   "swap": "0xd29f8980852c2c76fc3f6e96a7aa06e0bedcc1b1",
+   "swap_token": "0xd29f8980852c2c76fc3f6e96a7aa06e0bedcc1b1",
+   "swap_data": {
+    "virtual_price": "1134378004494796463"
+   },
+   "type": "stable",
+   "factory": true
+  },
+  "scrvUSD+sDOLA (0x76A9…6637)": {
+   "blockchainId": "ethereum",
+   "isPool": true,
+   "name": "scrvUSD+sDOLA (0x76A9…6637)",
+   "shortName": "scrvUSD+sDOLA (0x76A9…)",
+   "gauge": "0xda0c79988b30d07857994e2c2650fce644b690e1",
+   "gaugeType": "0",
+   "gauge_data": {
+    "inflation_rate": "3080982847903985532",
+    "working_supply": "3390521171904856078580505"
+   },
+   "gauge_controller": {
+    "gauge_relative_weight": "2637509693090542",
+    "gauge_future_relative_weight": "2637424292066252",
+    "get_gauge_weight": "2004541359472548742809600",
+    "inflation_rate": "3080982847903985532"
+   },
+   "side_chain": false,
+   "is_killed": false,
+   "hasNoCrv": false,
+   "lpTokenPrice": 1.1690374462648019,
+   "gaugeCrvApy": [
+    0.4389115136486096,
+    1.097278784121524
+   ],
+   "gaugeFutureCrvApy": [
+    0.4388973019499999,
+    1.0972432548749997
+   ],
+   "poolUrls": {
+    "swap": [
+     "https://www.curve.finance/dex/ethereum/pools/0x76A962BA6770068bCF454D34dDE17175611e6637",
+     "https://classic.curve.finance/factory-stable-ng-297"
+    ],
+    "deposit": [
+     "https://www.curve.finance/dex/ethereum/pools/0x76A962BA6770068bCF454D34dDE17175611e6637",
+     "https://classic.curve.finance/factory-stable-ng-297/deposit"
+    ],
+    "withdraw": [
+     "https://www.curve.finance/dex/ethereum/pools/0x76A962BA6770068bCF454D34dDE17175611e6637",
+     "https://classic.curve.finance/factory-stable-ng-297/withdraw"
+    ]
+   },
+   "swap": "0x76a962ba6770068bcf454d34dde17175611e6637",
+   "swap_token": "0x76a962ba6770068bcf454d34dde17175611e6637",
+   "swap_data": {
+    "virtual_price": "1173830012296021260"
+   },
+   "type": "stable",
+   "factory": true
+  },
+  "USDC+USDT (0x4f49…3C85)": {
+   "blockchainId": "ethereum",
+   "isPool": true,
+   "name": "USDC+USDT (0x4f49…3C85)",
+   "shortName": "USDC+USDT (0x4f49…)",
+   "gauge": "0x479dfb03cddea20dc4e8788b81fd7c7a08fd3555",
+   "gaugeType": "0",
+   "gauge_data": {
+    "inflation_rate": "3080982847903985532",
+    "working_supply": "1344316516456727061868830"
+   },
+   "gauge_controller": {
+    "gauge_relative_weight": "2107137827880151",
+    "gauge_future_relative_weight": "2102902122722048",
+    "get_gauge_weight": "1598284467387119862403200",
+    "inflation_rate": "3080982847903985532"
+   },
+   "side_chain": false,
+   "is_killed": false,
+   "hasNoCrv": false,
+   "lpTokenPrice": 1.019803560626213,
+   "gaugeCrvApy": [
+    1.0138009122464726,
+    2.5345022806161817
+   ],
+   "gaugeFutureCrvApy": [
+    1.0117630001096989,
+    2.5294075002742473
+   ],
+   "poolUrls": {
+    "swap": [
+     "https://www.curve.finance/dex/ethereum/pools/0x4f493B7dE8aAC7d55F71853688b1F7C8F0243C85",
+     "https://classic.curve.finance/factory-stable-ng-355"
+    ],
+    "deposit": [
+     "https://www.curve.finance/dex/ethereum/pools/0x4f493B7dE8aAC7d55F71853688b1F7C8F0243C85",
+     "https://classic.curve.finance/factory-stable-ng-355/deposit"
+    ],
+    "withdraw": [
+     "https://www.curve.finance/dex/ethereum/pools/0x4f493B7dE8aAC7d55F71853688b1F7C8F0243C85",
+     "https://classic.curve.finance/factory-stable-ng-355/withdraw"
+    ]
+   },
+   "swap": "0x4f493b7de8aac7d55f71853688b1f7c8f0243c85",
+   "swap_token": "0x4f493b7de8aac7d55f71853688b1f7c8f0243c85",
+   "swap_data": {
+    "virtual_price": "1019731489469052100"
+   },
+   "type": "stable",
+   "factory": true
+  },
+  "USDT+USDe (0x5B03…8e96)": {
+   "blockchainId": "ethereum",
+   "isPool": true,
+   "name": "USDT+USDe (0x5B03…8e96)",
+   "shortName": "USDT+USDe (0x5B03…)",
+   "gauge": "0x1c94126f29a9d6f9ef3ccb1d5d58ebcacc519f85",
+   "gaugeType": "0",
+   "gauge_data": {
+    "inflation_rate": "3080982847903985532",
+    "working_supply": "540518811630530565036837"
+   },
+   "gauge_controller": {
+    "gauge_relative_weight": "1992637502524559",
+    "gauge_future_relative_weight": "1988069755649855",
+    "get_gauge_weight": "1511007562455752993990400",
+    "inflation_rate": "3080982847903985532"
+   },
+   "side_chain": false,
+   "is_killed": false,
+   "hasNoCrv": false,
+   "lpTokenPrice": 1.0452004129183243,
+   "gaugeCrvApy": [
+    2.3264606230364615,
+    5.816151557591153
+   ],
+   "gaugeFutureCrvApy": [
+    2.321127649414047,
+    5.802819123535118
+   ],
+   "poolUrls": {
+    "swap": [
+     "https://www.curve.finance/dex/ethereum/pools/0x5B03CcCAb7BA3010fA5CAd23746cbf0794938e96",
+     "https://classic.curve.finance/factory-stable-ng-365"
+    ],
+    "deposit": [
+     "https://www.curve.finance/dex/ethereum/pools/0x5B03CcCAb7BA3010fA5CAd23746cbf0794938e96",
+     "https://classic.curve.finance/factory-stable-ng-365/deposit"
+    ],
+    "withdraw": [
+     "https://www.curve.finance/dex/ethereum/pools/0x5B03CcCAb7BA3010fA5CAd23746cbf0794938e96",
+     "https://classic.curve.finance/factory-stable-ng-365/withdraw"
+    ]
+   },
+   "swap": "0x5b03cccab7ba3010fa5cad23746cbf0794938e96",
+   "swap_token": "0x5b03cccab7ba3010fa5cad23746cbf0794938e96",
+   "swap_data": {
+    "virtual_price": "1045145295916496255"
+   },
+   "type": "stable",
+   "factory": true
+  },
+  "reUSD+scrvUSD (0xc522…4F50)": {
+   "blockchainId": "ethereum",
+   "isPool": true,
+   "name": "reUSD+scrvUSD (0xc522…4F50)",
+   "shortName": "reUSD+scrvUSD (0xc522…)",
+   "gauge": "0xaf01d68714e7ea67f43f08b5947e367126b889b1",
+   "gaugeType": "0",
+   "gauge_data": {
+    "inflation_rate": "3080982847903985532",
+    "working_supply": "4512829784164785225172148"
+   },
+   "gauge_controller": {
+    "gauge_relative_weight": "15489384870837811",
+    "gauge_future_relative_weight": "15489268808144171",
+    "get_gauge_weight": "11772425107068478321593600",
+    "inflation_rate": "3080982847903985532"
+   },
+   "side_chain": false,
+   "is_killed": false,
+   "hasNoCrv": false,
+   "lpTokenPrice": 1.0188721942664725,
+   "gaugeCrvApy": [
+    2.221996139876838,
+    5.554990349692095
+   ],
+   "gaugeFutureCrvApy": [
+    2.2219794903546397,
+    5.554948725886599
+   ],
+   "poolUrls": {
+    "swap": [
+     "https://www.curve.finance/dex/ethereum/pools/0xc522A6606BBA746d7960404F22a3DB936B6F4F50",
+     "https://classic.curve.finance/factory-stable-ng-392"
+    ],
+    "deposit": [
+     "https://www.curve.finance/dex/ethereum/pools/0xc522A6606BBA746d7960404F22a3DB936B6F4F50",
+     "https://classic.curve.finance/factory-stable-ng-392/deposit"
+    ],
+    "withdraw": [
+     "https://www.curve.finance/dex/ethereum/pools/0xc522A6606BBA746d7960404F22a3DB936B6F4F50",
+     "https://classic.curve.finance/factory-stable-ng-392/withdraw"
+    ]
+   },
+   "swap": "0xc522a6606bba746d7960404f22a3db936b6f4f50",
+   "swap_token": "0xc522a6606bba746d7960404f22a3db936b6f4f50",
+   "swap_data": {
+    "virtual_price": "1027164724118267990"
+   },
+   "type": "stable",
+   "factory": true
+  },
+  "reUSD+sDOLA (0x48d6…9040)": {
+   "blockchainId": "ethereum",
+   "isPool": true,
+   "name": "reUSD+sDOLA (0x48d6…9040)",
+   "shortName": "reUSD+sDOLA (0x48d6…)",
+   "gauge": "0xcb25249bfa8cdb6012a75070e5c2885151368bef",
+   "gaugeType": "0",
+   "gauge_data": {
+    "inflation_rate": "3080982847903985532",
+    "working_supply": "1401139380638308276847383"
+   },
+   "gauge_controller": {
+    "gauge_relative_weight": "5727017077577663",
+    "gauge_future_relative_weight": "5726965774610627",
+    "get_gauge_weight": "4352708737090211726390400",
+    "inflation_rate": "3080982847903985532"
+   },
+   "side_chain": false,
+   "is_killed": false,
+   "hasNoCrv": false,
+   "lpTokenPrice": 1.0773663890271512,
+   "gaugeCrvApy": [
+    2.5024275249889745,
+    6.256068812472436
+   ],
+   "gaugeFutureCrvApy": [
+    2.5024051080911223,
+    6.256012770227805
+   ],
+   "poolUrls": {
+    "swap": [
+     "https://www.curve.finance/dex/ethereum/pools/0x48d670D189B4b48757992D36897bCa6E3f889040",
+     "https://classic.curve.finance/factory-stable-ng-413"
+    ],
+    "deposit": [
+     "https://www.curve.finance/dex/ethereum/pools/0x48d670D189B4b48757992D36897bCa6E3f889040",
+     "https://classic.curve.finance/factory-stable-ng-413/deposit"
+    ],
+    "withdraw": [
+     "https://www.curve.finance/dex/ethereum/pools/0x48d670D189B4b48757992D36897bCa6E3f889040",
+     "https://classic.curve.finance/factory-stable-ng-413/withdraw"
+    ]
+   },
+   "swap": "0x48d670d189b4b48757992d36897bca6e3f889040",
+   "swap_token": "0x48d670d189b4b48757992d36897bca6e3f889040",
+   "swap_data": {
+    "virtual_price": "1086458642743502880"
+   },
+   "type": "stable",
+   "factory": true
+  },
+  "BOLD+USDC (0xEFc6…4B3E)": {
+   "blockchainId": "ethereum",
+   "isPool": true,
+   "name": "BOLD+USDC (0xEFc6…4B3E)",
+   "shortName": "BOLD+USDC (0xEFc6…)",
+   "gauge": "0x07a01471fa544d9c6531b631e6a96a79a9ad05e9",
+   "gaugeType": "0",
+   "gauge_data": {
+    "inflation_rate": "3080982847903985532",
+    "working_supply": "7901920373584905145277105"
+   },
+   "gauge_controller": {
+    "gauge_relative_weight": "14516235401418107",
+    "gauge_future_relative_weight": "14512451891370592",
+    "get_gauge_weight": "11030007621874591781222400",
+    "inflation_rate": "3080982847903985532"
+   },
+   "side_chain": false,
+   "is_killed": false,
+   "hasNoCrv": false,
+   "lpTokenPrice": 1.0108112505686506,
+   "gaugeCrvApy": [
+    1.198751265169117,
+    2.9968781629227923
+   ],
+   "gaugeFutureCrvApy": [
+    1.1984388227671567,
+    2.996097056917892
+   ],
+   "poolUrls": {
+    "swap": [
+     "https://www.curve.finance/dex/ethereum/pools/0xEFc6516323FbD28e80B85A497B65A86243a54B3E",
+     "https://classic.curve.finance/factory-stable-ng-455"
+    ],
+    "deposit": [
+     "https://www.curve.finance/dex/ethereum/pools/0xEFc6516323FbD28e80B85A497B65A86243a54B3E",
+     "https://classic.curve.finance/factory-stable-ng-455/deposit"
+    ],
+    "withdraw": [
+     "https://www.curve.finance/dex/ethereum/pools/0xEFc6516323FbD28e80B85A497B65A86243a54B3E",
+     "https://classic.curve.finance/factory-stable-ng-455/withdraw"
+    ]
+   },
+   "swap": "0xefc6516323fbd28e80b85a497b65a86243a54b3e",
+   "swap_token": "0xefc6516323fbd28e80b85a497b65a86243a54b3e",
+   "swap_data": {
+    "virtual_price": "1009249641319673427"
+   },
+   "type": "stable",
+   "factory": true
+  },
+  "ETH++WETH (0x2c68…353e)": {
+   "blockchainId": "ethereum",
+   "isPool": true,
+   "name": "ETH++WETH (0x2c68…353e)",
+   "shortName": "ETH++WETH (0x2c68…)",
+   "gauge": "0xad6d1a4b1b2f33712a8b18bedc95c0a1f9832269",
+   "gaugeType": "0",
+   "gauge_data": {
+    "inflation_rate": "3080982847903985532",
+    "working_supply": "3377673383399609955308"
+   },
+   "gauge_controller": {
+    "gauge_relative_weight": "0",
+    "gauge_future_relative_weight": "0",
+    "get_gauge_weight": "0",
+    "inflation_rate": "3080982847903985532"
+   },
+   "side_chain": false,
+   "is_killed": false,
+   "hasNoCrv": false,
+   "lpTokenPrice": 1690.9088225793248,
+   "gaugeCrvApy": [
+    0,
+    0
+   ],
+   "gaugeFutureCrvApy": [
+    0,
+    0
+   ],
+   "poolUrls": {
+    "swap": [
+     "https://www.curve.finance/dex/ethereum/pools/0x2c683fAd51da2cd17793219CC86439C1875c353e",
+     "https://classic.curve.finance/factory-stable-ng-482"
+    ],
+    "deposit": [
+     "https://www.curve.finance/dex/ethereum/pools/0x2c683fAd51da2cd17793219CC86439C1875c353e",
+     "https://classic.curve.finance/factory-stable-ng-482/deposit"
+    ],
+    "withdraw": [
+     "https://www.curve.finance/dex/ethereum/pools/0x2c683fAd51da2cd17793219CC86439C1875c353e",
+     "https://classic.curve.finance/factory-stable-ng-482/withdraw"
+    ]
+   },
+   "swap": "0x2c683fad51da2cd17793219cc86439c1875c353e",
+   "swap_token": "0x2c683fad51da2cd17793219cc86439c1875c353e",
+   "swap_data": {
+    "virtual_price": "1035538761163720701"
+   },
+   "type": "stable",
+   "factory": true
+  },
+  "frxUSD+crvUSD (0x13e1…43e1)": {
+   "blockchainId": "ethereum",
+   "isPool": true,
+   "name": "frxUSD+crvUSD (0x13e1…43e1)",
+   "shortName": "frxUSD+crvUSD (0x13e1…)",
+   "gauge": "0x22804b0f6be741a9fa1bbaecdd6c8d4116e96944",
+   "gaugeType": "0",
+   "gauge_data": {
+    "inflation_rate": "3080982847903985532",
+    "working_supply": "7120511658681555466036401"
+   },
+   "gauge_controller": {
+    "gauge_relative_weight": "29427949661777003",
+    "gauge_future_relative_weight": "29410141200190343",
+    "get_gauge_weight": "22352810126550631052572800",
+    "inflation_rate": "3080982847903985532"
+   },
+   "side_chain": false,
+   "is_killed": false,
+   "hasNoCrv": false,
+   "lpTokenPrice": 1.0035733442484005,
+   "gaugeCrvApy": [
+    2.716298397567538,
+    6.790745993918845
+   ],
+   "gaugeFutureCrvApy": [
+    2.7146546168683403,
+    6.786636542170851
+   ],
+   "poolUrls": {
+    "swap": [
+     "https://www.curve.finance/dex/ethereum/pools/0x13e12BB0E6A2f1A3d6901a59a9d585e89A6243e1",
+     "https://classic.curve.finance/factory-stable-ng-510"
+    ],
+    "deposit": [
+     "https://www.curve.finance/dex/ethereum/pools/0x13e12BB0E6A2f1A3d6901a59a9d585e89A6243e1",
+     "https://classic.curve.finance/factory-stable-ng-510/deposit"
+    ],
+    "withdraw": [
+     "https://www.curve.finance/dex/ethereum/pools/0x13e12BB0E6A2f1A3d6901a59a9d585e89A6243e1",
+     "https://classic.curve.finance/factory-stable-ng-510/withdraw"
+    ]
+   },
+   "swap": "0x13e12bb0e6a2f1a3d6901a59a9d585e89a6243e1",
+   "swap_token": "0x13e12bb0e6a2f1a3d6901a59a9d585e89a6243e1",
+   "swap_data": {
+    "virtual_price": "1006124682179169085"
+   },
+   "type": "stable",
+   "factory": true
+  },
+  "MUSD+crv2pool (0xB557…955f)": {
+   "blockchainId": "ethereum",
+   "isPool": true,
+   "name": "MUSD+crv2pool (0xB557…955f)",
+   "shortName": "MUSD+crv2pool (0xB557…)",
+   "gauge": "0x7d6b0d7e8f5e78c0890f9e512ed70f57fd225cac",
+   "gaugeType": "0",
+   "gauge_data": {
+    "inflation_rate": "3080982847903985532",
+    "working_supply": "1868645229103244687039242"
+   },
+   "gauge_controller": {
+    "gauge_relative_weight": "13833759550136334",
+    "gauge_future_relative_weight": "13595198180299370",
+    "get_gauge_weight": "10332860406501268342224000",
+    "inflation_rate": "3080982847903985532"
+   },
+   "side_chain": false,
+   "is_killed": false,
+   "hasNoCrv": false,
+   "lpTokenPrice": 0.9979050088195205,
+   "gaugeCrvApy": [
+    4.893301282229155,
+    12.233253205572886
+   ],
+   "gaugeFutureCrvApy": [
+    4.808916943128649,
+    12.022292357821623
+   ],
+   "poolUrls": {
+    "swap": [
+     "https://www.curve.finance/dex/ethereum/pools/0xB5571E76693ba60110B5811DD650FFefce1C955f",
+     "https://classic.curve.finance/factory-stable-ng-518"
+    ],
+    "deposit": [
+     "https://www.curve.finance/dex/ethereum/pools/0xB5571E76693ba60110B5811DD650FFefce1C955f",
+     "https://classic.curve.finance/factory-stable-ng-518/deposit"
+    ],
+    "withdraw": [
+     "https://www.curve.finance/dex/ethereum/pools/0xB5571E76693ba60110B5811DD650FFefce1C955f",
+     "https://classic.curve.finance/factory-stable-ng-518/withdraw"
+    ]
+   },
+   "swap": "0xb5571e76693ba60110b5811dd650ffefce1c955f",
+   "swap_token": "0xb5571e76693ba60110b5811dd650ffefce1c955f",
+   "swap_data": {
+    "virtual_price": "1005917666590701635"
+   },
+   "type": "stable",
+   "factory": true
+  },
+  "frxUSD+msUSD (0x9A9e…4d1b)": {
+   "blockchainId": "ethereum",
+   "isPool": true,
+   "name": "frxUSD+msUSD (0x9A9e…4d1b)",
+   "shortName": "frxUSD+msUSD (0x9A9e…)",
+   "gauge": "0x6a253c9fe5aaff662e072aa694ce53b917adb278",
+   "gaugeType": "0",
+   "gauge_data": {
+    "inflation_rate": "3080982847903985532",
+    "working_supply": "6588131422636107496139978"
+   },
+   "gauge_controller": {
+    "gauge_relative_weight": "44344392918577828",
+    "gauge_future_relative_weight": "44339950215950738",
+    "get_gauge_weight": "33700024812918610967385600",
+    "inflation_rate": "3080982847903985532"
+   },
+   "side_chain": false,
+   "is_killed": false,
+   "hasNoCrv": false,
+   "lpTokenPrice": 0.8520988718967529,
+   "gaugeCrvApy": [
+    5.210318376679577,
+    13.025795941698943
+   ],
+   "gaugeFutureCrvApy": [
+    5.20979637392756,
+    13.0244909348189
+   ],
+   "poolUrls": {
+    "swap": [
+     "https://www.curve.finance/dex/ethereum/pools/0x9A9e2e70919c75D80aAaA1D483c46CdBb8ac4d1b",
+     "https://classic.curve.finance/factory-stable-ng-599"
+    ],
+    "deposit": [
+     "https://www.curve.finance/dex/ethereum/pools/0x9A9e2e70919c75D80aAaA1D483c46CdBb8ac4d1b",
+     "https://classic.curve.finance/factory-stable-ng-599/deposit"
+    ],
+    "withdraw": [
+     "https://www.curve.finance/dex/ethereum/pools/0x9A9e2e70919c75D80aAaA1D483c46CdBb8ac4d1b",
+     "https://classic.curve.finance/factory-stable-ng-599/withdraw"
+    ]
+   },
+   "swap": "0x9a9e2e70919c75d80aaaa1d483c46cdbb8ac4d1b",
+   "swap_token": "0x9a9e2e70919c75d80aaaa1d483c46cdbb8ac4d1b",
+   "swap_data": {
+    "virtual_price": "1011477309287696216"
+   },
+   "type": "stable",
+   "factory": true
+  },
+  "pmUSD+crvUSD (0xEcb0…c2cb)": {
+   "blockchainId": "ethereum",
+   "isPool": true,
+   "name": "pmUSD+crvUSD (0xEcb0…c2cb)",
+   "shortName": "pmUSD+crvUSD (0xEcb0…)",
+   "gauge": "0xf3c43e7d722963b9569d1e39873df9e2dfe8c087",
+   "gaugeType": "0",
+   "gauge_data": {
+    "inflation_rate": "3080982847903985532",
+    "working_supply": "2983687322974102572619826"
+   },
+   "gauge_controller": {
+    "gauge_relative_weight": "13883672435539991",
+    "gauge_future_relative_weight": "13883490612594125",
+    "get_gauge_weight": "10551973465365616337155200",
+    "inflation_rate": "3080982847903985532"
+   },
+   "side_chain": false,
+   "is_killed": false,
+   "hasNoCrv": false,
+   "lpTokenPrice": 0.40911217931114857,
+   "gaugeCrvApy": [
+    7.502161917683979,
+    18.755404794209948
+   ],
+   "gaugeFutureCrvApy": [
+    7.502063668089963,
+    18.755159170224907
+   ],
+   "poolUrls": {
+    "swap": [
+     "https://www.curve.finance/dex/ethereum/pools/0xEcb0F0d68C19BdAaDAEbE24f6752A4Db34e2c2cb",
+     "https://classic.curve.finance/factory-stable-ng-652"
+    ],
+    "deposit": [
+     "https://www.curve.finance/dex/ethereum/pools/0xEcb0F0d68C19BdAaDAEbE24f6752A4Db34e2c2cb",
+     "https://classic.curve.finance/factory-stable-ng-652/deposit"
+    ],
+    "withdraw": [
+     "https://www.curve.finance/dex/ethereum/pools/0xEcb0F0d68C19BdAaDAEbE24f6752A4Db34e2c2cb",
+     "https://classic.curve.finance/factory-stable-ng-652/withdraw"
+    ]
+   },
+   "swap": "0xecb0f0d68c19bdaadaebe24f6752a4db34e2c2cb",
+   "swap_token": "0xecb0f0d68c19bdaadaebe24f6752a4db34e2c2cb",
+   "swap_data": {
+    "virtual_price": "1002090243938618568"
+   },
+   "type": "stable",
+   "factory": true
+  },
+  "pmUSD+frxUSD (0xBf50…b900)": {
+   "blockchainId": "ethereum",
+   "isPool": true,
+   "name": "pmUSD+frxUSD (0xBf50…b900)",
+   "shortName": "pmUSD+frxUSD (0xBf50…)",
+   "gauge": "0x81d837437fd18736ffd3b5c9a5a2aa835c7637e7",
+   "gaugeType": "0",
+   "gauge_data": {
+    "inflation_rate": "3080982847903985532",
+    "working_supply": "2887219377145711707009389"
+   },
+   "gauge_controller": {
+    "gauge_relative_weight": "13389604635206736",
+    "gauge_future_relative_weight": "13385269472951184",
+    "get_gauge_weight": "10173306717060434928892800",
+    "inflation_rate": "3080982847903985532"
+   },
+   "side_chain": false,
+   "is_killed": false,
+   "hasNoCrv": false,
+   "lpTokenPrice": 0.4090722775350166,
+   "gaugeCrvApy": [
+    7.477659981028456,
+    18.694149952571138
+   ],
+   "gaugeFutureCrvApy": [
+    7.475238933492492,
+    18.688097333731232
+   ],
+   "poolUrls": {
+    "swap": [
+     "https://www.curve.finance/dex/ethereum/pools/0xBf5047039F2980C21eB5692c790BAd8A9533b900",
+     "https://classic.curve.finance/factory-stable-ng-653"
+    ],
+    "deposit": [
+     "https://www.curve.finance/dex/ethereum/pools/0xBf5047039F2980C21eB5692c790BAd8A9533b900",
+     "https://classic.curve.finance/factory-stable-ng-653/deposit"
+    ],
+    "withdraw": [
+     "https://www.curve.finance/dex/ethereum/pools/0xBf5047039F2980C21eB5692c790BAd8A9533b900",
+     "https://classic.curve.finance/factory-stable-ng-653/withdraw"
+    ]
+   },
+   "swap": "0xbf5047039f2980c21eb5692c790bad8a9533b900",
+   "swap_token": "0xbf5047039f2980c21eb5692c790bad8a9533b900",
+   "swap_data": {
+    "virtual_price": "1001844814576098312"
+   },
+   "type": "stable",
+   "factory": true
+  },
+  "frxUSD+USG (0xEfc0…1195)": {
+   "blockchainId": "ethereum",
+   "isPool": true,
+   "name": "frxUSD+USG (0xEfc0…1195)",
+   "shortName": "frxUSD+USG (0xEfc0…)",
+   "gauge": "0x39b1df92f9485a73cadf4846abde59eac0901a94",
+   "gaugeType": "0",
+   "gauge_data": {
+    "inflation_rate": "3080982847903985532",
+    "working_supply": "847403158410045841530919"
+   },
+   "gauge_controller": {
+    "gauge_relative_weight": "9033137843704240",
+    "gauge_future_relative_weight": "9033085189795451",
+    "get_gauge_weight": "6865483464701879850201600",
+    "inflation_rate": "3080982847903985532"
+   },
+   "side_chain": false,
+   "is_killed": false,
+   "hasNoCrv": false,
+   "lpTokenPrice": 0.9982922041571197,
+   "gaugeCrvApy": [
+    7.043178122914195,
+    17.60794530728549
+   ],
+   "gaugeFutureCrvApy": [
+    7.043137068425172,
+    17.60784267106293
+   ],
+   "poolUrls": {
+    "swap": [
+     "https://www.curve.finance/dex/ethereum/pools/0xEfc056790bb19702b2164ec6Ea6bA3AE01d81195",
+     "https://classic.curve.finance/factory-stable-ng-705"
+    ],
+    "deposit": [
+     "https://www.curve.finance/dex/ethereum/pools/0xEfc056790bb19702b2164ec6Ea6bA3AE01d81195",
+     "https://classic.curve.finance/factory-stable-ng-705/deposit"
+    ],
+    "withdraw": [
+     "https://www.curve.finance/dex/ethereum/pools/0xEfc056790bb19702b2164ec6Ea6bA3AE01d81195",
+     "https://classic.curve.finance/factory-stable-ng-705/withdraw"
+    ]
+   },
+   "swap": "0xefc056790bb19702b2164ec6ea6ba3ae01d81195",
+   "swap_token": "0xefc056790bb19702b2164ec6ea6ba3ae01d81195",
+   "swap_data": {
+    "virtual_price": "1002791136814292997"
+   },
+   "type": "stable",
+   "factory": true
+  },
+  "frxUSD+sDOLA (0x9D8A…4383)": {
+   "blockchainId": "ethereum",
+   "isPool": true,
+   "name": "frxUSD+sDOLA (0x9D8A…4383)",
+   "shortName": "frxUSD+sDOLA (0x9D8A…)",
+   "gauge": "0xbd6d1a33a6fa37379ecc89b6cff7c7d7f8c305ec",
+   "gaugeType": "0",
+   "gauge_data": {
+    "inflation_rate": "3080982847903985532",
+    "working_supply": "269828428366375009143711"
+   },
+   "gauge_controller": {
+    "gauge_relative_weight": "0",
+    "gauge_future_relative_weight": "0",
+    "get_gauge_weight": "0",
+    "inflation_rate": "3080982847903985532"
+   },
+   "side_chain": false,
+   "is_killed": false,
+   "hasNoCrv": false,
+   "lpTokenPrice": 1.0387614925223092,
+   "gaugeCrvApy": [
+    0,
+    0
+   ],
+   "gaugeFutureCrvApy": [
+    0,
+    0
+   ],
+   "poolUrls": {
+    "swap": [
+     "https://www.curve.finance/dex/ethereum/pools/0x9D8AFD5Ce19A3b948049468188f1De13951A4383",
+     "https://classic.curve.finance/factory-stable-ng-786"
+    ],
+    "deposit": [
+     "https://www.curve.finance/dex/ethereum/pools/0x9D8AFD5Ce19A3b948049468188f1De13951A4383",
+     "https://classic.curve.finance/factory-stable-ng-786/deposit"
+    ],
+    "withdraw": [
+     "https://www.curve.finance/dex/ethereum/pools/0x9D8AFD5Ce19A3b948049468188f1De13951A4383",
+     "https://classic.curve.finance/factory-stable-ng-786/withdraw"
+    ]
+   },
+   "swap": "0x9d8afd5ce19a3b948049468188f1de13951a4383",
+   "swap_token": "0x9d8afd5ce19a3b948049468188f1de13951a4383",
+   "swap_data": {
+    "virtual_price": "1042272269826193782"
+   },
+   "type": "stable",
+   "factory": true
+  },
+  "evaUSDT+evaUSDC (0x3C09…1c21)": {
+   "blockchainId": "ethereum",
+   "isPool": true,
+   "name": "evaUSDT+evaUSDC (0x3C09…1c21)",
+   "shortName": "evaUSDT+evaUSDC (0x3C09…)",
+   "gauge": "0xbe6228125448e40f5dcbb2dbdf7ff3f5721000b4",
+   "gaugeType": "0",
+   "gauge_data": {
+    "inflation_rate": "3080982847903985532",
+    "working_supply": "2861732415085708345670410"
+   },
+   "gauge_controller": {
+    "gauge_relative_weight": "758385681190016",
+    "gauge_future_relative_weight": "757773052890351",
+    "get_gauge_weight": "575935934988472905369600",
+    "inflation_rate": "3080982847903985532"
+   },
+   "side_chain": false,
+   "is_killed": false,
+   "hasNoCrv": false,
+   "lpTokenPrice": 0.997259972727252,
+   "gaugeCrvApy": [
+    0.17527924997219033,
+    0.43819812493047583
+   ],
+   "gaugeFutureCrvApy": [
+    0.1751376583895163,
+    0.4378441459737908
+   ],
+   "poolUrls": {
+    "swap": [
+     "https://www.curve.finance/dex/ethereum/pools/0x3C0965582dB7A0F660D491aA6174B9438f911c21",
+     "https://classic.curve.finance/factory-stable-ng-794"
+    ],
+    "deposit": [
+     "https://www.curve.finance/dex/ethereum/pools/0x3C0965582dB7A0F660D491aA6174B9438f911c21",
+     "https://classic.curve.finance/factory-stable-ng-794/deposit"
+    ],
+    "withdraw": [
+     "https://www.curve.finance/dex/ethereum/pools/0x3C0965582dB7A0F660D491aA6174B9438f911c21",
+     "https://classic.curve.finance/factory-stable-ng-794/withdraw"
+    ]
+   },
+   "swap": "0x3c0965582db7a0f660d491aa6174b9438f911c21",
+   "swap_token": "0x3c0965582db7a0f660d491aa6174b9438f911c21",
+   "swap_data": {
+    "virtual_price": "1000082887588288498"
+   },
+   "type": "stable",
+   "factory": true
+  },
+  "frxUSD+DUSD (0x104d…932A)": {
+   "blockchainId": "ethereum",
+   "isPool": true,
+   "name": "frxUSD+DUSD (0x104d…932A)",
+   "shortName": "frxUSD+DUSD (0x104d…)",
+   "gauge": "0xa41eb3062fd68b6fa9f11439c86503913806761d",
+   "gaugeType": "0",
+   "gauge_data": {
+    "inflation_rate": "3080982847903985532",
+    "working_supply": "3000572859796444023060412"
+   },
+   "gauge_controller": {
+    "gauge_relative_weight": "8094168538539921",
+    "gauge_future_relative_weight": "8094098970626398",
+    "get_gauge_weight": "6151818728253838966905600",
+    "inflation_rate": "3080982847903985532"
+   },
+   "side_chain": false,
+   "is_killed": false,
+   "hasNoCrv": false,
+   "lpTokenPrice": 1.0001762082872165,
+   "gaugeCrvApy": [
+    1.7789729282366735,
+    4.447432320591684
+   ],
+   "gaugeFutureCrvApy": [
+    1.7789576382863541,
+    4.447394095715885
+   ],
+   "poolUrls": {
+    "swap": [
+     "https://www.curve.finance/dex/ethereum/pools/0x104d6a1b97A6CEf88D905d7b865A378d90be932A",
+     "https://classic.curve.finance/factory-stable-ng-838"
+    ],
+    "deposit": [
+     "https://www.curve.finance/dex/ethereum/pools/0x104d6a1b97A6CEf88D905d7b865A378d90be932A",
+     "https://classic.curve.finance/factory-stable-ng-838/deposit"
+    ],
+    "withdraw": [
+     "https://www.curve.finance/dex/ethereum/pools/0x104d6a1b97A6CEf88D905d7b865A378d90be932A",
+     "https://classic.curve.finance/factory-stable-ng-838/withdraw"
+    ]
+   },
+   "swap": "0x104d6a1b97a6cef88d905d7b865a378d90be932a",
+   "swap_token": "0x104d6a1b97a6cef88d905d7b865a378d90be932a",
+   "swap_data": {
+    "virtual_price": "1000207658424065190"
+   },
+   "type": "stable",
+   "factory": true
+  },
+  "frxUSD+USD3 (0x7BA8…4568)": {
+   "blockchainId": "ethereum",
+   "isPool": true,
+   "name": "frxUSD+USD3 (0x7BA8…4568)",
+   "shortName": "frxUSD+USD3 (0x7BA8…)",
+   "gauge": "0xe73d3f4e660830e7ed4650f881fd7e55350f66f9",
+   "gaugeType": "0",
+   "gauge_data": {
+    "inflation_rate": "3080982847903985532",
+    "working_supply": "1284010174924080003192246"
+   },
+   "gauge_controller": {
+    "gauge_relative_weight": "10824861327921904",
+    "gauge_future_relative_weight": "10825276132840068",
+    "get_gauge_weight": "8227615784561015810284800",
+    "inflation_rate": "3080982847903985532"
+   },
+   "side_chain": false,
+   "is_killed": false,
+   "hasNoCrv": false,
+   "lpTokenPrice": 1.0086002904600366,
+   "gaugeCrvApy": [
+    5.513312123542272,
+    13.78328030885568
+   ],
+   "gaugeFutureCrvApy": [
+    5.513523391743774,
+    13.783808479359434
+   ],
+   "poolUrls": {
+    "swap": [
+     "https://www.curve.finance/dex/ethereum/pools/0x7BA89Bc658c07569cfa6d7947adAA80181a24568",
+     "https://classic.curve.finance/factory-stable-ng-906"
+    ],
+    "deposit": [
+     "https://www.curve.finance/dex/ethereum/pools/0x7BA89Bc658c07569cfa6d7947adAA80181a24568",
+     "https://classic.curve.finance/factory-stable-ng-906/deposit"
+    ],
+    "withdraw": [
+     "https://www.curve.finance/dex/ethereum/pools/0x7BA89Bc658c07569cfa6d7947adAA80181a24568",
+     "https://classic.curve.finance/factory-stable-ng-906/withdraw"
+    ]
+   },
+   "swap": "0x7ba89bc658c07569cfa6d7947adaa80181a24568",
+   "swap_token": "0x7ba89bc658c07569cfa6d7947adaa80181a24568",
+   "swap_data": {
+    "virtual_price": "1017694101342659180"
+   },
+   "type": "stable",
+   "factory": true
+  },
+  "VUSD+crvUSD (0xAFbA…7F3d)": {
+   "blockchainId": "ethereum",
+   "isPool": true,
+   "name": "VUSD+crvUSD (0xAFbA…7F3d)",
+   "shortName": "VUSD+crvUSD (0xAFbA…)",
+   "gauge": "0x737e7700e03a8c451c9b72103554a40760f1b57a",
+   "gaugeType": "0",
+   "gauge_data": {
+    "inflation_rate": "3080982847903985532",
+    "working_supply": "294038914732258832278689"
+   },
+   "gauge_controller": {
+    "gauge_relative_weight": "4370768523920622",
+    "gauge_future_relative_weight": "4370297459724593",
+    "get_gauge_weight": "3321589945754430556819200",
+    "inflation_rate": "3080982847903985532"
+   },
+   "side_chain": false,
+   "is_killed": false,
+   "hasNoCrv": false,
+   "lpTokenPrice": 0.9980703430888783,
+   "gaugeCrvApy": [
+    9.823576624654333,
+    24.558941561635834
+   ],
+   "gaugeFutureCrvApy": [
+    9.82251787830355,
+    24.556294695758876
+   ],
+   "poolUrls": {
+    "swap": [
+     "https://www.curve.finance/dex/ethereum/pools/0xAFbA5800252530CE71b03Ba2BCa2Dd5aE44a7F3d",
+     "https://classic.curve.finance/factory-stable-ng-745"
+    ],
+    "deposit": [
+     "https://www.curve.finance/dex/ethereum/pools/0xAFbA5800252530CE71b03Ba2BCa2Dd5aE44a7F3d",
+     "https://classic.curve.finance/factory-stable-ng-745/deposit"
+    ],
+    "withdraw": [
+     "https://www.curve.finance/dex/ethereum/pools/0xAFbA5800252530CE71b03Ba2BCa2Dd5aE44a7F3d",
+     "https://classic.curve.finance/factory-stable-ng-745/withdraw"
+    ]
+   },
+   "swap": "0xafba5800252530ce71b03ba2bca2dd5ae44a7f3d",
+   "swap_token": "0xafba5800252530ce71b03ba2bca2dd5ae44a7f3d",
+   "swap_data": {
+    "virtual_price": "1000558470207297827"
+   },
+   "type": "stable",
+   "factory": true
+  },
+  "sUSG+reUSD (0xC6ac…B6D8)": {
+   "blockchainId": "ethereum",
+   "isPool": true,
+   "name": "sUSG+reUSD (0xC6ac…B6D8)",
+   "shortName": "sUSG+reUSD (0xC6ac…)",
+   "gauge": "0xc58fb163359b8e53c628868ba6c9335d1a6fd16b",
+   "gaugeType": "0",
+   "gauge_data": {
+    "inflation_rate": "3080982847903985532",
+    "working_supply": "826186682933286381682965"
+   },
+   "gauge_controller": {
+    "gauge_relative_weight": "3749328169350634",
+    "gauge_future_relative_weight": "3749255817985537",
+    "get_gauge_weight": "2849575010362534386576000",
+    "inflation_rate": "3080982847903985532"
+   },
+   "side_chain": false,
+   "is_killed": false,
+   "hasNoCrv": false,
+   "lpTokenPrice": 1.0436420312683796,
+   "gaugeCrvApy": [
+    2.8681475881109346,
+    7.1703689702773366
+   ],
+   "gaugeFutureCrvApy": [
+    2.8680922410236898,
+    7.170230602559224
+   ],
+   "poolUrls": {
+    "swap": [
+     "https://www.curve.finance/dex/ethereum/pools/0xC6ac08424eE6D1373F03611b96f5Da849594B6D8",
+     "https://classic.curve.finance/factory-stable-ng-909"
+    ],
+    "deposit": [
+     "https://www.curve.finance/dex/ethereum/pools/0xC6ac08424eE6D1373F03611b96f5Da849594B6D8",
+     "https://classic.curve.finance/factory-stable-ng-909/deposit"
+    ],
+    "withdraw": [
+     "https://www.curve.finance/dex/ethereum/pools/0xC6ac08424eE6D1373F03611b96f5Da849594B6D8",
+     "https://classic.curve.finance/factory-stable-ng-909/withdraw"
+    ]
+   },
+   "swap": "0xc6ac08424ee6d1373f03611b96f5da849594b6d8",
+   "swap_token": "0xc6ac08424ee6d1373f03611b96f5da849594b6d8",
+   "swap_data": {
+    "virtual_price": "1047942869133041129"
+   },
+   "type": "stable",
+   "factory": true
+  },
+  "Lending: Borrow crvUSD (sfrxUSD collateral) (0x3Da0…300a)": {
+   "blockchainId": "ethereum",
+   "isPool": false,
+   "name": "Lending: Borrow crvUSD (sfrxUSD collateral) (0x3Da0…300a)",
+   "shortName": "lend-crvUSD(sfrxUSD) (0x3Da0…)",
+   "gauge": "0x6b3a14e237a70c7703a4ac4590c2c254065fb8dd",
+   "gaugeType": "0",
+   "gauge_data": {
+    "inflation_rate": "3080982847903985532",
+    "working_supply": "8356061094456412750144751647"
+   },
+   "gauge_controller": {
+    "gauge_relative_weight": "5340962636872613",
+    "gauge_future_relative_weight": "5340916788527144",
+    "get_gauge_weight": "4059297031694671951430400",
+    "inflation_rate": "3080982847903985532"
+   },
+   "side_chain": false,
+   "is_killed": false,
+   "hasNoCrv": false,
+   "lpTokenPrice": 0.00100966603835823,
+   "gaugeCrvApy": [
+    0.4175591234544973,
+    1.0438978086362432
+   ],
+   "gaugeFutureCrvApy": [
+    0.41755553900797565,
+    1.043888847519939
+   ],
+   "lendingVaultAddress": "0x3Da0F110079012387F47C6Fc6e878F10262E300a",
+   "lendingVaultUrls": {
+    "deposit": "https://www.curve.finance/lend/ethereum/markets/0x3cD4d86a2c65e57ce4b4121b67E2D2224BA41bbe/vault",
+    "withdraw": "https://www.curve.finance/lend/ethereum/markets/0x3cD4d86a2c65e57ce4b4121b67E2D2224BA41bbe/vault",
+    "borrow": "https://www.curve.finance/lend/ethereum/markets/0x3cD4d86a2c65e57ce4b4121b67E2D2224BA41bbe"
+   }
+  },
+  "Lending: Borrow crvUSD (reusdsfrx collateral) (0xFe33…CA40)": {
+   "blockchainId": "ethereum",
+   "isPool": false,
+   "name": "Lending: Borrow crvUSD (reusdsfrx collateral) (0xFe33…CA40)",
+   "shortName": "lend-crvUSD(reusdsfrx) (0xFe33…)",
+   "gauge": "0x36935206c00cf46f3ce60643034a025557aa5e8e",
+   "gaugeType": "0",
+   "gauge_data": {
+    "inflation_rate": "3080982847903985532",
+    "working_supply": "662115918189432064529506126"
+   },
+   "gauge_controller": {
+    "gauge_relative_weight": "6157721750704425",
+    "gauge_future_relative_weight": "6157060125849597",
+    "get_gauge_weight": "4679596571606438221756800",
+    "inflation_rate": "3080982847903985532"
+   },
+   "side_chain": false,
+   "is_killed": false,
+   "hasNoCrv": false,
+   "lpTokenPrice": 0.001004164673944987,
+   "gaugeCrvApy": [
+    6.108841890262786,
+    15.272104725656966
+   ],
+   "gaugeFutureCrvApy": [
+    6.10818551737157,
+    15.270463793428926
+   ],
+   "lendingVaultAddress": "0xFe33BB533bb51E8b36a3AFd160bdC4F80ADcCA40",
+   "lendingVaultUrls": {
+    "deposit": "https://www.curve.finance/lend/ethereum/markets/0x4922995d8CbF9e1f368B2EE521bD2fa2F49eADb1/vault",
+    "withdraw": "https://www.curve.finance/lend/ethereum/markets/0x4922995d8CbF9e1f368B2EE521bD2fa2F49eADb1/vault",
+    "borrow": "https://www.curve.finance/lend/ethereum/markets/0x4922995d8CbF9e1f368B2EE521bD2fa2F49eADb1"
+   }
+  },
+  "sDUSD+frxUSD (0x6cfD…0578)": {
+   "blockchainId": "ethereum",
+   "isPool": true,
+   "name": "sDUSD+frxUSD (0x6cfD…0578)",
+   "shortName": "sDUSD+frxUSD (0x6cfD…)",
+   "gauge": "0xf56e9e4351ee8c67176e37aaf7bc4da174f8a633",
+   "gaugeType": "0",
+   "gauge_data": {
+    "inflation_rate": "3080982847903985532",
+    "working_supply": "269241047408259682399677"
+   },
+   "gauge_controller": {
+    "gauge_relative_weight": "132857599035",
+    "gauge_future_relative_weight": "132770997414",
+    "get_gauge_weight": "100910936650335033600",
+    "inflation_rate": "3080982847903985532"
+   },
+   "side_chain": false,
+   "is_killed": false,
+   "hasNoCrv": false,
+   "lpTokenPrice": 0.9996471779248951,
+   "gaugeCrvApy": [
+    0.00032559383750410827,
+    0.0008139845937602707
+   ],
+   "gaugeFutureCrvApy": [
+    0.00032538160309433225,
+    0.0008134540077358307
+   ],
+   "poolUrls": {
+    "swap": [
+     "https://www.curve.finance/dex/ethereum/pools/0x6cfD300bF4e3F879ba0C33c800eaA0B54f310578",
+     "https://classic.curve.finance/factory-stable-ng-1069"
+    ],
+    "deposit": [
+     "https://www.curve.finance/dex/ethereum/pools/0x6cfD300bF4e3F879ba0C33c800eaA0B54f310578",
+     "https://classic.curve.finance/factory-stable-ng-1069/deposit"
+    ],
+    "withdraw": [
+     "https://www.curve.finance/dex/ethereum/pools/0x6cfD300bF4e3F879ba0C33c800eaA0B54f310578",
+     "https://classic.curve.finance/factory-stable-ng-1069/withdraw"
+    ]
+   },
+   "swap": "0x6cfd300bf4e3f879ba0c33c800eaa0b54f310578",
+   "swap_token": "0x6cfd300bf4e3f879ba0c33c800eaa0b54f310578",
+   "swap_data": {
+    "virtual_price": "1000495577595778053"
+   },
+   "type": "stable",
+   "factory": true
+  },
+  "DOLA+SwanUSD (0x123B…294b)": {
+   "blockchainId": "ethereum",
+   "isPool": true,
+   "name": "DOLA+SwanUSD (0x123B…294b)",
+   "shortName": "DOLA+SwanUSD (0x123B…)",
+   "gauge": "0x9d81d64a0e17d02ea8fd962fa13f4b89146d9a43",
+   "gaugeType": "0",
+   "gauge_data": {
+    "inflation_rate": "3080982847903985532",
+    "working_supply": "1494842052840318301675087"
+   },
+   "gauge_controller": {
+    "gauge_relative_weight": "14866601699754572",
+    "gauge_future_relative_weight": "14866474081101585",
+    "get_gauge_weight": "11299077761109127264598400",
+    "inflation_rate": "3080982847903985532"
+   },
+   "side_chain": false,
+   "is_killed": false,
+   "hasNoCrv": false,
+   "lpTokenPrice": 0.9969948201013821,
+   "gaugeCrvApy": [
+    6.579627235889124,
+    16.449068089722807
+   ],
+   "gaugeFutureCrvApy": [
+    6.579570754711921,
+    16.4489268867798
+   ],
+   "poolUrls": {
+    "swap": [
+     "https://www.curve.finance/dex/ethereum/pools/0x123B0134930BD5cF8f26b3E3c621acbc791A294b",
+     "https://classic.curve.finance/factory-stable-ng-1083"
+    ],
+    "deposit": [
+     "https://www.curve.finance/dex/ethereum/pools/0x123B0134930BD5cF8f26b3E3c621acbc791A294b",
+     "https://classic.curve.finance/factory-stable-ng-1083/deposit"
+    ],
+    "withdraw": [
+     "https://www.curve.finance/dex/ethereum/pools/0x123B0134930BD5cF8f26b3E3c621acbc791A294b",
+     "https://classic.curve.finance/factory-stable-ng-1083/withdraw"
+    ]
+   },
+   "swap": "0x123b0134930bd5cf8f26b3e3c621acbc791a294b",
+   "swap_token": "0x123b0134930bd5cf8f26b3e3c621acbc791a294b",
+   "swap_data": {
+    "virtual_price": "1000095894316725909"
+   },
+   "type": "stable",
+   "factory": true
+  }
+ },
+ "generatedTimeMs": 1796059621018
+}
