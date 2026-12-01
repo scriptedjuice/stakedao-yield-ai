@@ -325,3 +325,27 @@ test('proposal message states gain for the configured horizon', async () => {
   assert.doesNotMatch(text, /за 30 дн\./);
   db.close();
 });
+
+test('signing page: https link → "Выполнить" url button (browser wallet), StakeDao link stays as an alternative', async () => {
+  const db = openDb(':memory:');
+  const n = await withProposal(db);
+  const url = `https://bot.example/app?p=${n.p.id}&t=abc`;
+  const { keyboard, text } = formatProposal(n.p, { ...n.ctx, executeUrl: url });
+  const buttons = keyboard.inline_keyboard.flat();
+  const exec = buttons.find((b) => /Выполнить/.test(b.text));
+  assert.equal(exec.url, url);
+  assert.ok(!exec.web_app, 'opens in the browser, not as a Telegram Mini App');
+  assert.ok(buttons.some((b) => /StakeDao/.test(b.text)));
+  assert.doesNotMatch(text, /<code>https/);
+  db.close();
+});
+
+test('signing page on localhost: Telegram rejects such buttons, so the link goes into the text', async () => {
+  const db = openDb(':memory:');
+  const n = await withProposal(db);
+  const url = `http://localhost:8080/app?p=${n.p.id}&t=abc`;
+  const { keyboard, text } = formatProposal(n.p, { ...n.ctx, executeUrl: url });
+  assert.ok(!keyboard.inline_keyboard.flat().some((b) => b.url === url));
+  assert.match(text, /Подписать в браузере с кошельком: <code>http:\/\/localhost:8080\/app\?p=\d+&amp;t=abc<\/code>/);
+  db.close();
+});

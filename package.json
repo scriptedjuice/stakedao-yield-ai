@@ -16,7 +16,6 @@
     "coverage": "c8 --include=src npm test",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "build:webapp": "vite build webapp",
     "fixtures:record": "node scripts/record-fixtures.js"
   },
   "dependencies": {

@@ -17,12 +17,16 @@ import { refreshProposal } from './pipeline/refresh.js';
 import { sendEpochReport } from './pipeline/epoch.js';
 import { createScheduler, needsCycleOnStart } from './scheduler/index.js';
 import { buildServer } from './web/server.js';
+import { issueLink } from './web/auth.js';
+import { walletsRepo } from './db/wallets.js';
+import { positionsRepo } from './db/positions.js';
 import { createBot } from './bot/index.js';
 import { createNotifier } from './bot/alerts.js';
 import { createOwners } from './bot/owners.js';
 import { createChainClient } from './chain/client.js';
 import { scanPositions, sharesToAssets } from './chain/positions.js';
 import { currentGasPrice } from './chain/gas.js';
+import { erc20Allowance } from './chain/allowance.js';
 import { quoteSwitch } from './sources/enso.js';
 import { createEnsoBudget } from './sources/enso-budget.js';
 import { createOpenRouter } from './research/openrouter.js';
@@ -132,7 +136,57 @@ async function main() {
 
   const scheduler = createScheduler({ cfg, log, runCycle: cycleAndProposals });
 
-  const server = buildServer({ runs });
+  // данные пулов для пересчёта: цикл не старше 2 ч, иначе новый сбор
+  const freshCycle = async () => {
+    if (!lastCycle || Date.now() - lastCycle.at > 2 * 3600_000) {
+      const c = await runCycle({ db, http, cfg, settings: settings.all(), kind: 'manual', log });
+      lastCycle = c.status === 'complete' ? { ...c, at: Date.now() } : null;
+    }
+    return lastCycle;
+  };
+  // страница подписи (US4): открывается в браузере с кошельком-расширением; адрес — PUBLIC_BASE_URL (туннель) или localhost
+  const baseUrl = env.PUBLIC_BASE_URL || `http://localhost:${env.PORT}`;
+  const vaultName = (a) => lastCycle?.rows.find((r) => r.vault.address === a)?.vault.name ?? a;
+  const server = buildServer({
+    runs,
+    signing: {
+      db,
+      log,
+      refresh: async (id, o) =>
+        refreshProposal({
+          db,
+          settings: settings.all(),
+          cycle: await freshCycle(),
+          proposalId: id,
+          deps: { ...chainDeps(), quote: budget.allowManual() ? chainDeps().quote : undefined },
+          ...o,
+        }),
+      allowance: (token, owner, spender) => erc20Allowance(chain, token, owner, spender),
+      waitReceipt: (hash) =>
+        chain.waitForTransactionReceipt({ hash: /** @type {`0x${string}`} */ (hash), timeout: 30 * 60_000 }),
+      chatOf: (wallet) => walletsRepo(db).active().find((w) => w.address === wallet)?.chat_id,
+      onSettled: async ({ proposal, status, hash, chatId }) => {
+        let got = '';
+        if (status === 'executed' && lastCycle) {
+          const to = lastCycle.rows.find((r) => r.vault.address === proposal.to_vault);
+          const pos = positionsRepo(db).get(proposal.position_id);
+          const found = to ? await scanPositions(chain, [pos.wallet], [to.vault]).catch(() => []) : [];
+          const v = found.find((x) => x.vault === proposal.to_vault)?.valueUsd;
+          if (v) got = ` Сейчас в ${vaultName(proposal.to_vault)}: $${v.toFixed(2)}.`;
+        }
+        const from = vaultName(proposal.from_vault);
+        const to = vaultName(proposal.to_vault);
+        await notifier?.alert({
+          kind: status,
+          chatId,
+          text:
+            status === 'executed'
+              ? `✅ Переход ${from} → ${to} выполнен (предложение #${proposal.id}).${got}\nhttps://etherscan.io/tx/${hash}`
+              : `❌ Транзакция перехода #${proposal.id} не прошла — средства на месте, потрачен только газ.\nhttps://etherscan.io/tx/${hash}`,
+        });
+      },
+    },
+  });
   await server.listen({ port: env.PORT, host: '0.0.0.0' });
   log.info({ port: env.PORT }, 'HTTP запущен');
 
@@ -149,14 +203,10 @@ async function main() {
     positionUsd: cfg.universe.position_usd,
     // кнопка «🔄»: свежие баланс, котировка Enso и газ; данные пулов — из цикла не старше 2 ч, иначе новый сбор
     refreshProposal: async (id) => {
-      if (!lastCycle || Date.now() - lastCycle.at > 2 * 3600_000) {
-        const c = await runCycle({ db, http, cfg, settings: settings.all(), kind: 'manual', log });
-        lastCycle = c.status === 'complete' ? { ...c, at: Date.now() } : null;
-      }
       return refreshProposal({
         db,
         settings: settings.all(),
-        cycle: lastCycle,
+        cycle: await freshCycle(),
         proposalId: id,
         deps: { ...chainDeps(), quote: budget.allowManual() ? chainDeps().quote : undefined },
       });
@@ -167,8 +217,8 @@ async function main() {
     settingsRepo: settings,
     allowedChatIds: () => owners.ids(),
     log,
-    // кнопка «Выполнить» появится с US4 (страница подписи)
-    executeUrl: () => null,
+    // кнопка «Выполнить»: ссылка на страницу подписи (в БД — только хеш токена)
+    executeUrl: (p) => issueLink(db, p.id, baseUrl),
   });
   await bot.api.setMyCommands([
     { command: 'top', description: 'Лучшие стейбл-волты с учётом риска' },

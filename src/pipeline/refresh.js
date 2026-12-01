@@ -22,7 +22,7 @@ const STATUS_RU = {
  * @param {{ db:any, settings:any, cycle:{ runId:number, rows:any[], prices?:{eth:number} }|null, proposalId:number,
  *           deps:{ scanPositions:Function, quote?:Function, sharesToAssets?:Function, gasPriceWei?:() => Promise<bigint>, now?:() => number } }} p
  */
-export async function refreshProposal({ db, settings, cycle, proposalId, deps }) {
+export async function refreshProposal({ db, settings, cycle, proposalId, deps, effort = 'light' }) {
   const now = deps.now ?? (() => Math.floor(Date.now() / 1000));
   const prRepo = proposalsRepo(db);
   const p = prRepo.get(proposalId);
@@ -70,8 +70,8 @@ export async function refreshProposal({ db, settings, cycle, proposalId, deps })
     gasPrice,
     ethUsd: cycle.prices?.eth ?? 0,
     now,
-    // light: ~220 кредитов против 599 у точной котировки (2026-12-01), маршрут тот же; точная — на странице подписи (US4)
-    effort: 'light',
+    // light: ~220 кредитов против 599 у точной котировки (2026-12-01), маршрут тот же; точная (effort: null) — на странице подписи (US4)
+    effort,
   });
   const quote = quotesRepo(db).get(r.quoteId);
   if (r.ev?.pass) {

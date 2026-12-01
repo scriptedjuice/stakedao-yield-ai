@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>StakeDao Yield — подпись перехода</title>
+    <link rel="stylesheet" href="/app/style.css" />
+  </head>
+  <body>
+    <main>
+      <h1 id="title">Переход между волтами</h1>
+      <p id="status" class="muted">Загрузка предложения…</p>
+
+      <section id="proposal" hidden>
+        <dl class="grid">
+          <dt>Откуда</dt><dd id="from"></dd>
+          <dt>Куда</dt><dd id="to"></dd>
+          <dt>Сумма</dt><dd id="value"></dd>
+          <dt>Окупаемость</dt><dd id="payback"></dd>
+          <dt>Выгода</dt><dd id="gain"></dd>
+          <dt>Кошелёк</dt><dd id="wallet" class="mono"></dd>
+        </dl>
+        <div id="research" class="note" hidden></div>
+      </section>
+
+      <section id="quote" hidden>
+        <h2>Свежая котировка Enso</h2>
+        <dl class="grid">
+          <dt>Получите</dt><dd id="q-out"></dd>
+          <dt>Минимум</dt><dd id="q-min"></dd>
+          <dt>Price impact</dt><dd id="q-impact"></dd>
+          <dt>Газ</dt><dd id="q-gas"></dd>
+          <dt>Шаги</dt><dd id="q-steps"></dd>
+        </dl>
+        <ul id="warnings" class="warn"></ul>
+      </section>
+
+      <div class="actions">
+        <button id="connect" hidden>Подключить кошелёк</button>
+        <button id="requote" hidden>Обновить котировку</button>
+        <button id="sign" class="primary" hidden>Подписать в кошельке</button>
+        <button id="reject" class="ghost" hidden>Отклонить</button>
+      </div>
+      <ol id="log" class="log"></ol>
+
+      <p class="muted small">
+        Подпись и отправка — только в вашем кошельке; сервер ключей не хранит. approve — ровно на сумму свопа.
+        Аналитика, не инвестиционный совет.
+      </p>
+    </main>
+    <script type="module" src="/app/app.js"></script>
+  </body>
+</html>

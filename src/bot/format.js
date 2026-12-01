@@ -272,25 +272,27 @@ export function formatProposal(p, ctx) {
       '',
       `⚠️ Ресерч не выполнен — предложение не проверено по новостям${ctx.research?.summary ? ` (${esc(ctx.research.summary)})` : ''}.`,
     );
+  // страница подписи (US4): открывается в браузере с кошельком-расширением. Telegram принимает в кнопках только
+  // публичные https-адреса — для локального запуска (http://localhost) ссылка идёт текстом
+  const httpsLink = !!ctx.executeUrl && ctx.executeUrl.startsWith('https://');
+  if (ctx.executeUrl && !httpsLink)
+    lines.push('', `✅ Подписать в браузере с кошельком: <code>${esc(ctx.executeUrl)}</code>`);
   lines.push('', `Данные: ${isoUtc(ctx.cycleFinishedAt)}. ${DISCLAIMER}`);
 
+  const stakedao = {
+    text: '↗ Перейти в StakeDao',
+    url: `https://app.stakedao.org/strategies/curve/1/${p.to_vault}`,
+  };
   const row = [];
-  if (ctx.executeUrl) row.push({ text: '✅ Выполнить', web_app: { url: ctx.executeUrl } });
-  // пока нет своей страницы подписи (US4) — страница целевого волта: StakeDao строит маршрут через Enso, кошелёк
-  // (Rabby/MetaMask) показывает симуляцию; переход бот обнаружит сам (src/pipeline/reconcile.js)
-  else
-    row.push({
-      text: '↗ Перейти в StakeDao',
-      url: `https://app.stakedao.org/strategies/curve/1/${p.to_vault}`,
-    });
+  // без своей страницы — страница целевого волта: StakeDao строит маршрут через Enso, переход бот обнаружит сам
+  row.push(httpsLink ? { text: '✅ Выполнить', url: /** @type {string} */ (ctx.executeUrl) } : stakedao);
   row.push(
     { text: '✖ Отклонить', callback_data: `reject:${p.id}` },
     { text: 'ℹ️ Детали', callback_data: `details:${p.id}` },
   );
-  return {
-    text: lines.join('\n'),
-    keyboard: { inline_keyboard: [row, [{ text: '🔄 Обновить', callback_data: `refresh:${p.id}` }]] },
-  };
+  const second = [{ text: '🔄 Обновить', callback_data: `refresh:${p.id}` }];
+  if (httpsLink) second.push(stakedao);
+  return { text: lines.join('\n'), keyboard: { inline_keyboard: [row, second] } };
 }
 
 const ACTIVE_STATUSES = new Set(['sent', 'signing', 'stale']);

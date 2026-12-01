@@ -178,18 +178,18 @@ app.stakedao.org/yield и llama.box (APY ±0,5 п.п., TVL ±2 %) — quickstart
 
 ### Tests for User Story 4 ⚠️
 
-- [ ] T071 [P] [US4] Тесты авторизации: HMAC одноразового токена (TTL 15 мин, хранится только хеш) и проверка Telegram `initData` (whitelist, auth_date ≤ 1 ч) в `tests/unit/web-auth.test.js`
-- [ ] T072 [P] [US4] Контрактные тесты HTTP API (`GET /api/proposals/:id`, `POST …/quote` с `wallet_mismatch` и `stale`, `POST …/submitted`, `POST …/reject`, коды 401/404/409/422/503) по contracts/http-api.md в `tests/contract/http-api.test.js` (fastify.inject)
-- [ ] T073 [P] [US4] Юнит-тест отслеживания receipt и расчёта отклонения от котировки в `tests/unit/execution.test.js`
+- [X] T071 [P] [US4] Тесты авторизации: HMAC одноразового токена (TTL 15 мин, хранится только хеш) и проверка Telegram `initData` (whitelist, auth_date ≤ 1 ч) в `tests/unit/web-auth.test.js`
+- [X] T072 [P] [US4] Контрактные тесты HTTP API (`GET /api/proposals/:id`, `POST …/quote` с `wallet_mismatch` и `stale`, `POST …/submitted`, `POST …/reject`, коды 401/404/409/422/503) по contracts/http-api.md в `tests/contract/http-api.test.js` (fastify.inject)
+- [X] T073 [P] [US4] Юнит-тест отслеживания receipt и расчёта отклонения от котировки в `tests/unit/execution.test.js`
 
 ### Implementation for User Story 4
 
-- [ ] T074 [US4] Реализовать генерацию/проверку одноразового токена и `initData` в `src/web/auth.js` (data-model.md Proposal.token_hash, Proposal.expires_at)
-- [ ] T075 [US4] Реализовать маршруты API по contracts/http-api.md с повторной проверкой правила при `quote` и переходами `sent → signing | stale`, `signing → submitted` в `src/web/routes/proposals.js`
-- [ ] T076 [US4] Реализовать отслеживание транзакций и репозиторий Execution (data-model.md Execution.tx_hash, Execution.received_value_usd, Execution.slippage_vs_quote, Execution.status) в `src/chain/tx-watch.js`, `src/db/executions.js`; сообщение о результате в `src/bot/notify.js`
-- [ ] T077 [US4] Реализовать Mini App: инициализация Telegram WebApp, загрузка предложения, Reown AppKit (WalletConnect) + viem, проверка адреса, показ amountOut/minAmountOut/price impact/газа/approve, отправка approve и основной tx, предупреждение `stale` — в `webapp/src/main.js`, `webapp/src/wallet.js`, `webapp/src/ui.js`
-- [ ] T078 [US4] Раздача собранной статики `GET /app` через @fastify/static и кнопка `web_app` «Выполнить» с `PUBLIC_BASE_URL` в `src/web/server.js`, `src/bot/notify.js`
-- [ ] T079 [US4] Инвалидация старой ссылки при новом предложении по той же позиции (`sent → expired`) в `src/pipeline/proposals.js`
+- [X] T074 [US4] Реализовать генерацию/проверку одноразового токена и `initData` в `src/web/auth.js` (data-model.md Proposal.token_hash, Proposal.expires_at)
+- [X] T075 [US4] Реализовать маршруты API по contracts/http-api.md с повторной проверкой правила при `quote` и переходами `sent → signing | stale`, `signing → submitted` в `src/web/routes/proposals.js`
+- [X] T076 [US4] Реализовать отслеживание транзакций и репозиторий Execution (data-model.md Execution.tx_hash, Execution.received_value_usd, Execution.slippage_vs_quote, Execution.status) в `src/chain/tx-watch.js`, `src/db/executions.js`; сообщение о результате в `src/bot/notify.js`
+- [X] T077 [US4] Реализовать Mini App: инициализация Telegram WebApp, загрузка предложения, Reown AppKit (WalletConnect) + viem, проверка адреса, показ amountOut/minAmountOut/price impact/газа/approve, отправка approve и основной tx, предупреждение `stale` — в `webapp/src/main.js`, `webapp/src/wallet.js`, `webapp/src/ui.js`
+- [X] T078 [US4] Раздача собранной статики `GET /app` через @fastify/static и кнопка `web_app` «Выполнить» с `PUBLIC_BASE_URL` в `src/web/server.js`, `src/bot/notify.js`
+- [X] T079 [US4] Инвалидация старой ссылки при новом предложении по той же позиции (`sent → expired`) в `src/pipeline/proposals.js`
 
 **Checkpoint**: полный цикл «уведомление → подпись → результат»
 

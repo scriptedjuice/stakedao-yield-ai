@@ -1,15 +1,19 @@
 # Contract: HTTP API страницы подписи (Fastify)
 
 Базовый URL — `PUBLIC_BASE_URL` (HTTPS через Cloudflare Tunnel или Tailscale Funnel).
-Все `/api/*` требуют заголовки:
-- `X-Proposal-Token: <t>` — одноразовый токен из ссылки (HMAC-SHA256 от `proposal_id|expires_at`
-  ключом `LINK_SECRET`; в БД — только хеш); TTL 15 мин;
-- `X-Telegram-Init-Data: <initData>` — проверка подписи Telegram WebApp ключом бота, `user.id` ∈ whitelist,
-  `auth_date` не старше 1 ч.
-Ошибки: `401` (токен/initData), `404`, `409` (статус не позволяет), `422` (валидация), `503` (Enso/RPC недоступны).
+Все `/api/*` требуют заголовок `X-Proposal-Token: <t>` — случайный токен из ссылки (24 байта, base64url); в БД — только
+SHA-256 (`proposals.token_hash`). Ссылка действует, пока предложение не истекло (`expires_at`); новое предложение по той же
+позиции выпускает новую ссылку.
+
+**Решение 2026-12-01:** страница открывается в обычном браузере с кошельком-расширением (Rabby/MetaMask, `window.ethereum`),
+не как Telegram Mini App — WalletConnect и проверка `initData` не нужны. Токен лишь показывает предложение и строит
+транзакцию; подписать её может только владелец кошелька (адрес сверяется: `422 wallet_mismatch`). Telegram не принимает
+в кнопках адреса localhost — без `PUBLIC_BASE_URL` (https) ссылка приходит текстом.
+
+Ошибки: `401` (токен неверный или ссылка истекла), `404`, `409` (статус не позволяет), `422` (валидация), `503` (Enso/RPC недоступны).
 
 ## GET /app?p=&t=
-Статика Mini App (`web/public/index.html`).
+Статика страницы подписи (`src/web/public/`: index.html, app.js, style.css), без сборки; `Cache-Control: no-store`, `Referrer-Policy: no-referrer`.
 
 ## GET /api/proposals/:id
 ```json

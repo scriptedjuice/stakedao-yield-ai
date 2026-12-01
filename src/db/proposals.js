@@ -4,7 +4,7 @@
 export const TRANSITIONS = {
   draft: ['blocked', 'sent'],
   // executed из sent/signing/stale — переход сделан пользователем вручную (обнаружен по кошельку, src/pipeline/reconcile.js)
-  sent: ['rejected', 'expired', 'signing', 'executed'],
+  sent: ['rejected', 'expired', 'signing', 'stale', 'executed'],
   signing: ['stale', 'submitted', 'expired', 'rejected', 'executed'],
   stale: ['signing', 'expired', 'rejected', 'executed'],
   submitted: ['executed', 'failed'],
