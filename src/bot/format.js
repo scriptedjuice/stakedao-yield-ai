@@ -22,7 +22,6 @@ const FLAG_RU = {
   low_exit_liquidity: 'мало ликвидности на выход',
   source_mismatch: 'расхождение StakeDao/llama.box',
   partial_rating: 'неполная оценка',
-  fees_anomaly: 'аномальные комиссии',
 };
 export const flagsRu = (flags) => (flags?.length ? flags.map((f) => FLAG_RU[f] ?? f).join(', ') : 'нет');
 
@@ -42,7 +41,6 @@ const FLAG_ICON = {
   source_mismatch: '❓',
   partial_rating: '◐',
   rewards_ending: '⌛',
-  fees_anomaly: '❗',
 };
 const ddmm = (t) => (t ? new Date(t * 1000).toISOString().slice(5, 10).split('-').reverse().join('.') : '');
 const effOf = (x) => x.apy_effective ?? x.apy_entry;
@@ -86,23 +84,26 @@ function topLine(x, i, held, now, horizonDays) {
       ? ` · 🗓 чт ~${pct(x.apy_next_epoch)}`
       : '';
   const bribes = x.bribes_weekly_usd > 0 ? ` · 🗳${usd(x.bribes_weekly_usd)}/нед` : '';
-  return `${i + 1}. ${held?.has(x.name) ? '★ ' : ''}<a href="https://app.stakedao.org/strategies/curve/1/${x.address}">${esc(x.name)}</a> ${apy} · ${esc(x.worst_grade)} · ${usd(x.pool_tvl_usd ?? x.tvl_usd)}${gift}${next}${bribes}${icons ? ` ${icons}` : ''}`;
+  const href = x.curve_pool
+    ? `https://www.curve.finance/dex/ethereum/pools/${x.curve_pool}`
+    : `https://app.stakedao.org/strategies/curve/1/${x.address}`;
+  return `${i + 1}. ${held?.has(x.name) ? '★ ' : ''}${x.curve_pool ? '➕ ' : ''}<a href="${href}">${esc(x.name)}</a> ${apy} · ${esc(x.worst_grade)} · ${usd(x.pool_tvl_usd ?? x.tvl_usd)}${gift}${next}${bribes}${icons ? ` ${icons}` : ''}`;
 }
 
-/** Строка пула Curve без волта StakeDao: APY · Pharos · TVL · из чего доход (награды гейджа по токенам). */
-function curveOnlyLine(x, i) {
-  const rewards = (x.rewards ?? []).map((r) => `${esc(r.symbol)} ${pct(r.apy)}`).join(', ');
-  const parts = [
-    rewards && `🎁 ${rewards}`,
-    x.apy_crv > 0 && `CRV ${pct(x.apy_crv)}`,
-    x.apy_fees > 0.0005 && `комиссии ${pct(x.apy_fees)}`,
-  ].filter(Boolean);
-  const icons = (x.flags ?? [])
-    .map((f) => FLAG_ICON[f])
-    .filter(Boolean)
-    .join('');
-  return `${i + 1}. <a href="https://www.curve.finance/dex/ethereum/pools/${x.pool}">${esc(x.name)}</a> <b>${pct(x.apy_total)}</b> · ${esc(x.worst_grade)} · ${usd(x.pool_tvl_usd)}${parts.length ? ` · ${parts.join(' + ')}` : ''}${icons ? ` ${icons}` : ''}`;
-}
+/**
+ * Пул Curve без волта StakeDao → строка общего рейтинга (решение 2026-12-02: в общем списке, если проходит наши
+ * критерии — волт на StakeDao можно создать). APY — по Curve, CRV без буста; предложений перехода по нему нет.
+ */
+const fromCurveOnly = (x) => ({
+  name: x.name,
+  curve_pool: x.pool,
+  apy_entry: x.apy_total,
+  apy_effective: x.apy_total,
+  temporary_share: x.apy_total > 0 ? (x.apy_rewards ?? 0) / x.apy_total : 0,
+  worst_grade: x.worst_grade,
+  pool_tvl_usd: x.pool_tvl_usd,
+  flags: x.flags,
+});
 
 /**
  * Компактный /top: одна строка на волт, сортировка по эффективному APY на горизонт (временные награды — только на
@@ -113,7 +114,9 @@ function curveOnlyLine(x, i) {
 export function formatTop(view, opts = {}) {
   if (!view) return 'Ещё нет полного цикла сбора данных. Попробуйте /status.';
   const n = Math.min(Math.max(opts.n ?? 10, 1), 30);
-  const top = [...view.top].sort((a, b) => effOf(b) - effOf(a)).slice(0, n);
+  const top = [...view.top, ...(view.curveOnly ?? []).map(fromCurveOnly)]
+    .sort((a, b) => effOf(b) - effOf(a))
+    .slice(0, n);
   const lines = [
     `<b>Топ стейбл-волтов StakeDao</b> · APY сейчас · порядок по средней за ${opts.horizonDays ?? 7} дн. · на $${(opts.positionUsd ?? 10_000).toLocaleString('en-US')} · Pharos ≥ ${esc(opts.minGrade ?? 'C')}`,
   ];
@@ -127,18 +130,9 @@ export function formatTop(view, opts = {}) {
       '',
       `<i>На грани (Pharos на 1–2 ступени ниже, не для переходов):</i> ${watch.map((x) => `${esc(x.name)} ${pct(x.apy_entry)} ${esc(x.worst_grade)}`).join(' · ')}`,
     );
-  // решение 2026-12-02: пулы Curve без волта StakeDao — отдельно, вход напрямую через Curve, предложений нет
-  const curveOnly = (view.curveOnly ?? []).slice(0, 5);
-  if (curveOnly.length) {
-    lines.push(
-      '',
-      '<b>Есть только на Curve</b> (волта StakeDao нет; вход напрямую, CRV без буста, без предложений):',
-    );
-    curveOnly.forEach((x, i) => lines.push(curveOnlyLine(x, i)));
-  }
   lines.push(
     '',
-    `<i>⌛ ставка изменится в ближайшие ${opts.horizonDays ?? 7} дн. · 🎁 доля временных наград · 🔁 доля награды, которую докидывают вручную раз в неделю · 🗓 APY после смены весов в чт · 🗳 брайбы за голоса (держат вес гейджа) · 📉 TVL падает · 🆕 новый · ◐ неполная оценка · ❗ аномальные комиссии, проверьте пул · ★ ваша позиция</i>`,
+    `<i>⌛ ставка изменится в ближайшие ${opts.horizonDays ?? 7} дн. · 🎁 доля временных наград · 🔁 доля награды, которую докидывают вручную раз в неделю · 🗓 APY после смены весов в чт · 🗳 брайбы за голоса (держат вес гейджа) · 📉 TVL падает · 🆕 новый · ◐ неполная оценка · ➕ волта StakeDao пока нет (можно создать), APY по Curve без буста, без предложений · ★ ваша позиция</i>`,
     `Отсеяно: ${view.excluded.length}. Данные: ${isoUtc(view.run.finished_at)} (${ageMinutes(view.run.finished_at, opts.now)} мин назад). ${DISCLAIMER}`,
   );
   return lines.join('\n');

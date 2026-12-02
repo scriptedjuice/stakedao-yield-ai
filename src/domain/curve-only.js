@@ -1,7 +1,7 @@
 // @ts-check
-// Пулы Curve с гейджем, для которых у StakeDao нет волта (решение 2026-12-02: отдельный список в /top, без предложений
+// Пулы Curve с гейджем, для которых у StakeDao нет волта (решение 2026-12-02: в общем рейтинге /top с пометкой ➕ — волт можно создать; без предложений
 // перехода — страница подписи и котировки Enso рассчитаны на волты StakeDao). Те же фильтры риска, что у волтов:
-// стейбл-пул, Pharos ≥ порога, TVL пула, без блокирующих флагов. Чистая функция (конституция III).
+// стейбл-пул, Pharos ≥ порога, TVL пула, без блокирующих флагов; плюс комиссии не выше FEES_ANOMALY. Чистая функция (конституция III).
 import { assessRisk } from './risk.js';
 
 /** Порог «аномальных» комиссий стейбл-пула (доля годовых). */
@@ -43,10 +43,9 @@ export function curveOnlyPools({ curvePools, stakedaoGauges, gauges, poolsIdx, c
       cfg,
       settings,
     );
-    if (risk.excludedReason) continue;
     // комиссии выше 20% годовых для стейбл-пула — почти всегда сбой расчёта или разовое событие
-    // (USDS/stUSDS 02.12.2026: 84%, Curve помечает пул Warning)
-    const flags = fees > FEES_ANOMALY ? [...risk.flags, 'fees_anomaly'] : risk.flags;
+    // (USDS/stUSDS 02.12.2026: 84%, Curve помечает пул Warning) — в общий рейтинг не берём
+    if (risk.excludedReason || fees > FEES_ANOMALY) continue;
     out.push({
       pool: p.address,
       gauge: p.gauge,
@@ -57,7 +56,7 @@ export function curveOnlyPools({ curvePools, stakedaoGauges, gauges, poolsIdx, c
       rewards: p.rewards.map(({ symbol, apy }) => ({ symbol, apy })),
       total,
       rewardsShare,
-      risk: { ...risk, flags },
+      risk,
     });
   }
   return out.sort((a, b) => b.total - a.total);

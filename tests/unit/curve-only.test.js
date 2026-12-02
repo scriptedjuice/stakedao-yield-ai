@@ -112,7 +112,7 @@ test('parseCurvePoolRewards: percent → fraction, no gauge skipped, duplicates 
   assert.deepEqual(b.rewards, [{ symbol: 'BOLD', token: BOLD, apy: 0.2327 }]);
 });
 
-test('curveOnlyPools: skips StakeDao gauges and unrated coins, adds fees, flags anomalous fees', () => {
+test('curveOnlyPools: skips StakeDao gauges and unrated coins, adds fees, drops anomalous fees', () => {
   const list = curveOnlyPools({
     curvePools: parseCurvePoolRewards(RAW),
     stakedaoGauges: new Set(['0xsd']),
@@ -126,16 +126,15 @@ test('curveOnlyPools: skips StakeDao gauges and unrated coins, adds fees, flags 
     ctx,
     cfg,
   });
+  // LUSD/USDC с комиссиями 84% не проходит (USDS/stUSDS 02.12.2026)
   assert.deepEqual(
     list.map((x) => x.name),
-    ['LUSD/USDC', 'BOLD/LUSD'],
+    ['BOLD/LUSD'],
   );
-  const bold = list[1];
+  const bold = list[0];
   assert.ok(Math.abs(bold.total - 0.235) < 1e-9);
   assert.equal(bold.risk.worstGrade, 'A');
   assert.ok(bold.rewardsShare > 0.99);
-  assert.ok(list[0].risk.flags.includes('fees_anomaly'));
-  assert.ok(!bold.risk.flags.includes('fees_anomaly'));
 });
 
 test('curveOnlyPools: killed gauge is skipped', () => {
@@ -150,10 +149,22 @@ test('curveOnlyPools: killed gauge is skipped', () => {
   assert.ok(!list.some((x) => x.name === 'BOLD/LUSD'));
 });
 
-test('/top: separate "only on Curve" block with Curve link and reward breakdown', () => {
+const row = (name, apy, extra = {}) => ({
+  address: '0x' + name.length.toString(16).padStart(40, '0'),
+  name,
+  apy_entry: apy,
+  apy_effective: apy,
+  temporary_share: 0,
+  worst_grade: 'A',
+  pool_tvl_usd: 14_300_000,
+  flags: [],
+  ...extra,
+});
+
+test('/top: Curve-only pools are ranked together with StakeDao vaults, marked ➕ and linked to Curve', () => {
   const view = {
     run: { finished_at: 1_796_100_000, sources: {} },
-    top: [],
+    top: [row('BOLD/USDC', 0.211), row('OUSD/USDC', 0.0837)],
     watch: [],
     excluded: [],
     curveOnly: [
@@ -163,23 +174,24 @@ test('/top: separate "only on Curve" block with Curve link and reward breakdown'
         pool_tvl_usd: 1_547_873,
         apy_fees: 0.0023,
         apy_crv: 0,
+        apy_rewards: 0.2327,
         apy_total: 0.235,
         rewards: [{ symbol: 'BOLD', apy: 0.2327 }],
         worst_grade: 'A',
-        flags: ['fees_anomaly'],
+        flags: ['rewards_spike'],
       },
     ],
   };
-  const text = formatTop(view, { now: 1_796_100_000 });
-  assert.match(text, /Есть только на Curve/);
-  assert.match(text, /curve\.finance\/dex\/ethereum\/pools\/0x7ed17e/);
-  assert.match(text, /<b>23\.50%<\/b> · A · \$1\.5M · 🎁 BOLD 23\.27% \+ комиссии 0\.23% ❗/);
-});
-
-test('/top: no block when the list is empty', () => {
-  const text = formatTop(
-    { run: { finished_at: 1_796_100_000, sources: {} }, top: [], watch: [], excluded: [] },
-    { now: 1_796_100_000 },
+  const lines = formatTop(view, { now: 1_796_100_000 }).split('\n');
+  const at = (re) => lines.findIndex((l) => re.test(l));
+  // общий порядок по APY: BOLD/LUSD 23,5% выше BOLD/USDC 21,1%
+  assert.ok(at(/BOLD\/LUSD/) < at(/BOLD\/USDC/));
+  assert.ok(at(/BOLD\/USDC/) < at(/OUSD\/USDC/));
+  const line = lines[at(/BOLD\/LUSD/)];
+  assert.match(
+    line,
+    /^1\. ➕ <a href="https:\/\/www\.curve\.finance\/dex\/ethereum\/pools\/0x7ed17e[0-9a-f]+">BOLD\/LUSD<\/a> <b>23\.50%<\/b> · A · \$1\.5M · 🎁99%/,
   );
-  assert.doesNotMatch(text, /только на Curve/);
+  assert.doesNotMatch(lines[at(/BOLD\/USDC/)], /➕/);
+  assert.doesNotMatch(lines.join('\n'), /Есть только на Curve/);
 });
