@@ -73,6 +73,48 @@ export async function fetchGauges(http) {
   return { ...r, data: parseGauges(r.data) };
 }
 
+/**
+ * Пулы Curve с наградами гейджей (getPools): для списка «есть на Curve, нет волта StakeDao».
+ * CRV — без буста (gaugeCrvApy[0]): вход напрямую через Curve, без veCRV. APR в ответе — в процентах.
+ * @returns {{ address:string, name:string, gauge:string, tvl:number, coins:{address:string, symbol:string, price:number|null}[],
+ *             crvApy:number, rewards:{symbol:string, token:string, apy:number}[] }[]}
+ */
+export function parseCurvePoolRewards(raw) {
+  const pools = z.object({ data: z.object({ poolData: z.array(z.any()) }) }).parse(raw).data.poolData;
+  const out = [];
+  const seen = new Set();
+  for (const p of pools) {
+    if (!p?.address || !p.gaugeAddress || /^0x0{40}$/i.test(p.gaugeAddress) || p.isBroken) continue;
+    // один пул бывает в нескольких реестрах (main + factory) — берём первую запись
+    if (seen.has(lc(p.address))) continue;
+    seen.add(lc(p.address));
+    out.push({
+      address: lc(p.address),
+      name: String(p.name ?? '').replace(/^Curve\.fi /, ''),
+      gauge: lc(p.gaugeAddress),
+      tvl: n(p.usdTotal),
+      coins: (p.coins ?? [])
+        .filter((c) => c?.address && !/^0x0{40}$/i.test(c.address))
+        .map((c) => ({
+          address: lc(c.address),
+          symbol: String(c.symbol ?? ''),
+          price: Number.isFinite(Number(c.usdPrice)) ? Number(c.usdPrice) : null,
+        })),
+      crvApy: n(p.gaugeCrvApy?.[0]) / 100,
+      rewards: (p.gaugeRewards ?? [])
+        .map((r) => ({ symbol: String(r.symbol ?? ''), token: lc(r.tokenAddress), apy: n(r.apy) / 100 }))
+        .filter((r) => r.apy > 0),
+    });
+  }
+  return out;
+}
+
+/** @param {import('../lib/http.js').Http} http */
+export async function fetchCurvePoolRewards(http) {
+  const r = await http.json(POOLS_URL, { source: 'curve_pools_rewards', timeoutMs: 90_000 });
+  return { ...r, data: parseCurvePoolRewards(r.data) };
+}
+
 /** Резерв: getPools + getBaseApys → те же индексы, что parseCache (без volume и Merkl). */
 export function parseFallbackPools(poolsRaw, baseRaw) {
   const pools = z.object({ data: z.object({ poolData: z.array(z.any()) }) }).parse(poolsRaw).data.poolData;

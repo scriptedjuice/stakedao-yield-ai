@@ -14,6 +14,8 @@ import { effectiveApy } from '../domain/switch-rule.js';
 import { yieldProfile } from './proposals.js';
 import { collectRecurring } from './recurring.js';
 import { capMerkl } from '../sources/merkl.js';
+import { curveOnlyPools } from '../domain/curve-only.js';
+import { toJson } from '../db/index.js';
 
 /** Устойчивый APR регулярных наград (сумма по токенам) или null, если регулярных нет. */
 const sustainedOf = (p) => {
@@ -128,9 +130,36 @@ export async function runCycle({ db, http, cfg, settings = {}, kind = 'hourly', 
       cfg.universe.position_usd,
       settings.horizon_days ?? cfg.rule.horizon_days,
     );
+    // пулы Curve без волта StakeDao (необязательный источник getPools): отдельный список, без предложений
+    const curveOnly = data.curve_pools_rewards
+      ? curveOnlyPools({
+          curvePools: data.curve_pools_rewards,
+          stakedaoGauges: new Set(data.stakedao.map((s) => s.gauge).filter(Boolean)),
+          gauges: data.curve_gauges,
+          poolsIdx: data.llamabox_or_curve_pools,
+          ctx: {
+            ratingsMap: data.ratings_map,
+            pharos: data.pharos.grades,
+            lpCoins: data.llamabox_or_curve_pools.lpCoins,
+            depeg: data.llamabox_depeg ?? null,
+          },
+          cfg,
+          settings,
+        })
+      : [];
+    persistCurveOnly(db, runId, curveOnly);
     const ranking = rank(rows);
     runs.finish(runId, 'complete', sources, now());
-    return { runId, status: 'complete', sources, ranking, rows, prices: data.prices, missingRequired: [] };
+    return {
+      runId,
+      status: 'complete',
+      sources,
+      ranking,
+      rows,
+      curveOnly,
+      prices: data.prices,
+      missingRequired: [],
+    };
   } catch (e) {
     try {
       runs.finish(runId, 'failed', { error: { status: 'down', error: scrub(e?.message ?? e) } }, now());
@@ -191,5 +220,29 @@ function persist(db, runId, rows, nextRows, now, depositUsd, horizonDays) {
       });
       risk.save(runId, v.address, r.risk);
     }
+  });
+}
+
+function persistCurveOnly(db, runId, list) {
+  const ins = db.prepare(
+    `INSERT INTO curve_only_snapshots (run_id, pool, gauge, name, pool_tvl_usd, apy_fees, apy_crv, apy_rewards, apy_total,
+       rewards, worst_grade, flags) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+  );
+  transaction(db, () => {
+    for (const p of list)
+      ins.run(
+        runId,
+        p.pool,
+        p.gauge,
+        p.name,
+        p.tvl,
+        p.fees,
+        p.crv,
+        p.total - p.fees - p.crv,
+        p.total,
+        toJson(p.rewards),
+        p.risk.worstGrade,
+        toJson(p.risk.flags),
+      );
   });
 }

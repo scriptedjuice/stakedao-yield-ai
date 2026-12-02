@@ -22,6 +22,7 @@ const FLAG_RU = {
   low_exit_liquidity: 'мало ликвидности на выход',
   source_mismatch: 'расхождение StakeDao/llama.box',
   partial_rating: 'неполная оценка',
+  fees_anomaly: 'аномальные комиссии',
 };
 export const flagsRu = (flags) => (flags?.length ? flags.map((f) => FLAG_RU[f] ?? f).join(', ') : 'нет');
 
@@ -41,6 +42,7 @@ const FLAG_ICON = {
   source_mismatch: '❓',
   partial_rating: '◐',
   rewards_ending: '⌛',
+  fees_anomaly: '❗',
 };
 const ddmm = (t) => (t ? new Date(t * 1000).toISOString().slice(5, 10).split('-').reverse().join('.') : '');
 const effOf = (x) => x.apy_effective ?? x.apy_entry;
@@ -78,11 +80,28 @@ function topLine(x, i, held, now, horizonDays) {
     .join('');
   // US5: прогноз на новую эпоху (чт 00:00 UTC), если вес гейджа заметно меняет APY; брайбы за голоса в неделю
   const next =
-    x.apy_next_epoch !== null && x.apy_next_epoch !== undefined && Math.abs(x.apy_next_epoch - x.apy_entry) >= 0.005
+    x.apy_next_epoch !== null &&
+    x.apy_next_epoch !== undefined &&
+    Math.abs(x.apy_next_epoch - x.apy_entry) >= 0.005
       ? ` · 🗓 чт ~${pct(x.apy_next_epoch)}`
       : '';
   const bribes = x.bribes_weekly_usd > 0 ? ` · 🗳${usd(x.bribes_weekly_usd)}/нед` : '';
   return `${i + 1}. ${held?.has(x.name) ? '★ ' : ''}<a href="https://app.stakedao.org/strategies/curve/1/${x.address}">${esc(x.name)}</a> ${apy} · ${esc(x.worst_grade)} · ${usd(x.pool_tvl_usd ?? x.tvl_usd)}${gift}${next}${bribes}${icons ? ` ${icons}` : ''}`;
+}
+
+/** Строка пула Curve без волта StakeDao: APY · Pharos · TVL · из чего доход (награды гейджа по токенам). */
+function curveOnlyLine(x, i) {
+  const rewards = (x.rewards ?? []).map((r) => `${esc(r.symbol)} ${pct(r.apy)}`).join(', ');
+  const parts = [
+    rewards && `🎁 ${rewards}`,
+    x.apy_crv > 0 && `CRV ${pct(x.apy_crv)}`,
+    x.apy_fees > 0.0005 && `комиссии ${pct(x.apy_fees)}`,
+  ].filter(Boolean);
+  const icons = (x.flags ?? [])
+    .map((f) => FLAG_ICON[f])
+    .filter(Boolean)
+    .join('');
+  return `${i + 1}. <a href="https://www.curve.finance/dex/ethereum/pools/${x.pool}">${esc(x.name)}</a> <b>${pct(x.apy_total)}</b> · ${esc(x.worst_grade)} · ${usd(x.pool_tvl_usd)}${parts.length ? ` · ${parts.join(' + ')}` : ''}${icons ? ` ${icons}` : ''}`;
 }
 
 /**
@@ -108,9 +127,18 @@ export function formatTop(view, opts = {}) {
       '',
       `<i>На грани (Pharos на 1–2 ступени ниже, не для переходов):</i> ${watch.map((x) => `${esc(x.name)} ${pct(x.apy_entry)} ${esc(x.worst_grade)}`).join(' · ')}`,
     );
+  // решение 2026-12-02: пулы Curve без волта StakeDao — отдельно, вход напрямую через Curve, предложений нет
+  const curveOnly = (view.curveOnly ?? []).slice(0, 5);
+  if (curveOnly.length) {
+    lines.push(
+      '',
+      '<b>Есть только на Curve</b> (волта StakeDao нет; вход напрямую, CRV без буста, без предложений):',
+    );
+    curveOnly.forEach((x, i) => lines.push(curveOnlyLine(x, i)));
+  }
   lines.push(
     '',
-    `<i>⌛ ставка изменится в ближайшие ${opts.horizonDays ?? 7} дн. · 🎁 доля временных наград · 🔁 доля награды, которую докидывают вручную раз в неделю · 🗓 APY после смены весов в чт · 🗳 брайбы за голоса (держат вес гейджа) · 📉 TVL падает · 🆕 новый · ◐ неполная оценка · ★ ваша позиция</i>`,
+    `<i>⌛ ставка изменится в ближайшие ${opts.horizonDays ?? 7} дн. · 🎁 доля временных наград · 🔁 доля награды, которую докидывают вручную раз в неделю · 🗓 APY после смены весов в чт · 🗳 брайбы за голоса (держат вес гейджа) · 📉 TVL падает · 🆕 новый · ◐ неполная оценка · ❗ аномальные комиссии, проверьте пул · ★ ваша позиция</i>`,
     `Отсеяно: ${view.excluded.length}. Данные: ${isoUtc(view.run.finished_at)} (${ageMinutes(view.run.finished_at, opts.now)} мин назад). ${DISCLAIMER}`,
   );
   return lines.join('\n');
@@ -238,7 +266,8 @@ export function formatProposal(p, ctx) {
       const nt = ctx.toRow?.apyNextEpoch;
       const b = ctx.toRow?.bribes;
       const parts = [];
-      if (Number.isFinite(nf) && Number.isFinite(nt)) parts.push(`🗓 после смены весов в чт: ${pct(nf)} → ${pct(nt)}`);
+      if (Number.isFinite(nf) && Number.isFinite(nt))
+        parts.push(`🗓 после смены весов в чт: ${pct(nf)} → ${pct(nt)}`);
       if (b?.weeklyUsd > 0) parts.push(`🗳 брайбы гейджа ${usd(b.weeklyUsd)}/нед до ${ddmm(b.end)}`);
       return parts.join(' | ');
     })(),

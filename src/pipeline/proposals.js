@@ -13,7 +13,6 @@ import { flagsRu } from '../bot/format.js';
 import { explainAlternatives } from '../research/explain.js';
 import { reconcileProposals } from './reconcile.js';
 import { apyDrop } from '../domain/apy-drop.js';
-import { crvOverHorizon } from '../domain/epoch.js';
 
 const APY_DROP_REPEAT_SEC = 12 * 3600;
 const pct = (x) => `${(x * 100).toFixed(2)}%`;

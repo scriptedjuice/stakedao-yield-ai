@@ -38,3 +38,12 @@ Merkl — 1,6–6 % (кампания «голландский аукцион»,
 гейджи — на Ethereum (`gaugeChainId` 1); фильтр — `gaugeChainId = 1`, не `chainId`. Активные: не `isClosed`/`isCanceled`,
 `endTimestamp > now`; неделя = период, покрывающий now; USD = `rewardPerPeriod × rewardTokenPrice`. Брайбы платятся
 голосующим veCRV, LP получают их косвенно — через вес гейджа (CRV-доход следующих эпох).
+
+## Curve getPools — пулы без волта StakeDao (необязательный, `curve_pools_rewards`)
+
+`GET https://api.curve.finance/v1/getPools/all/ethereum` → `data.poolData[]`: `address`, `name`, `gaugeAddress`,
+`usdTotal`, `coins[] {address, symbol, usdPrice}`, `gaugeCrvApy[0]` (CRV без буста, %), `gaugeRewards[] {symbol,
+tokenAddress, apy %}`, `isBroken`. Один пул может встречаться в нескольких реестрах — берётся первая запись.
+Решение 2026-12-02: пулы с живым гейджем, которых нет среди стратегий StakeDao и которые проходят те же фильтры риска
+(стейбл, Pharos ≥ порога, TVL пула), показываются в /top отдельным блоком «Есть только на Curve», без предложений
+перехода. Комиссии (недельный базовый APY llama.box) выше 20% помечаются ❗. Отказ источника — блока нет.

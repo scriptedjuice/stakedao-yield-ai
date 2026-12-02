@@ -29,5 +29,10 @@ export function latestRanking(db) {
   const top = rows.filter((x) => !x.excluded_reason && x.apy_entry > 0).sort(byApy);
   const watch = rows.filter((x) => x.excluded_reason && x.near_miss && x.apy_entry > 0).sort(byApy);
   const excluded = rows.filter((x) => x.excluded_reason || !(x.apy_entry > 0));
-  return { run: { ...run, sources: fromJson(run.sources, {}) }, top, watch, excluded };
+  // пулы Curve без волта StakeDao (миграция 007): отдельный список, без предложений перехода
+  const curveOnly = db
+    .prepare('SELECT * FROM curve_only_snapshots WHERE run_id = ? ORDER BY apy_total DESC')
+    .all(run.id)
+    .map((x) => ({ ...x, rewards: fromJson(x.rewards, []), flags: fromJson(x.flags, []) }));
+  return { run: { ...run, sources: fromJson(run.sources, {}) }, top, watch, excluded, curveOnly };
 }
